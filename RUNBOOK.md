@@ -23,10 +23,10 @@ git pull
 npx wrangler pages deploy public --project-name marvel-details --branch phase-1-build --commit-hash <commit>
 ```
 `--branch phase-1-build` makes it production. Any other branch name makes a
-preview at `https://<branch>.marvel-details.pages.dev` instead.
+preview at `https://<branch>.mcueastereggs.pages.dev` instead.
 
 After publishing, check:
-1. https://mcueastereggs.com/ (and marvel-details.pages.dev) and each feature: `/scenes/`,
+1. https://mcueastereggs.com/ (mcueastereggs.pages.dev should answer 301 to it) and each feature: `/scenes/`,
    `/callbacks/`, `/characters/`, `/map/` (the graph draws), `/rabbit-holes/`.
 2. A made-up address shows "That page isn't here" (after PR #1).
 3. `npx wrangler pages deployment list --project-name marvel-details`
