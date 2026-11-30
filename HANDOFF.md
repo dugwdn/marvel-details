@@ -6,13 +6,13 @@
 > of repeating them. If this file and the code disagree, the code wins; fix this file.
 
 ## 1. What it is and who uses it
-MCU Easter Eggs is a free fan site about hidden details in Marvel movies: sourced easter eggs, deleted scenes, foreshadowing, a character list, a universe map, a quiz, message boards and a "Coming Soon" page. It is for Marvel fans. It is live at https://mcueastereggs.com (the same site also answers at marvel-details.pages.dev). It is not affiliated with Marvel or Disney. Status: live, in active building. The repo is still called `marvel-details` because that was the first name ("Details You Missed" came before the rename on 2026-10-06, ADR-009).
+MCU Easter Eggs is a free fan site about hidden details in Marvel movies: sourced easter eggs, deleted scenes, foreshadowing, a character list, a universe map, a quiz, message boards and a "Coming Soon" page. It is for Marvel fans. It is live at https://mcueastereggs.com (https://mcueastereggs.pages.dev 301s to it since 2026-11-30; branch previews stay). It is not affiliated with Marvel or Disney. Status: live, in active building. The repo is still called `marvel-details` because that was the first name ("Details You Missed" came before the rename on 2026-10-06, ADR-009).
 
 ## 2. Where it runs
 
 | Piece | Where | Notes |
 |---|---|---|
-| Live site / app | https://mcueastereggs.com | Also https://marvel-details.pages.dev. |
+| Live site / app | https://mcueastereggs.com | Cloudflare Pages project `mcueastereggs`. https://mcueastereggs.pages.dev and www 301 to the domain (`functions/_middleware.js`, 2026-11-30). |
 | Hosting | Cloudflare Pages project `mcueastereggs` (name in `wrangler.toml`) | An older upload-only Pages project `marvel-details` is the by-hand fallback. |
 | Domain and DNS | mcueastereggs.com. Registrar: unknown, check Cloudflare dashboard or Doug's registrar email | `marveldetails.com` still serves Doug's old Wix site; moving it waits on Doug. |
 | Build and publish path | Merge to `phase-1-build` > Cloudflare Pages publishes. No build command, output folder `public` | `wrangler.toml` and `RUNBOOK.md` say the Git connection is set up. `CLAUDE.md` and `ROADMAP.md` (older text) say deploys are still a typed laptop command. Unknown which is true today, check Cloudflare dashboard > Workers & Pages > `mcueastereggs` > Deployments. |
