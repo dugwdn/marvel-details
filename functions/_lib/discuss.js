@@ -171,23 +171,35 @@ async function alertOps(env, d, text) {
   await fetch(`https://ntfy.sh/${env.NTFY_TOPIC}`, { method: 'POST', body: text.slice(0, 300), headers: { title: 'MCU Easter Eggs boards' } }).catch(() => {});
 }
 
-/** Which sender is set up: 'brevo' (BREVO_API_KEY, free plan, 300 a day), else 'resend' (RESEND_API_KEY), else ''. */
-export function mailSender(env) {
-  return env.BREVO_API_KEY ? 'brevo' : env.RESEND_API_KEY ? 'resend' : '';
+/** Senders that are set up, in the order they are tried: 'cloudflare' (CF_ACCOUNT_ID + CF_EMAIL_TOKEN, Cloudflare Email
+ * Sending, 3,000 a month in Workers Paid), then 'brevo' (BREVO_API_KEY, free plan, 300 a day), then 'resend' (RESEND_API_KEY).
+ * MAIL_VIA = 'brevo' or 'resend' sends only through that one (rollback switch). Vendor sweep, Doug 2026-12-07. */
+export function mailSenders(env) {
+  const on = { cloudflare: !!(env.CF_ACCOUNT_ID && env.CF_EMAIL_TOKEN), brevo: !!env.BREVO_API_KEY, resend: !!env.RESEND_API_KEY };
+  const only = String(env.MAIL_VIA || '').toLowerCase();
+  if (on[only]) return [only];
+  return ['cloudflare', 'brevo', 'resend'].filter(k => on[k]);
 }
 
-/** The send request for one email as [url, init], or null when no sender is set up (pure, tested). */
-export function mailRequest(env, to, subject, body) {
+/** The first sender that is set up, or ''. */
+export function mailSender(env) {
+  return mailSenders(env)[0] || '';
+}
+
+/** One sender's request for one email as [url, init] (pure, tested). */
+function requestFor(kind, env, to, subject, body) {
   const from = (env.MAIL_FROM || 'MCU Easter Eggs <replies@mcueastereggs.com>').trim();
-  const kind = mailSender(env);
-  if (kind === 'brevo') {
-    const m = from.match(/^(.*?)\s*<([^>]+)>$/);
-    return ['https://api.brevo.com/v3/smtp/email', {
-      method: 'POST',
-      headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify({ sender: m ? { name: m[1], email: m[2] } : { email: from }, to: [{ email: to }], subject, textContent: body }),
-    }];
-  }
+  const m = from.match(/^(.*?)\s*<([^>]+)>$/);
+  if (kind === 'cloudflare') return [`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${env.CF_EMAIL_TOKEN}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ from: m ? { address: m[2], name: m[1] } : from, to: [to], subject, text: body }),
+  }];
+  if (kind === 'brevo') return ['https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
+    body: JSON.stringify({ sender: m ? { name: m[1], email: m[2] } : { email: from }, to: [{ email: to }], subject, textContent: body }),
+  }];
   if (kind === 'resend') return ['https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
@@ -196,14 +208,32 @@ export function mailRequest(env, to, subject, body) {
   return null;
 }
 
-/** Send one email through Brevo or Resend (mailSender); with neither set up it waits in mail_queue until a sender exists. */
+/** Every set-up sender's request, in the order to try them (pure, tested). */
+export function mailRequests(env, to, subject, body) {
+  return mailSenders(env).map(k => requestFor(k, env, to, subject, body));
+}
+
+/** The first sender's request, or null when no sender is set up (pure, tested). */
+export function mailRequest(env, to, subject, body) {
+  return mailRequests(env, to, subject, body)[0] || null;
+}
+
+/** Tries each sender in turn until one takes the email; never throws. */
+export async function deliver(env, to, subject, body) {
+  for (const req of mailRequests(env, to, subject, body)) {
+    const res = await fetch(...req).catch(() => null);
+    if (res?.ok) return true;
+    console.log(`mail: ${new URL(req[0]).host} ${res ? res.status : 'unreachable'}; trying the next sender`);
+  }
+  return false;
+}
+
+/** Send one email through Cloudflare, Brevo or Resend (mailSenders, first that works); with neither set up it waits in mail_queue until a sender exists. */
 export async function sendMail(env, d, to, subject, body) {
   const r = await d.prepare('INSERT INTO mail_queue (to_email, subject, body) VALUES (?, ?, ?) RETURNING id').bind(to, subject, body).first();
-  const req = mailRequest(env, to, subject, body);
-  if (!req) return false;
-  const res = await fetch(...req).catch(() => null);
-  if (res?.ok) await d.prepare("UPDATE mail_queue SET sent_at = datetime('now') WHERE id = ?").bind(r.id).run();
-  return !!res?.ok;
+  const ok = await deliver(env, to, subject, body);
+  if (ok) await d.prepare("UPDATE mail_queue SET sent_at = datetime('now') WHERE id = ?").bind(r.id).run();
+  return ok;
 }
 
 /** Cloudflare Turnstile check, only when TURNSTILE_SECRET is set (free; keys in RUNBOOK.md). */
