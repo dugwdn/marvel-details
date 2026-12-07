@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { cleanThread, linkCount, cleanText, blockedWord, postProblem, placeReply, BOARDS, MAX_DEPTH, hideAt, sameText, botSign, mailRequest, mailSender, handleDiscuss } from '../functions/_lib/discuss.js';
+import { cleanThread, linkCount, cleanText, blockedWord, postProblem, placeReply, BOARDS, MAX_DEPTH, hideAt, sameText, botSign, mailRequest, mailSender, mailSenders, mailRequests, handleDiscuss } from '../functions/_lib/discuss.js';
 import { handleAuth, hashToken, SESSION } from '../functions/_lib/auth.js';
 import { discussFor, starterFor, addDiscussion } from '../tools/menu.mjs';
 
@@ -210,4 +210,20 @@ test('reply email request: Brevo first, Resend second, none queues', () => {
   const [rurl, rinit] = mailRequest({ RESEND_API_KEY: 'r' }, 'a@b.co', 'Hi', 'Body');
   assert.equal(rurl, 'https://api.resend.com/emails');
   assert.equal(JSON.parse(rinit.body).from, 'MCU Easter Eggs <replies@mcueastereggs.com>');
+});
+
+test('Cloudflare email goes first, Brevo then Resend are backups; MAIL_VIA picks one', () => {
+  const all = { CF_ACCOUNT_ID: 'acc', CF_EMAIL_TOKEN: 'tok', BREVO_API_KEY: 'k', RESEND_API_KEY: 'r', MAIL_FROM: 'Site <replies@example.com>' };
+  assert.deepEqual(mailSenders(all), ['cloudflare', 'brevo', 'resend']);
+  assert.equal(mailSender(all), 'cloudflare');
+  assert.deepEqual(mailSenders({ ...all, MAIL_VIA: 'brevo' }), ['brevo']);
+  assert.deepEqual(mailSenders({ ...all, MAIL_VIA: 'resend' }), ['resend']);
+  assert.deepEqual(mailSenders({ CF_ACCOUNT_ID: 'acc' }), [], 'needs both Cloudflare values');
+  const reqs = mailRequests(all, 'a@b.co', 'Hi', 'Body');
+  assert.equal(reqs.length, 3);
+  const [url, init] = reqs[0];
+  assert.equal(url, 'https://api.cloudflare.com/client/v4/accounts/acc/email/sending/send');
+  assert.equal(init.headers.authorization, 'Bearer tok');
+  assert.deepEqual(JSON.parse(init.body), { from: { address: 'replies@example.com', name: 'Site' }, to: ['a@b.co'], subject: 'Hi', text: 'Body' });
+  assert.equal(reqs[1][0], 'https://api.brevo.com/v3/smtp/email');
 });

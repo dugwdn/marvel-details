@@ -58,6 +58,7 @@ MCU Easter Eggs is a free fan site about hidden details in Marvel movies: source
 | X sign-in | Off on purpose (paid) | none | `X_CLIENT_ID`, `X_CLIENT_SECRET` stay unset |
 | Cloudflare Turnstile | Spam check on board posts | Doug's Cloudflare account | `TURNSTILE_SITE_KEY` (text), `TURNSTILE_SECRET` (secret) |
 | Brevo | Reply emails | Doug's Brevo account (also sends ChordLyric sign-in mail) | `BREVO_API_KEY` (secret), `MAIL_FROM` (text) |
+| Cloudflare Email Sending (2026-12-07) | Reply emails, tried first; Brevo then Resend are the backups (`mailSenders` in `functions/_lib/discuss.js`) | mcueastereggs.com onboarded in Email Sending | `CF_ACCOUNT_ID` (text), `CF_EMAIL_TOKEN` (secret); `MAIL_VIA` forces one sender |
 | ntfy | Optional phone alerts | Unknown | `NTFY_TOPIC` |
 | Google Analytics 4, AdSense | Stats, ads | Doug's Google account | Public IDs in `tools/menu.mjs` and `public/js/ads.js`; no secret |
 | webdesignnerd.com WordPress | Signs Doug in for Live Edit | Doug (Web Design Nerd) | See ADR-014 |
