@@ -3,6 +3,10 @@
 Newest first. Dates are when the change went live, or "not live" for
 merged-but-unpublished work.
 
+## Unreleased (motion, 2026-12-22)
+
+- Buttons press when tapped, question boxes grow open instead of jumping, and a finished save, copy or send answers with one short beat. Nothing moves for visitors who ask for less motion. Words, looks and addresses are unchanged.
+
 ## 2026-11-22 (five new articles and two corrections, not live yet)
 - New articles, picked because Search Console shows our single-question articles (the green drink, Loki's scepter) get most of the site's search impressions: Who Is Natalie Rushman in Iron Man 2?, Who Is Whiplash?, How Tony Stark Built the Mark I in a Cave, How Did Vision Get the Mind Stone?, and The Avengers Shawarma Scene. Each one has an official trailer, a Sources list and internal links.
 - Green drink article: the unsourced claim that Robert Downey Jr. and Jon Favreau discussed the drink in interviews is gone; it now quotes the scene ("Chlorophyll.", about 21 minutes in) and explains the new element fix, with sources.
