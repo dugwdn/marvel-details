@@ -3,6 +3,10 @@
 Newest first. Dates are when the change went live, or "not live" for
 merged-but-unpublished work.
 
+## 2026-12-23 (content finder, no change to the site)
+
+- `node tools/find-new.mjs` lists new Marvel theories, rumors, reviews, trailers and reader posts from 11 feeds and our own boards. A scheduled task runs it every two weeks and turns the best leads into a pull request of three new pages at most (`docs/features/CONTENT-FINDER.md`).
+
 ## 2026-12-23 (Avengers: Doomsday)
 
 - Four new articles: easter eggs, the post-credits scene (spoiler-free answer first), who dies, and the ending explained. Every plot fact links its source and is labeled as reported.
