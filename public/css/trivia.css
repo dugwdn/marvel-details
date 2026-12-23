@@ -1,12 +1,12 @@
 /* Scene trivia (/trivia/) and fan theories (/theories/), ADR-018. Colors come from
    theme.css tokens so light and dark both work. */
-.tv { display: grid; gap: 1.25rem; max-width: 900px; margin-inline: auto; }
+.tv { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; max-width: 900px; margin-inline: auto; }
 .tv h1 { margin: 0; }
 .tv h2 { margin: 1.5rem 0 .5rem; }
 .tv-lede { margin: 0; font-size: 1.15rem; color: var(--dym-muted); }
 
 /* Ask box */
-.tv-ask { display: grid; gap: .5rem; padding: 1rem; background: var(--dym-surface); border: 2px solid var(--dym-line); border-radius: 8px; }
+.tv-ask { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: 1rem; background: var(--dym-surface); border: 2px solid var(--dym-line); border-radius: 8px; }
 .tv-ask-label { font-family: var(--dym-head); font-size: 1.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
 .tv-ask-help { margin: 0; color: var(--dym-muted); }
 .tv-ask-row { display: flex; gap: .5rem; }

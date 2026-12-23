@@ -257,6 +257,12 @@ export function addMenu(html, rel) {
     .replace(/[ \t]*<script>\s*window\.dataLayer[\s\S]*?<\/script>[ \t]*\n?/g, '')
     .replace('</head>', GA ? `    ${GA}\n</head>` : '</head>');
   if (!html.includes('family=Bangers')) html = html.replace('</head>', `    ${FONT}\n</head>`);
+  // Google Fonts must not hold up the first paint: load them beside the page (theme.css has
+  // stand-ins of the same size, so nothing moves when they arrive).
+  html = html
+    .replace(/<noscript><link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*><\/noscript>/g, '')
+    .replace(/<link [^>]*href="(https:\/\/fonts\.googleapis\.com\/css2[^"]*)"[^>]*>/g, (_, href) =>
+      `<link rel="stylesheet" href="${href}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${href}"></noscript>`);
   if (!html.includes('/css/theme.css')) html = html.replace('</head>', `    ${STYLE}\n</head>`);
   if (!html.includes('/js/members.js')) html = html.replace('</body>', `    ${MEMBERS}\n</body>`);
   if (!html.includes('/js/search.js')) html = html.replace('</body>', `    ${SEARCH}\n</body>`);
