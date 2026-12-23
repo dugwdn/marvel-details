@@ -35,6 +35,13 @@ ${n.map(c => `            <p>${esc(c.t)} <span class="th-where">Source: ${cite(c
 
 export const theories = (root = ROOT) => JSON.parse(fs.readFileSync(path.join(root, 'data', 'theories.json'), 'utf8')).theories;
 
+// A theory a new film has just settled carries `spoiler: "<film>"` in theories.json. Its verdict then shows only on
+// its own page, after a warning; cards, the hub groups and the search description stay neutral.
+export const groupOf = t => t.spoiler && t.status !== 'open' ? 'spoiler' : t.status;
+const SPOILER = { label: 'Answered', order: 0.5, blurb: 'Avengers: Doomsday answered these, all or in part. Open one only if you have seen the film.' };
+const GROUPS = Object.entries({ ...STATUS, spoiler: SPOILER }).sort(([, a], [, b]) => a.order - b.order);
+const cardStamp = t => groupOf(t) === 'spoiler' ? `<span class="th-stamp spoiler">Answered: spoiler</span>` : stamp(t.status);
+const spoilerNote = t => t.spoiler ? `            <aside class="th-hook" aria-label="Spoiler warning"><b>Spoiler warning</b><p>This page says what happens in ${esc(t.spoiler)}.</p></aside>\n` : '';
 const stamp = s => `<span class="th-stamp ${esc(s)}">${esc(STATUS[s].label)}</span>`;
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
 const ext = (u, text) => `<a href="${esc(u)}" rel="noopener nofollow" target="_blank">${esc(text || host(u))}</a>`;
@@ -76,11 +83,12 @@ ${script ? '    <script type="module" src="/js/theory.js"></script>\n' : ''}</bo
 
 export function card(t) {
   const from = startedIn(t);
-  return `<li><article class="th-card">${stamp(t.status)}<h3><a href="/theories/${esc(t.id)}">${esc(t.title)}</a></h3><p>${esc(t.one_line)}</p>${from ? `<p class="th-from">${esc(from)}</p>` : ''}</article></li>`;
+  return `<li><article class="th-card">${cardStamp(t)}<h3><a href="/theories/${esc(t.id)}">${esc(t.title)}</a></h3><p>${esc(t.one_line)}</p>${from ? `<p class="th-from">${esc(from)}</p>` : ''}</article></li>`;
 }
 
+const LABEL = s => s === 'spoiler' ? SPOILER : STATUS[s];
 export function hub(list) {
-  const groups = Object.keys(STATUS).map(s => [s, list.filter(t => t.status === s)]).filter(([, l]) => l.length);
+  const groups = GROUPS.map(([s]) => [s, list.filter(t => groupOf(t) === s)]).filter(([, l]) => l.length);
   return page({
     url: '/theories/',
     title: 'MCU Fan Theories: Confirmed, Debunked and Still Open',
@@ -89,9 +97,9 @@ export function hub(list) {
     body: `            <p><a class="back-button" href="/">&larr; Home</a></p>
             <h1>MCU fan theories</h1>
             <p class="tv-lede">The theories fans argue about most on Reddit and fan forums. Each one lays out the clues from the films, the best case for and against, and whether it came true. Got your own? Post it on the <a href="/boards/fan-theories">Fan Theories board</a>.</p>
-            <div class="tv-toc" role="navigation" aria-label="Jump to">${groups.map(([s]) => `<a href="#${s}">${esc(STATUS[s].label)}</a>`).join('')}</div>
-${groups.map(([s, l], i) => `            <section aria-labelledby="${s}"${i === 1 ? ' data-ad-mid' : ''}><h2 id="${s}">${esc(STATUS[s].label)}</h2>
-            <p>${esc(STATUS[s].blurb)}</p>
+            <div class="tv-toc" role="navigation" aria-label="Jump to">${groups.map(([s]) => `<a href="#${s}">${esc(LABEL(s).label)}</a>`).join('')}</div>
+${groups.map(([s, l], i) => `            <section aria-labelledby="${s}"${i === 1 ? ' data-ad-mid' : ''}><h2 id="${s}">${esc(LABEL(s).label)}</h2>
+            <p>${esc(LABEL(s).blurb)}</p>
             <ul class="th-grid">
 ${l.map(t => `                ${card(t)}`).join('\n')}
             </ul></section>`).join('\n')}`,
@@ -104,15 +112,15 @@ export function theoryPage(t, list, next) {
   return page({
     url: `/theories/${t.id}`,
     title: `${t.title}: MCU Fan Theory`,
-    desc: `${t.one_line} ${STATUS[t.status].label}.`.slice(0, 158),
+    desc: `${t.one_line} ${t.spoiler ? `What ${t.spoiler} did with it.` : `${STATUS[t.status].label}.`}`.slice(0, 158),
     starter: t.open_question || '',
     script: true,
     jsonld: { '@context': 'https://schema.org', '@type': 'Article', headline: t.title, description: t.one_line, url: `${SITE}/theories/${t.id}`, about: (t.films || []).map(f => ({ '@type': 'Movie', name: f })) },
     body: `            <p><a class="back-button" href="/theories/">&larr; All fan theories</a></p>
-            ${stamp(t.status)}
+            ${cardStamp(t)}
             <h1>${esc(t.title)}</h1>
             <p class="tv-lede">${esc(t.one_line)}</p>
-${t.hook ? `            <aside class="th-hook" aria-label="Why fans can't let it go"><b>Why fans can't let it go</b><p>${esc(t.hook)}</p></aside>\n` : ''}            <section aria-labelledby="h-what"><h2 id="h-what">What fans think</h2>
+${spoilerNote(t)}${t.hook ? `            <aside class="th-hook" aria-label="Why fans can't let it go"><b>Why fans can't let it go</b><p>${esc(t.hook)}</p></aside>\n` : ''}            <section aria-labelledby="h-what"><h2 id="h-what">What fans think</h2>
             <p>${esc(t.summary)}</p></section>
 ${background(t)}            <section class="th-board" aria-labelledby="h-board"><h2 id="h-board">The evidence board</h2>
             <ol class="th-clues">

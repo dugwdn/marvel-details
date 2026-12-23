@@ -9454,5 +9454,233 @@
   ],
   "spotted_by": null,
   "confidence": "high"
+ },
+ {
+  "id": "doomsday-mobius-1228",
+  "work": "Avengers: Doomsday",
+  "scene": "The ruined TVA",
+  "detail": "Mobius's watch has stopped at 12:28, a nod to Stan Lee's birthday on December 28.",
+  "kind": "Screen or text",
+  "question": "What time is on Mobius's watch in Avengers: Doomsday?",
+  "sources": [
+   {
+    "url": "https://www.gamesradar.com/entertainment/marvel-movies/avengers-doomsday-easter-eggs-marvel-references/",
+    "what": "article"
+   },
+   {
+    "url": "https://movieweb.com/avengers-doomsday-easter-eggs/",
+    "what": "article"
+   }
+  ],
+  "spotted_by": null,
+  "confidence": "medium"
+ },
+ {
+  "id": "doomsday-weekly-bugle",
+  "work": "Avengers: Doomsday",
+  "scene": "The opening on Earth-1127",
+  "detail": "The newspaper sign in Tobey Maguire's city reads Weekly Bugle, not Daily Bugle, one hint that this may not be the world of the Sam Raimi films.",
+  "kind": "Screen or text",
+  "question": "Is Earth-1127 the Raimi Spider-Man universe?",
+  "sources": [
+   {
+    "url": "https://www.gamesradar.com/entertainment/marvel-movies/avengers-doomsday-easter-eggs-marvel-references/",
+    "what": "article"
+   },
+   {
+    "url": "https://screenrant.com/avengers-doomsday-marvel-easter-eggs-mcu-references-cameos-comic-ties/",
+    "what": "article"
+   }
+  ],
+  "spotted_by": null,
+  "confidence": "medium"
+ },
+ {
+  "id": "doomsday-alex-ross-suit",
+  "work": "Avengers: Doomsday",
+  "scene": "The opening on Earth-1127",
+  "detail": "Tobey Maguire's new Spider-Man suit is based on concept art Alex Ross made for the 2002 film.",
+  "kind": "Costume",
+  "question": "Why does Tobey Maguire's Spider-Man suit look different in Doomsday?",
+  "sources": [
+   {
+    "url": "https://www.gamesradar.com/entertainment/marvel-movies/avengers-doomsday-easter-eggs-marvel-references/",
+    "what": "article"
+   },
+   {
+    "url": "https://movieweb.com/avengers-doomsday-easter-eggs/",
+    "what": "article"
+   }
+  ],
+  "spotted_by": null,
+  "confidence": "medium"
+ },
+ {
+  "id": "doomsday-kang-helmet",
+  "work": "Avengers: Doomsday",
+  "scene": "Doom's room in Latveria",
+  "detail": "A damaged Kang helmet is on display in Doom's room when Reed Richards visits.",
+  "kind": "Prop",
+  "question": "Is Kang in Avengers: Doomsday?",
+  "sources": [
+   {
+    "url": "https://www.gamesradar.com/entertainment/marvel-movies/avengers-doomsday-easter-eggs-marvel-references/",
+    "what": "article"
+   },
+   {
+    "url": "https://movieweb.com/avengers-doomsday-easter-eggs/",
+    "what": "article"
+   }
+  ],
+  "spotted_by": null,
+  "confidence": "medium"
+ },
+ {
+  "id": "doomsday-battleworld-model",
+  "work": "Avengers: Doomsday",
+  "scene": "Doom's room in Latveria",
+  "detail": "Behind Doom and Reed is a model of a planet pieced together from different parts, a look at what Doom is planning.",
+  "kind": "Prop",
+  "question": "What is the model in Doctor Doom's study?",
+  "sources": [
+   {
+    "url": "https://www.gamesradar.com/entertainment/marvel-movies/avengers-doomsday-easter-eggs-marvel-references/",
+    "what": "article"
+   },
+   {
+    "url": "https://screenrant.com/avengers-doomsday-marvel-easter-eggs-mcu-references-cameos-comic-ties/",
+    "what": "article"
+   }
+  ],
+  "spotted_by": null,
+  "confidence": "medium"
+ },
+ {
+  "id": "doomsday-khonshu-staff",
+  "work": "Avengers: Doomsday",
+  "scene": "Doom's room in Latveria",
+  "detail": "One of the objects in Doom's collection looks like the staff of Khonshu, the Egyptian god who gives Moon Knight his powers.",
+  "kind": "Prop",
+  "question": "Is Moon Knight in Avengers: Doomsday?",
+  "sources": [
+   {
+    "url": "https://movieweb.com/avengers-doomsday-easter-eggs/",
+    "what": "article"
+   },
+   {
+    "url": "https://screenrant.com/avengers-doomsday-marvel-easter-eggs-mcu-references-cameos-comic-ties/",
+    "what": "article"
+   }
+  ],
+  "spotted_by": null,
+  "confidence": "medium"
+ },
+ {
+  "id": "doomsday-ebbets-field",
+  "work": "Avengers: Doomsday",
+  "scene": "Our first look at Earth-828",
+  "detail": "The Fantastic Four's New York still has Ebbets Field, the Dodgers park torn down in 1960 in our world and tied to Steve Rogers in The First Avenger.",
+  "kind": "Location",
+  "question": "What stadium is in Avengers: Doomsday?",
+  "sources": [
+   {
+    "url": "https://www.gamesradar.com/entertainment/marvel-movies/avengers-doomsday-easter-eggs-marvel-references/",
+    "what": "article"
+   },
+   {
+    "url": "https://movieweb.com/avengers-doomsday-easter-eggs/",
+    "what": "article"
+   }
+  ],
+  "spotted_by": null,
+  "confidence": "medium"
+ },
+ {
+  "id": "doomsday-johnny-asks-steve",
+  "work": "Avengers: Doomsday",
+  "scene": "Steve's house on Earth-828",
+  "detail": "Johnny Storm asks Steve Rogers if he was in the Fantastic Four. Chris Evans played Johnny in the 2005 and 2007 films.",
+  "kind": "Callback",
+  "question": "Why does Johnny ask if Steve was in the Fantastic Four?",
+  "sources": [
+   {
+    "url": "https://www.gamesradar.com/entertainment/marvel-movies/avengers-doomsday-easter-eggs-marvel-references/",
+    "what": "article"
+   },
+   {
+    "url": "https://www.yahoo.com/entertainment/movies/article/avengers-doomsday-is-full-of-surprise-cameos-and-marvel-easter-eggs-did-you-spot-them-all-080000377.html",
+    "what": "article"
+   }
+  ],
+  "spotted_by": null,
+  "confidence": "medium"
+ },
+ {
+  "id": "doomsday-natasha-yelena",
+  "work": "Avengers: Doomsday",
+  "scene": "Steve meets Yelena",
+  "detail": "Steve tells Yelena Belova how much her sister Natasha meant to him, the first time the two have met.",
+  "kind": "Callback",
+  "question": "Does Steve Rogers talk about Black Widow in Doomsday?",
+  "sources": [
+   {
+    "url": "https://www.yahoo.com/entertainment/movies/article/avengers-doomsday-is-full-of-surprise-cameos-and-marvel-easter-eggs-did-you-spot-them-all-080000377.html",
+    "what": "article"
+   }
+  ],
+  "spotted_by": null,
+  "confidence": "medium"
+ },
+ {
+  "id": "doomsday-endgame-song",
+  "work": "Avengers: Doomsday",
+  "scene": "Steve and Peggy on Earth-828",
+  "detail": "\"It's Been a Long, Long Time\", the song Steve and Peggy danced to at the end of Endgame, is heard again.",
+  "kind": "Sound or music",
+  "question": "What song do Steve and Peggy have in Avengers: Doomsday?",
+  "sources": [
+   {
+    "url": "https://www.yahoo.com/entertainment/movies/article/avengers-doomsday-is-full-of-surprise-cameos-and-marvel-easter-eggs-did-you-spot-them-all-080000377.html",
+    "what": "article"
+   }
+  ],
+  "spotted_by": null,
+  "confidence": "medium"
+ },
+ {
+  "id": "doomsday-scott-book",
+  "work": "Avengers: Doomsday",
+  "scene": "Scott says goodbye before the mission",
+  "detail": "Scott shows Cassie his memoir, Look Out for the Little Guy, last seen in Quantumania and sold as a real book.",
+  "kind": "Callback",
+  "question": "What book does Ant-Man have in Avengers: Doomsday?",
+  "sources": [
+   {
+    "url": "https://www.gamesradar.com/entertainment/marvel-movies/avengers-doomsday-easter-eggs-marvel-references/",
+    "what": "article"
+   },
+   {
+    "url": "https://screenrant.com/avengers-doomsday-marvel-easter-eggs-mcu-references-cameos-comic-ties/",
+    "what": "article"
+   }
+  ],
+  "spotted_by": null,
+  "confidence": "medium"
+ },
+ {
+  "id": "doomsday-gary-tv",
+  "work": "Avengers: Doomsday",
+  "scene": "The television in the young heroes' apartment",
+  "detail": "Congressman Gary from Thunderbolts*, played by Wendell Pierce, is on the television.",
+  "kind": "Callback",
+  "question": "Which Thunderbolts* character is on TV in Doomsday?",
+  "sources": [
+   {
+    "url": "https://screenrant.com/avengers-doomsday-marvel-easter-eggs-mcu-references-cameos-comic-ties/",
+    "what": "article"
+   }
+  ],
+  "spotted_by": null,
+  "confidence": "medium"
  }
 ]

@@ -43,6 +43,13 @@
         .article-container ul { margin-left: 1.5rem; }
         .status { display: inline-block; font-size: max(17px, 0.75rem); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.15rem 0.5rem; border-radius: 3px; margin-left: 0.35rem; vertical-align: middle; }
         .status.reported { background: #b3202b; color: #fff; }
+        html body img.film-poster.film-poster.film-poster { display: block; width: 200px; height: auto; margin: 0 auto 1rem; border-radius: 4px; }
+        html body .comic-panel p { text-wrap: pretty; }
+        @media (min-width: 700px) {
+            html body img.film-poster.film-poster.film-poster { float: right; margin: 0 0 1rem 1.5rem; }
+            .film-poster ~ .scene-reference { display: flow-root; }
+            .trailer-block { clear: both; }
+        }
         footer { text-align: center; padding: 2rem 16px; }
         footer p { margin: 0.35rem 0; }
         article p, article li, .scene-reference, .article-item p { font-size: 17px; }
@@ -101,6 +108,7 @@
 
                 <div class="comic-strip">
                     <section class="comic-panel comic-splash comic-wide">
+                    <img class="film-poster" src="/img/posters/spider-man-brand-new-day.jpg" alt="Spider-Man: Brand New Day theatrical poster" width="480" height="720" decoding="async">
                     <p><strong>The short answer:</strong> Spider-Man: Brand New Day, released in US theaters on July 31, 2026, is packed with nods to the comics and to earlier MCU films. Below are the ones reported so far, each with where it was reported. We mark every item "reported" until we have checked it against the film ourselves with a scene and timestamp.</p>
                     <p>The movie is the biggest of 2026, past $2.4 billion worldwide according to Box Office Mojo, so expect this list to grow once the home release lets us check scenes frame by frame.</p>
                     <section class="trailer-block">
