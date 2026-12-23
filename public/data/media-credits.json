@@ -1,5 +1,5 @@
 {
- "updated": "2026-10-06",
+ "updated": "2026-12-23",
  "note": "Every image is a free-license Wikimedia Commons photo (checked with tools/fetch-media.py); every video is an official or licensed upload played with youtube-nocookie.com (checked with tools/find-trailers.py via youtube.com/oembed).",
  "images": [
   {
@@ -3552,6 +3552,53 @@
    "channel": "Marvel Entertainment",
    "sourceUrl": "https://www.youtube.com/watch?v=U1MqJBVn8Rk",
    "verified": "2026-10-06 via youtube.com/oembed"
+  },
+  {
+   "page": "/",
+   "film": "Avengers: Doomsday",
+   "year": 2026,
+   "kind": "official",
+   "youtubeId": "irVNGjRFZGk",
+   "title": "Avengers: Doomsday | Official Trailer | In Theaters December 18",
+   "channel": "Marvel Entertainment",
+   "sourceUrl": "https://www.youtube.com/watch?v=irVNGjRFZGk",
+   "verified": "2026-12-23 via youtube.com/oembed"
+  },
+  {
+   "page": "/articles/avengers-doomsday-easter-eggs",
+   "kind": "official",
+   "youtubeId": "irVNGjRFZGk",
+   "title": "Avengers: Doomsday | Official Trailer | In Theaters December 18",
+   "channel": "Marvel Entertainment",
+   "sourceUrl": "https://www.youtube.com/watch?v=irVNGjRFZGk",
+   "verified": "2026-12-23 via youtube.com/oembed"
+  },
+  {
+   "page": "/articles/avengers-doomsday-post-credits-scene",
+   "kind": "official",
+   "youtubeId": "irVNGjRFZGk",
+   "title": "Avengers: Doomsday | Official Trailer | In Theaters December 18",
+   "channel": "Marvel Entertainment",
+   "sourceUrl": "https://www.youtube.com/watch?v=irVNGjRFZGk",
+   "verified": "2026-12-23 via youtube.com/oembed"
+  },
+  {
+   "page": "/articles/who-dies-in-avengers-doomsday",
+   "kind": "official",
+   "youtubeId": "irVNGjRFZGk",
+   "title": "Avengers: Doomsday | Official Trailer | In Theaters December 18",
+   "channel": "Marvel Entertainment",
+   "sourceUrl": "https://www.youtube.com/watch?v=irVNGjRFZGk",
+   "verified": "2026-12-23 via youtube.com/oembed"
+  },
+  {
+   "page": "/articles/avengers-doomsday-ending-explained",
+   "kind": "official",
+   "youtubeId": "irVNGjRFZGk",
+   "title": "Avengers: Doomsday | Official Trailer | In Theaters December 18",
+   "channel": "Marvel Entertainment",
+   "sourceUrl": "https://www.youtube.com/watch?v=irVNGjRFZGk",
+   "verified": "2026-12-23 via youtube.com/oembed"
   }
  ],
  "posters": [
@@ -3612,9 +3659,6 @@
   },
   {
    "page": "/articles/spider-man-brand-new-day-easter-eggs",
-   "pages": [
-    "/"
-   ],
    "film": "Spider-Man: Brand New Day",
    "file": "/img/posters/spider-man-brand-new-day.jpg",
    "width": 480,
@@ -3623,6 +3667,20 @@
    "owner": "Sony Pictures / Marvel Studios",
    "basis": "fair use",
    "sourceUrl": "https://www.themoviedb.org/movie/969681"
+  },
+  {
+   "page": "/articles/avengers-doomsday-easter-eggs",
+   "pages": [
+    "/"
+   ],
+   "film": "Avengers: Doomsday",
+   "file": "/img/posters/avengers-doomsday.jpg",
+   "width": 480,
+   "height": 720,
+   "subject": "Avengers: Doomsday (2026) theatrical poster",
+   "owner": "Marvel Studios",
+   "basis": "fair use",
+   "sourceUrl": "https://movies.disney.com/avengers-doomsday"
   }
  ]
 }

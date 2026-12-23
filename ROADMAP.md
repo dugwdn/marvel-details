@@ -30,6 +30,18 @@ need his OK, accounts or his laptop; the rest Claude does on a branch with a PR.
   member id to `MOD_MEMBERS` and the free Turnstile keys (RUNBOOK
   "Message boards"). Reply emails need a Resend key later.
 
+## Avengers: Doomsday releases (started 2026-12-23)
+Doug: "an exhaustive amount of content related to the movie ... safely spread out to not flag google problems."
+Three pages a week at most. Each answers its own question, passes the thin check and links its sources. Before each
+batch: check Search Console indexing (stop adding pages if indexed pages fall), run the keyword check, re-read sources.
+Skip any topic a live page already answers, and improve that page instead.
+- Batch 1, 2026-12-23: easter eggs, post-credits scene, who dies, ending explained.
+- Batch 2, week of 2026-12-30: the full plot in order; cast and characters; what Battleworld is.
+- Batch 3, week of 2027-01-06: what happened to the X-Men; Doom's wife and son, Valeria and Malachi; Stark Solutions and the Tony of Earth-1438.
+- Batch 4, week of 2027-01-13: which Spider-Man is on Earth-1127; Loki's World Heart; the Haazareth witches.
+- Batch 5, week of 2027-01-20: God Emperor Doom, film and comics; who Doom is holding captive; how it sets up Secret Wars, with new fan theories.
+- Then: update the four batch 1 pages with anything the home release confirms.
+
 ## Next
 - Swap the Iron Man and Iron Man 2 trailers for Marvel's own uploads if they appear.
 - Portraits: 139 characters now have a credited actor photo (PR #35). 11 have no free photo on Wikipedia (Ebony Maw, Batroc, Cooper and Lila Barton, Karpov, Nomble, Yama, Corvus Glaive, Harley Keener, Cameron Klein, Carina); add a Commons file by hand in `tools/media-wanted.json` if one turns up.

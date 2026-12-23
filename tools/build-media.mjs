@@ -160,8 +160,8 @@ export function homeTop(m) {
 // of the week, the newest board posts, and three easter eggs. The actor wall follows it.
 const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const readJson = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
-export const NEWEST = { film: 'Spider-Man: Brand New Day', href: '/articles/spider-man-brand-new-day-easter-eggs',
-  line: 'Every easter egg, callback and comic reference fans have found so far, checked and explained.' };
+export const NEWEST = { film: 'Avengers: Doomsday', href: '/articles/avengers-doomsday-easter-eggs',
+  line: 'The easter eggs, the ending and the post-credits scene, explained. Spoilers stay on their own pages.' };
 const BOARD_PICKS = ['fan-theories', 'spider-man', 'easter-eggs'];
 
 export function homeHero(m) {
@@ -196,7 +196,7 @@ export function homeLead(m) {
     const t = film ? heroTrailer(m, film, null, 'Watch the trailer') : '';
     return `<article class="hl-theory" data-week-item${i === week ? '' : ' hidden'}>
                 ${t}
-                <p class="hl-verdict">${STAMP[h.status]}</p>
+                <p class="hl-verdict">${h.spoiler && h.status !== 'open' ? 'Answered: spoiler' : STAMP[h.status]}</p>
                 <h3><a href="/theories/${h.id}">${esc(h.title)}</a></h3>
                 <p>${esc(h.one_line)}</p>
                 <a class="hh-cta" href="/theories/${h.id}">See the evidence</a>

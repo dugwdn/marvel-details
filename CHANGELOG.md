@@ -3,6 +3,15 @@
 Newest first. Dates are when the change went live, or "not live" for
 merged-but-unpublished work.
 
+## 2026-12-23 (Avengers: Doomsday)
+
+- Four new articles: easter eggs, the post-credits scene (spoiler-free answer first), who dies, and the ending explained. Every plot fact links its source and is labeled as reported.
+- Home page leads with Avengers: Doomsday. Coming Soon shows it as out, with its opening numbers and the post-credits news.
+- Fan theories: 12 theories the film answered have a verdict and a source, 3 more have new notes. A new `spoiler` field in theories.json keeps those verdicts off every card, hub group and search description; they show only on the theory's own page, after a warning.
+- Character List: 811 characters (was 804), credited cast only. Trivia: 12 spotted details.
+- Six older theory pages got sourced comic background of their own; they had slipped just under the 300-word bar when the related cards changed.
+- The Brand New Day poster moved to its own article, since the home page now shows Doomsday's.
+
 ## Unreleased (site check, 2026-12-23)
 
 - Movie hub pages showed the cast gallery 15 times: each media build added another copy. It shows once now, a test checks it, and the Endgame page file is 73% smaller. Links to a single deleted scene land on that scene. Credits lines for Ironheart and Werewolf by Night no longer point at nothing, and callback, article and character links go straight to the page. An empty ad box takes no room on any screen. Web fonts no longer hold up the first paint, and pages keep the room for the Save buttons, so words stay put while a page loads.

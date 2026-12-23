@@ -39,8 +39,8 @@ html body .tv-chip[aria-pressed="true"] { background: var(--dym-text); color: va
 
 /* Fan theories: stamps, cards and the evidence board */
 .th-stamp { display: inline-block; justify-self: start; font: 800 max(17px,.875rem) var(--dym-head); letter-spacing: .08em; text-transform: uppercase; border: 2px solid currentColor; padding: .05rem .5rem; border-radius: 3px; transform: rotate(-3deg); }
-.th-stamp.confirmed { color: #1d7a3e; } .th-stamp.debunked { color: var(--dym-link); } .th-stamp.open { color: #8a5d00; } .th-stamp.partly { color: #3f51b5; }
-@media (prefers-color-scheme: dark) { .th-stamp.confirmed { color: #5fd38a; } .th-stamp.open { color: #f0c14b; } .th-stamp.partly { color: #9fa8ff; } }
+.th-stamp.confirmed { color: #1d7a3e; } .th-stamp.debunked { color: var(--dym-link); } .th-stamp.open { color: #8a5d00; } .th-stamp.partly { color: #3f51b5; } .th-stamp.spoiler { color: #6a1b9a; }
+@media (prefers-color-scheme: dark) { .th-stamp.confirmed { color: #5fd38a; } .th-stamp.open { color: #f0c14b; } .th-stamp.partly { color: #9fa8ff; } .th-stamp.spoiler { color: #d7a8ff; } }
 .th-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: .8rem; }
 .th-card { display: grid; gap: .5rem; align-content: start; height: 100%; box-sizing: border-box; padding: 1rem; background: var(--dym-surface); border: 1px solid var(--dym-line); border-radius: 8px; }
 .th-card h3 { margin: 0; font-size: 1.25rem; }

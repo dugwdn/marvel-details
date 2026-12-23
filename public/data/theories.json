@@ -1246,7 +1246,7 @@
    "id": "doom-is-tony-variant",
    "title": "Doctor Doom is a Tony Stark from another world",
    "one_line": "Robert Downey Jr.'s Doom is a dark Tony Stark variant from another universe.",
-   "summary": "When Downey was announced as Victor von Doom for Avengers: Doomsday, fans asked how Iron Man's face could end up on Marvel's biggest villain. The leading answer is that Doom is a Tony from another reality who went down a darker road, following MCU multiverse ideas from Loki and No Way Home. Fans also cite Thanos calling Tony 'cursed with knowledge' and comics where Tony and Doom swap roles. Downey has said he is playing Victor von Doom, but how the two faces connect is still unexplained.",
+   "summary": "When Downey was announced as Victor von Doom for Avengers: Doomsday, fans asked how Iron Man's face could end up on Marvel's biggest villain. The leading answer is that Doom is a Tony from another reality who went down a darker road, following MCU multiverse ideas from Loki and No Way Home. Fans also cite Thanos calling Tony 'cursed with knowledge' and comics where Tony and Doom swap roles. Downey said from the start that he was playing Victor von Doom.",
    "films": [
     "Avengers: Doomsday",
     "Avengers: Infinity War"
@@ -1255,9 +1255,9 @@
     "Doctor Doom",
     "Tony Stark"
    ],
-   "status": "open",
-   "status_note": "Doomsday opens December 18, 2026; Marvel has not explained why Doom looks like Tony.",
-   "status_source": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
+   "status": "debunked",
+   "status_note": "Kevin Feige told Empire that Doom is not a variant of another character. In the film Doom speaks of the Starks he has killed as other men. Why the two share a face is still not explained.",
+   "status_source": "https://screenrant.com/avengers-doomsday-rdj-doctor-doom-tony-stark-varient-clarified-kevin-feige/",
    "evidence": [
     {
      "point": "Downey, who played Tony Stark, is cast as Victor von Doom.",
@@ -1287,8 +1287,9 @@
     "https://www.tomsguide.com/entertainment/movies/ive-read-dozens-of-avengers-doomsday-theories-these-5-will-completely-blow-your-mind"
    ],
    "hook": "Iron Man's actor is playing Marvel's biggest villain. Fans think the face is not a coincidence.",
-   "open_question": "Would Doom be scarier as a Tony Stark gone wrong, or as a totally different man?",
-   "rank": 5
+   "open_question": "If Doom is not a Tony Stark, why do you think they share a face?",
+   "rank": 5,
+   "spoiler": "Avengers: Doomsday"
   },
   {
    "id": "tony-anchor-being",
@@ -1306,8 +1307,8 @@
     "Doctor Strange"
    ],
    "status": "open",
-   "status_note": "Nothing on screen names the MCU's anchor being; Feige would not say.",
-   "status_source": "https://www.inverse.com/entertainment/avengers-doomsday-tony-stark-doctor-doom-anchor-being-theory",
+   "status_note": "Doomsday gives another cause for the collapse: Doom removing Loki's World Heart. The reports we read do not mention an anchor being.",
+   "status_source": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
    "evidence": [
     {
      "point": "The TVA explains anchor beings and how their death unravels a universe.",
@@ -1337,7 +1338,8 @@
    ],
    "hook": "Deadpool & Wolverine explained anchor beings. Fans think the MCU lost its anchor in Endgame.",
    "open_question": "If Tony was the anchor, was saving the universe worth risking the whole timeline?",
-   "rank": 50
+   "rank": 50,
+   "spoiler": "Avengers: Doomsday"
   },
   {
    "id": "doom-wants-franklin",
@@ -1354,8 +1356,8 @@
     "Sue Storm"
    ],
    "status": "open",
-   "status_note": "The scene shows no dialogue and no motive; answers wait for Doomsday.",
-   "status_source": "https://www.looper.com/1921106/the-fantastic-four-first-steps-post-credits-scenes",
+   "status_note": "The film says Doom had been visiting Franklin uninvited. But the child he uses for his ritual is James Rogers, so what he wanted with Franklin is still not clear.",
+   "status_source": "https://screenrant.com/avengers-doomsday-marvel-easter-eggs-mcu-references-cameos-comic-ties/",
    "evidence": [
     {
      "point": "Doom sits by Franklin, holding his mask.",
@@ -1385,7 +1387,8 @@
    ],
    "hook": "Doom picks up baby Franklin after the credits. Fans think the most powerful kid alive is his real target.",
    "open_question": "Can Franklin's power be used for good if Doom is the one teaching him?",
-   "rank": 50
+   "rank": 50,
+   "spoiler": "Avengers: Doomsday"
   },
   {
    "id": "secret-wars-soft-reboot",
@@ -1402,7 +1405,7 @@
     "X-Men"
    ],
    "status": "open",
-   "status_note": "Secret Wars is not out until December 17, 2027.",
+   "status_note": "Doomsday ends with Doom building one new world from the last two universes. Whether that becomes the new MCU waits for Secret Wars on December 17, 2027.",
    "status_source": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
    "evidence": [
     {
@@ -1433,7 +1436,8 @@
    ],
    "hook": "In the comic, Secret Wars smashes universes together and builds a new one. Fans expect the MCU to do the same.",
    "open_question": "Would a fresh start after Secret Wars help the MCU or erase what fans loved?",
-   "rank": 50
+   "rank": 50,
+   "spoiler": "Avengers: Doomsday"
   },
   {
    "id": "avengers-vs-x-men-doomsday",
@@ -1452,8 +1456,8 @@
     "Shang-Chi",
     "Yelena Belova"
    ],
-   "status": "open",
-   "status_note": "Doomsday is not out yet; how the teams meet is unknown.",
+   "status": "confirmed",
+   "status_note": "They fight on Earth-10005 when the Avengers' group arrives with the cannon, then join forces against Doom.",
    "status_source": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
    "evidence": [
     {
@@ -1482,7 +1486,8 @@
    "coverage": [],
    "hook": "The X-Men from the old Fox films are in Doomsday. Fans expect them to fight the Avengers first.",
    "open_question": "In a fair fight, who wins: the Avengers or the X-Men?",
-   "rank": 50
+   "rank": 50,
+   "spoiler": "Avengers: Doomsday"
   },
   {
    "id": "thor-dies-in-doomsday",
@@ -1497,9 +1502,9 @@
     "Thor",
     "Doctor Doom"
    ],
-   "status": "open",
-   "status_note": "Doomsday opens December 18, 2026.",
-   "status_source": "https://www.superherohype.com/movies/680076-avengers-doomsday-trailer-ignites-fan-fear-this-mcu-hero-will-die-before-secret-wars",
+   "status": "confirmed",
+   "status_note": "Doom kills Thor in their duel, after Thor pulls off the mask and hesitates at the face he sees.",
+   "status_source": "https://www.thepinknews.com/2026/12/19/avengers-doomsday-deaths-2026/",
    "evidence": [
     {
      "point": "Thor kneels and prays to return to his daughter.",
@@ -1533,8 +1538,9 @@
     "https://fandomwire.com/avengers-doomsday-thor-teaser-trailer-chris-hemsworth-one-last-battle/"
    ],
    "hook": "Thor kneels and prays to get home to his daughter. Many fans hear a goodbye.",
-   "open_question": "Would Thor dying in Doomsday be a fitting end or a waste of the character?",
-   "rank": 50
+   "open_question": "Was this a fitting end for Thor, or a waste of him?",
+   "rank": 50,
+   "spoiler": "Avengers: Doomsday"
   },
   {
    "id": "steve-returns-as-nomad",
@@ -1549,9 +1555,9 @@
     "Steve Rogers",
     "Sam Wilson"
    ],
-   "status": "open",
-   "status_note": "Evans is confirmed to return; which Steve and under what name is unknown.",
-   "status_source": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
+   "status": "partly",
+   "status_note": "For almost all of the film he is simply Steve Rogers. At the end he is a gladiator on Doom's new world and the crowd shouts \"Nomad\".",
+   "status_source": "https://screenrant.com/avengers-doomsday-marvel-easter-eggs-mcu-references-cameos-comic-ties/",
    "evidence": [
     {
      "point": "A teaser shown before Avatar: Fire and Ash revealed Evans as Steve.",
@@ -1580,8 +1586,9 @@
     "https://www.scifinow.co.uk/cinema/chris-evans-on-steve-rogers-return-in-avengers-doomsday/"
    ],
    "hook": "The teaser says Steve Rogers will return, not Captain America. Fans noticed the difference.",
-   "open_question": "If Steve comes back, should he ever pick up a shield again?",
-   "rank": 50
+   "open_question": "Does Steve remember who he was when the crowd calls him Nomad?",
+   "rank": 50,
+   "spoiler": "Avengers: Doomsday"
   },
   {
    "id": "loki-holds-the-multiverse",
@@ -1598,8 +1605,8 @@
     "Doctor Doom",
     "Thor"
    ],
-   "status": "open",
-   "status_note": "Hiddleston returns in Doomsday; Loki's role there has not been shown.",
+   "status": "confirmed",
+   "status_note": "Doom needed him. He tore out the World Heart that Loki used to hold the timelines together, which killed Loki and started the collapse.",
    "status_source": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
    "evidence": [
     {
@@ -1629,8 +1636,9 @@
     "https://www.denofgeek.com/tv/the-mcu-predicted-the-loki-finale-12-years-ago"
    ],
    "hook": "Loki now sits at the end of time holding every timeline together. That makes him a target.",
-   "open_question": "Is Loki on that throne a hero, a prisoner, or both?",
-   "rank": 50
+   "open_question": "Was Loki's sacrifice wasted, or can Secret Wars still make it count?",
+   "rank": 50,
+   "spoiler": "Avengers: Doomsday"
   },
   {
    "id": "professor-x-hid-the-mutants",
@@ -1702,9 +1710,9 @@
     "Doctor Doom",
     "America Chavez"
    ],
-   "status": "open",
-   "status_note": "Nothing official confirms she survived or is in Doomsday.",
-   "status_source": null,
+   "status": "confirmed",
+   "status_note": "She is alive, and Doom has her. She is one of the heroes held in his vault, and he uses her power for his ritual.",
+   "status_source": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
    "evidence": [
     {
      "point": "Wanda destroys Wundagore and her death is not shown on screen.",
@@ -1733,8 +1741,9 @@
     "https://epicstream.com/article/how-the-scarlet-witch-could-return-in-avengers-doomsday-latverian-witch-theory"
    ],
    "hook": "A mountain fell on Wanda, but nobody saw a body, and that matters in comic book movies.",
-   "open_question": "Does Wanda deserve a redemption story after Multiverse of Madness?",
-   "rank": 50
+   "open_question": "Can Wanda turn her own magic back on Doom?",
+   "rank": 50,
+   "spoiler": "Avengers: Doomsday"
   },
   {
    "id": "tony-ai-backup",
@@ -1894,9 +1903,9 @@
     "Peter Parker",
     "Miles Morales"
    ],
-   "status": "open",
-   "status_note": "Marvel has not said what the signal is.",
-   "status_source": "https://en.wikipedia.org/wiki/Spider-Man:_Brand_New_Day",
+   "status": "partly",
+   "status_note": "It was off Earth, but it was not another Spider-Man. Doom had taken Tom Holland's Peter Parker and kept him in his vault.",
+   "status_source": "https://www.gamesradar.com/entertainment/marvel-movies/avengers-doomsday-easter-eggs-marvel-references/",
    "evidence": [
     {
      "point": "Ned's app detects a Spider-Man sighting away from Earth.",
@@ -1925,8 +1934,9 @@
     "https://www.comingsoon.net/?p=2170481"
    ],
    "hook": "After the credits, Ned's app finds a Spider-Man somewhere off Earth. Who is up there?",
-   "open_question": "Which Spider-Man would you most want to see answer that signal?",
-   "rank": 50
+   "open_question": "How does Peter get out of Doom's vault?",
+   "rank": 50,
+   "spoiler": "Avengers: Doomsday"
   },
   {
    "id": "doom-is-the-hero",
@@ -1943,9 +1953,9 @@
     "Franklin Richards",
     "Thanos"
    ],
-   "status": "open",
-   "status_note": "Doomsday is not out yet.",
-   "status_source": "https://www.looper.com/2165064/avengers-doomsday-fan-theories-make-sense/",
+   "status": "debunked",
+   "status_note": "He is not rescuing the multiverse. Doom starts the collapse himself, as payback for his family, then rules what is left.",
+   "status_source": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
    "evidence": [
     {
      "point": "Doomsday's premise is a collapsing multiverse.",
@@ -1972,8 +1982,9 @@
    "popularity": "Listed by Looper among Doomsday theories that make sense; discussed on fan countdown sites.",
    "coverage": [],
    "hook": "Infinity War told Thanos's side. Fans think Doomsday will make you understand Doom too.",
-   "open_question": "Can a villain be right about the problem and still be the villain?",
-   "rank": 50
+   "open_question": "Does losing his family make Doom easier to understand, or just more dangerous?",
+   "rank": 50,
+   "spoiler": "Avengers: Doomsday"
   },
   {
    "id": "red-skull-survived-tesseract",
@@ -4286,9 +4297,9 @@
     "Sue Storm",
     "Doctor Doom"
    ],
-   "status": "open",
-   "status_note": "Doomsday opens December 18, 2026.",
-   "status_source": null,
+   "status": "partly",
+   "status_note": "Earth-828 is Doom's home and Steve's hiding place, but the story is split between three Earths.",
+   "status_source": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
    "evidence": [
     {
      "point": "A rocket marked '4' arrives with the Fantastic Four theme playing.",
@@ -4323,7 +4334,8 @@
    ],
    "hook": "That rocket after the Thunderbolts* credits may not be the Fantastic Four coming to help. It may be a cry for help.",
    "open_question": "Would you rather see the Avengers fight on their own Earth or on the Fantastic Four's?",
-   "rank": 50
+   "rank": 50,
+   "spoiler": "Avengers: Doomsday"
   },
   {
    "id": "time-heist-created-doom",
@@ -4340,9 +4352,9 @@
     "Reed Richards",
     "Steve Rogers"
    ],
-   "status": "open",
-   "status_note": "Doomsday opens December 18, 2026.",
-   "status_source": null,
+   "status": "partly",
+   "status_note": "The heist itself is not to blame. Steve going back to Peggy is: when the couple arrived on Earth-828, it set off the accident that killed Doom's wife and son.",
+   "status_source": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
    "evidence": [
     {
      "point": "Doom says the Avengers are living stolen lives.",
@@ -4376,8 +4388,9 @@
     "https://www.tomsguide.com/entertainment/movies/ive-read-dozens-of-avengers-doomsday-theories-these-5-will-completely-blow-your-mind"
    ],
    "hook": "Doom tells the Avengers they're living 'stolen lives.' Fans think he blames them for what Endgame broke.",
-   "open_question": "If the Avengers' time heist did hurt other worlds, are they still the heroes?",
-   "rank": 11
+   "open_question": "Is Steve to blame for what happened to Doom's family?",
+   "rank": 11,
+   "spoiler": "Avengers: Doomsday"
   },
   {
    "id": "sentry-is-the-key-to-doomsday",
@@ -4393,9 +4406,9 @@
     "Sentry",
     "Doctor Doom"
    ],
-   "status": "open",
-   "status_note": "Doomsday opens December 18, 2026.",
-   "status_source": null,
+   "status": "debunked",
+   "status_note": "Thor is the one who comes close to beating Doom. Bob helps hold two worlds apart, and Doom's witches overpower the group.",
+   "status_source": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
    "evidence": [
     {
      "point": "Bob has avoided his Sentry suit for 14 months.",
@@ -4429,8 +4442,9 @@
     "https://www.superherohype.com/?p=689227"
    ],
    "hook": "The most powerful New Avenger has refused to put on his suit for over a year. Doom may change that.",
-   "open_question": "Is it fair to ask Bob to use powers that nearly destroyed New York?",
-   "rank": 50
+   "open_question": "What should Bob's job be in Secret Wars?",
+   "rank": 50,
+   "spoiler": "Avengers: Doomsday"
   },
   {
    "id": "riri-sold-her-soul",
@@ -4648,9 +4662,9 @@
     "Cassie Lang",
     "Billy Maximoff"
    ],
-   "status": "open",
-   "status_note": "The team is being formed on screen, but no Young Avengers project is announced.",
-   "status_source": null,
+   "status": "partly",
+   "status_note": "Doomsday shows Kamala, Kate Bishop and Cassie Lang working together. No Young Avengers film or show has been announced.",
+   "status_source": "https://www.gamesradar.com/entertainment/marvel-movies/avengers-doomsday-easter-eggs-marvel-references/",
    "evidence": [
     {
      "point": "Kamala tells Kate, 'I'm putting together a team, and I want you on it.'",
@@ -4680,7 +4694,8 @@
    ],
    "hook": "Kamala Khan knocked on Kate Bishop's door with a Nick Fury line. The next generation of Avengers is forming.",
    "open_question": "Who belongs on Kamala's team, and who should lead it?",
-   "rank": 50
+   "rank": 50,
+   "spoiler": "Avengers: Doomsday"
   },
   {
    "id": "steve-met-red-skull-returning-stone",
