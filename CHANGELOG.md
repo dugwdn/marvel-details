@@ -5,7 +5,7 @@ merged-but-unpublished work.
 
 ## Unreleased (site check, 2026-12-23)
 
-- - Movie hub pages showed the cast gallery 15 times: each media build added another copy. It shows once now, a test checks it, and the Endgame page file is 73% smaller. Links to a single deleted scene land on that scene. Credits lines for Ironheart and Werewolf by Night no longer point at nothing, and callback, article and character links go straight to the page. An empty ad box takes no room on any screen. Web fonts no longer hold up the first paint, and pages keep the room for the Save buttons, so words stay put while a page loads.
+- Movie hub pages showed the cast gallery 15 times: each media build added another copy. It shows once now, a test checks it, and the Endgame page file is 73% smaller. Links to a single deleted scene land on that scene. Credits lines for Ironheart and Werewolf by Night no longer point at nothing, and callback, article and character links go straight to the page. An empty ad box takes no room on any screen. Web fonts no longer hold up the first paint, and pages keep the room for the Save buttons, so words stay put while a page loads.
 
 ## Unreleased (Live Edit up to date, 2026-12-23)
 
