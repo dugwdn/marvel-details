@@ -8,8 +8,16 @@
 // 2 minutes, once). This site checks the pass against the plugin's public key and starts a
 // 30-day owner session (a random token in an HttpOnly cookie; only its SHA-256 is stored).
 //
+// Photos: with createLiveEdit({ media: 'MEDIA' }) (an R2 bucket binding) pictures go to R2 under
+// site/<host>/<name> (free up to 10 GB), and each photo as it was uploaded under
+// site/<host>/originals/<name>, kept for good and shown only to the owner. Without R2 they go to KV.
+// Drafts: words and photo changes not saved yet are kept in KV "drafts" until they are saved, so a
+// closed tab or a lost connection never loses them.
+//
 // Storage: one KV namespace bound as LIVE_EDIT: "items" (every override), "img:<id>" (uploaded
-// pictures), "sess:<hash>" (owner sessions), "used:<nonce>" (spent passes), "key" (the public key).
+// pictures), "sess:<hash>" (owner sessions), "used:<nonce>" (spent passes), "key" (the public key),
+// "bak:<YYYY-MM-DD>" (backups: every edit as it stood before the first save of that day, kept
+// BACKUP_DAYS). The owner downloads everything at /__live-edit/backup and can put a day back.
 // Visitors' page views read "items" from this Worker's memory or Cloudflare's edge cache (kept
 // VISITOR_SECONDS), not from KV: the free plan allows 100,000 KV reads a day across every site, and
 // one read per page view used half of it on 2026-10-13. Only the owner (cookie) reads KV every time.
@@ -19,6 +27,8 @@
 //   const liveEdit = createLiveEdit({ siteWide: 'header, footer' });
 //   const r = await liveEdit.handle(req, env); if (r) return r;   // its own /__live-edit/* routes
 //   return liveEdit.page(req, env, await env.ASSETS.fetch(req));   // adds edits (and the editor) to HTML pages
+// React apps (one page that draws every address itself): createLiveEdit({ react: true, ... }) sends
+// every page's edits with each page load and keeps them on through React's redraws.
 import { APPLY_JS, EDITOR_JS } from './live-edit-assets.js';
 
 const HQ = 'https://webdesignnerd.com';
@@ -28,7 +38,13 @@ const COOKIE = 'wdn_le';
 const SESSION_DAYS = 30;
 const MAX_ITEMS = 500;
 const MAX_LEN = 20000;
-const MAX_IMG = 10 * 1024 * 1024;
+const MAX_IMG = 10 * 1024 * 1024;   // pictures kept in KV
+const MAX_IMG_R2 = 25 * 1024 * 1024; // pictures kept in R2 (createLiveEdit({ media: 'BUCKET' }))
+const MAX_DRAFTS = 200;
+const MAX_HELD = 300;
+const DRAFT_DAYS = 30; // unsaved words left on the server are offered back for this long
+const BACKUP_DAYS = 90; // daily backups of the edits are kept this long
+const KV_SHORTEST = 30; // KV's shortest read cache (Cloudflare changelog 2026-01-30)
 const VISITOR_SECONDS = 300; // how long a visitor can see the previous edits after Doug saves (he sees his own at once)
 const IMG_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp', 'image/avif': 'avif' };
 
@@ -108,11 +124,45 @@ export function cleanHtml(html) {
 
 const plain = s => String(s || '').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();
 
+const okUrl = u => typeof u === 'string' && u.length < 2000 && /^(https:\/\/|\/(?!\/))/i.test(u) && !/["'<>\s]/.test(u);
+// Same rules as live-edit-apply.js (safeSrcset, safeSizes, cleanFrame, SIZE_NAMES).
+const okSrcset = s => typeof s === 'string' && s.length < 2000 && s.split(',').every(p => /^\s*(https:\/\/|\/(?!\/))[^\s"'<>,]+\s+\d{2,5}w\s*$/i.test(p));
+const okSizes = s => typeof s === 'string' && s.length < 300 && /^[\w\s().:,%-]+$/.test(s);
+const SIZE_NAMES = ['phone', 'tablet', 'laptop', 'big'];
+const num = (v, lo, hi) => { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, Math.round(n * 100) / 100)) : null; };
+
 function cleanValue(type, v) {
   if (type === 'image') {
     const src = v && typeof v.src === 'string' ? v.src.trim() : '';
-    if (!/^(https:\/\/|\/(?!\/))/i.test(src) || /["'<>\s]/.test(src)) throw new Error('That picture address will not work.');
-    return { src, alt: v && typeof v.alt === 'string' ? plain(v.alt).slice(0, 300) : '' };
+    if (!okUrl(src)) throw new Error('That picture address will not work.');
+    const out = { src, alt: v && typeof v.alt === 'string' ? plain(v.alt).slice(0, 300) : '' };
+    const w = num(v.w, 1, 20000), h = num(v.h, 1, 20000);
+    if (w && h) { out.w = Math.round(w); out.h = Math.round(h); }
+    if (okSrcset(v.srcset)) { out.srcset = v.srcset.trim(); if (okSizes(v.sizes)) out.sizes = v.sizes.trim(); }
+    // The photo as it was uploaded, kept for good (never shown to visitors).
+    if (okUrl(v.original)) out.original = v.original;
+    if (v.frame && typeof v.frame === 'object') {
+      const frame = {};
+      for (const s of SIZE_NAMES) {
+        const f = v.frame[s];
+        if (!f || typeof f !== 'object') continue;
+        const x = num(f.x, 0, 100), y = num(f.y, 0, 100), z = num(f.z, 1, 4);
+        if (x == null || y == null || z == null) continue;
+        const one = { x, y, z };
+        // The photo's own box for this size (ADR-131): width %, shape, where it sits; g = which side cover fills.
+        const w = num(f.w, 10, 100), r = num(f.r, 0.2, 5);
+        if (w != null && f.w != null) one.w = w;
+        if (r != null && f.r != null) one.r = r;
+        if (['l', 'c', 'r'].includes(f.p)) one.p = f.p;
+        if (['w', 'h'].includes(f.g)) one.g = f.g;
+        frame[s] = one;
+      }
+      if (Object.keys(frame).length) out.frame = frame;
+    }
+    if (Array.isArray(v.hide)) { const hide = SIZE_NAMES.filter(s => v.hide.includes(s)); if (hide.length) out.hide = hide; }
+    // A background photo goes inside url(""), so it may not hold parens or backslashes.
+    if (v.bg === true) { if (/[()\\]/.test(src)) throw new Error('That picture address will not work.'); out.bg = true; }
+    return out;
   }
   const html = typeof v === 'string' ? v : '';
   if (html.length > MAX_LEN) throw new Error('That text is too long.');
@@ -130,7 +180,9 @@ export function cleanItem(input) {
   const tag = String(input.tag || '').toLowerCase();
   if (!/^[a-z][a-z0-9]{0,9}$/.test(tag)) throw new Error('Unknown element.');
   const type = input.type === 'image' ? 'image' : 'text';
-  if (type === 'image' && tag !== 'img') throw new Error('Pictures only replace pictures.');
+  const bg = type === 'image' && input.value && input.value.bg === true;
+  if (type === 'image' && tag !== 'img' && !bg) throw new Error('Pictures only replace pictures.');
+  if (bg && tag === 'img') throw new Error('Pictures only replace pictures.');
   const prev = [];
   for (const p of Array.isArray(input.prev) ? input.prev.slice(-10) : []) {
     try { if (p && 'value' in p) prev.push({ value: cleanValue(type, p.value), t: String(p.t || '').slice(0, 40) }); } catch { /* drop a bad old version */ }
@@ -142,6 +194,25 @@ export function cleanItem(input) {
     t: new Date().toISOString(),
     prev,
   };
+}
+
+// Hold mode: the changes that wait for Save. Each is cleaned like a saved one, and none is ever
+// shown to visitors. { ops: { id: { op: 'set', item, t } | { op: 'remove', t } }, cleared }
+const ISO = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d{1,3})?Z$/;
+export function cleanHeld(input) {
+  const out = { ops: {}, cleared: input && ISO.test(String(input.cleared || '')) ? String(input.cleared) : '' };
+  const all = input && input.ops && typeof input.ops === 'object' ? Object.entries(input.ops) : [];
+  all.sort((a, b) => String((b[1] && b[1].t) || '').localeCompare(String((a[1] && a[1].t) || '')));
+  for (const [id, op] of all.slice(0, MAX_HELD)) {
+    const t = String((op && op.t) || '');
+    if (!ISO.test(t)) continue;
+    if (op.op === 'remove') {
+      if (id.length <= 1100 && /^(\*|\/[^\s<>"]*) [^<{}\x00-\x1f]+$/.test(id)) out.ops[id] = { op: 'remove', t };
+    } else if (op.op === 'set') {
+      try { const it = cleanItem(op.item); it.t = t; out.ops[it.id] = { op: 'set', item: it, t }; } catch { /* a bad one is left out */ }
+    }
+  }
+  return out;
 }
 
 // ---- The pass from webdesignnerd.com ----
@@ -179,6 +250,22 @@ export async function verifyPass(token, host, keyB64, now = Date.now()) {
 export function createLiveEdit(options = {}) {
   const o = Object.assign({ siteWide: 'body > header, body > footer, header, footer', skip: '', binding: 'LIVE_EDIT', fetch: (u, i) => fetch(u, i) }, options);
   const kvOf = env => env[o.binding];
+  // visitorSeconds: how long visitors may see the edits from before a save (0 = read KV on every
+  // page view with KV's shortest cache, 30 s, so a save shows on the next load where it was made and
+  // within about 30 seconds everywhere else; costs one KV read per view).
+  const keep = Number.isFinite(o.visitorSeconds) && o.visitorSeconds >= 0 ? Math.floor(o.visitorSeconds) : VISITOR_SECONDS;
+  // mediaHost: keep photos under one host's folder in R2, so several addresses that share one
+  // KV store (a live site and its demo) also share their photos. Default: the page's own host.
+  const mediaDir = url => 'site/' + (o.mediaHost || url.host) + '/';
+  const r2Of = env => (o.media && env[o.media] && typeof env[o.media].put === 'function' ? env[o.media] : null);
+  // A search-friendly file name from the editor ("blue-patio-front-door-960.webp"), made unique.
+  const fileName = (req, ext) => {
+    const m = /filename="([^"]*)"/i.exec(req.headers.get('content-disposition') || '');
+    const base = (m ? m[1] : '').toLowerCase().replace(/\.[a-z0-9]{2,5}$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+    const rand = hex(crypto.getRandomValues(new Uint8Array(3)).buffer);
+    return (base ? base + '-' : '') + rand + '.' + ext;
+  };
+  const okName = n => /^[a-z0-9][a-z0-9_.-]{0,120}$/i.test(n) && !n.includes('..');
 
   async function owner(req, env) {
     const kv = kvOf(env);
@@ -187,8 +274,9 @@ export function createLiveEdit(options = {}) {
     return (await kv.get('sess:' + (await sha256(token)))) === '1';
   }
 
-  async function items(kv, fresh) {
-    const all = await kv.get('items', fresh ? { type: 'json' } : { type: 'json', cacheTtl: 60 });
+  // ttl: seconds KV may serve its copy at this location (KV's own default is 60, its shortest 30).
+  async function items(kv, fresh, ttl = 60) {
+    const all = await kv.get('items', fresh ? { type: 'json' } : { type: 'json', cacheTtl: ttl });
     return all && typeof all === 'object' ? all : {};
   }
 
@@ -200,21 +288,29 @@ export function createLiveEdit(options = {}) {
   async function visitorItems(kv, url, now = Date.now()) {
     const hit = memo.get(url.host);
     if (hit && hit.until > now) return hit.all;
+    // Older versions are the owner's only, so they never go into the shared copy.
+    const shared = async () => Object.fromEntries(Object.entries(await items(kv, false, keep ? 60 : KV_SHORTEST)).map(([id, { prev, ...rest }]) => [id, rest]));
+    if (!keep) return shared();
     let all = null;
     const cache = edgeCache();
     try { const r = cache && await cache.match(cacheKey(url)); if (r) all = await r.json(); } catch { /* fall back to KV */ }
     if (!all) {
-      // Older versions are the owner's only, so they never go into the shared copy.
-      all = Object.fromEntries(Object.entries(await items(kv, false)).map(([id, { prev, ...rest }]) => [id, rest]));
-      try { if (cache) await cache.put(cacheKey(url), new Response(JSON.stringify(all), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=' + VISITOR_SECONDS } })); } catch { /* still fine without it */ }
+      all = await shared();
+      try { if (cache) await cache.put(cacheKey(url), new Response(JSON.stringify(all), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=' + keep } })); } catch { /* still fine without it */ }
     }
-    memo.set(url.host, { all, until: now + VISITOR_SECONDS * 1000 });
+    memo.set(url.host, { all, until: now + keep * 1000 });
     return all;
   }
   // After a save: this instance and this data center show the new edits at once; others within VISITOR_SECONDS.
-  async function saved(kv, url, all) {
+  // before: the edits as they were before this save (JSON). The first save of each day keeps them
+  // as that day's backup, so any day's starting point can be put back.
+  async function saved(kv, url, all, before) {
+    if (before != null) {
+      const k = 'bak:' + new Date().toISOString().slice(0, 10);
+      if (!(await kv.get(k))) await kv.put(k, before, { expirationTtl: BACKUP_DAYS * 86400 });
+    }
     await kv.put('items', JSON.stringify(all));
-    memo.set(url.host, { all, until: Date.now() + VISITOR_SECONDS * 1000 });
+    if (keep) memo.set(url.host, { all, until: Date.now() + keep * 1000 });
     try { const cache = edgeCache(); if (cache) await cache.delete(cacheKey(url)); } catch { /* expires on its own */ }
   }
 
@@ -260,7 +356,16 @@ export function createLiveEdit(options = {}) {
     }
 
     if (path.startsWith('img/') && (req.method === 'GET' || req.method === 'HEAD')) {
-      const { value, metadata } = await kv.getWithMetadata(path.replace('img/', 'img:'), { type: 'arrayBuffer', cacheTtl: 86400 });
+      const name = path.slice(4);
+      if (!okName(name)) return new Response('Not found', { status: 404 });
+      const r2 = r2Of(env);
+      const obj = r2 && await r2.get(mediaDir(url) + name);
+      if (obj) return new Response(req.method === 'HEAD' ? null : obj.body, { headers: {
+        'content-type': (obj.httpMetadata && obj.httpMetadata.contentType) || 'application/octet-stream',
+        'cache-control': 'public, max-age=31536000, immutable',
+        'x-content-type-options': 'nosniff',
+      } });
+      const { value, metadata } = await kv.getWithMetadata('img:' + name, { type: 'arrayBuffer', cacheTtl: 86400 });
       if (!value) return new Response('Not found', { status: 404 });
       return new Response(req.method === 'HEAD' ? null : value, { headers: {
         'content-type': (metadata && metadata.type) || 'application/octet-stream',
@@ -271,34 +376,120 @@ export function createLiveEdit(options = {}) {
 
     // Everything below changes something: the owner only, from this site's own pages.
     if (!(await owner(req, env))) return fail('Only the site owner can edit.', 403);
+
+    // A photo as it was uploaded (owner only, never cached by others).
+    if (path.startsWith('original/') && req.method === 'GET') {
+      const name = path.slice(9);
+      if (!okName(name)) return new Response('Not found', { status: 404 });
+      const r2 = r2Of(env);
+      const obj = r2 && await r2.get(mediaDir(url) + 'originals/' + name);
+      let body = obj && obj.body, ctype = obj && obj.httpMetadata && obj.httpMetadata.contentType;
+      if (!obj) { const k = await kv.getWithMetadata('orig:' + name, { type: 'arrayBuffer' }); body = k.value; ctype = k.metadata && k.metadata.type; }
+      if (!body) return new Response('Not found', { status: 404 });
+      return new Response(body, { headers: { 'content-type': ctype || 'application/octet-stream', 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff', 'content-disposition': 'attachment; filename="' + name + '"' } });
+    }
+    // Unsaved changes kept on the server (owner only).
+    if (path === 'draft' && req.method === 'GET') return json({ drafts: await liveDrafts(kv) }, 200, { 'cache-control': 'private, no-store' });
+
+    // Backups (owner only). A download is a plain link, so it is checked by the owner cookie alone.
+    // Hold mode: the changes kept until Save (owner only).
+    if (path === 'held' && req.method === 'GET') return json(await heldState(kv), 200, { 'cache-control': 'private, no-store' });
+    if (path === 'backup' && req.method === 'GET') {
+      const day = new Date().toISOString().slice(0, 10);
+      return new Response(JSON.stringify({ site: url.host, saved: new Date().toISOString(), items: await items(kv, true) }, null, 1), { headers: {
+        'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, no-store',
+        'content-disposition': `attachment; filename="${url.host}-live-edit-${day}.json"`,
+      } });
+    }
+    if (path === 'backups' && req.method === 'GET') {
+      const days = [];
+      let cursor;
+      do { const r = await kv.list({ prefix: 'bak:', cursor }); for (const k of r.keys) days.push(k.name.slice(4)); cursor = r.list_complete ? null : r.cursor; } while (cursor);
+      return json({ days: days.sort().reverse() });
+    }
+
     if (!sameOrigin(req, url)) return fail('Wrong origin.', 403);
+
+    // Put a day's backup back, or a downloaded backup file (its "items"). Today's backup keeps
+    // what was there before, so a restore can itself be undone.
+    if (path === 'restore' && req.method === 'POST') {
+      let back;
+      const day = url.searchParams.get('day');
+      if (day) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return fail('Unknown day.');
+        back = await kv.get('bak:' + day, { type: 'json' });
+        if (!back) return fail('There is no backup for that day.', 404);
+      } else {
+        try { const j = await req.json(); back = j && j.items; } catch { return fail('That file is not a Live Edit backup.'); }
+        if (!back || typeof back !== 'object' || Array.isArray(back)) return fail('That file is not a Live Edit backup.');
+      }
+      const all = {};
+      for (const it of Object.values(back)) {
+        try { const c = cleanItem(it); c.t = typeof it.t === 'string' ? it.t.slice(0, 40) : c.t; all[c.id] = c; } catch { /* skip a bad one */ }
+        if (Object.keys(all).length >= MAX_ITEMS) break;
+      }
+      const now = await items(kv, true);
+      await saved(kv, url, all, JSON.stringify(now));
+      return json({ restored: Object.keys(all).length });
+    }
 
     if (path === 'item' && req.method === 'POST') {
       let it;
       try { it = cleanItem(await req.json()); } catch (e) { return fail(e.message); }
       const all = await items(kv, true);
+      const before = JSON.stringify(all);
       if (!all[it.id] && Object.keys(all).length >= MAX_ITEMS) return fail('Too many saved changes. Use Original on a few first.');
       all[it.id] = it;
-      await saved(kv, url, all);
+      await saved(kv, url, all, before);
       return json(it);
     }
     if (path === 'item' && req.method === 'DELETE') {
       const id = url.searchParams.get('id') || '';
       const all = await items(kv, true);
       if (!all[id]) return fail('That change was already removed.', 404);
+      const before = JSON.stringify(all);
       delete all[id];
-      await saved(kv, url, all);
+      await saved(kv, url, all, before);
       return json({ removed: id });
+    }
+    if (path === 'draft' && req.method === 'POST') {
+      let j;
+      try { j = await req.json(); } catch { return fail('Nothing to keep.'); }
+      const drafts = await liveDrafts(kv);
+      if (j && j.item) {
+        let it;
+        try { it = cleanItem(j.item); } catch (e) { return fail(e.message); }
+        drafts[it.id] = { item: it, t: it.t };
+        const ids = Object.keys(drafts).sort((a, b) => String(drafts[b].t).localeCompare(String(drafts[a].t)));
+        for (const id of ids.slice(MAX_DRAFTS)) delete drafts[id];
+      } else {
+        const id = String((j && j.id) || '');
+        if (!drafts[id]) return json({ kept: false });
+        delete drafts[id];
+      }
+      await kv.put('drafts', JSON.stringify(drafts));
+      return json({ kept: true });
+    }
+    if (path === 'held' && req.method === 'POST') {
+      let j;
+      try { j = await req.json(); } catch { return fail('Nothing to keep.'); }
+      const state = cleanHeld(j);
+      await kv.put('held', JSON.stringify(state));
+      return json({ kept: Object.keys(state.ops).length });
     }
     if (path === 'upload' && req.method === 'POST') {
       const type = (req.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
       if (!IMG_TYPES[type]) return fail('Pictures must be JPG, PNG, GIF, WebP or AVIF.');
+      const r2 = r2Of(env);
+      const max = r2 ? MAX_IMG_R2 : MAX_IMG;
       const body = await req.arrayBuffer();
       if (!body.byteLength) return fail('That picture is empty.');
-      if (body.byteLength > MAX_IMG) return fail('That picture is over 10 MB. Try a smaller one.');
-      const id = b64u.enc(crypto.getRandomValues(new Uint8Array(12))) + '.' + IMG_TYPES[type];
-      await kv.put('img:' + id, body, { metadata: { type } });
-      return json({ url: '/__live-edit/img/' + id });
+      if (body.byteLength > max) return fail('That picture is over ' + (max >> 20) + ' MB. Try a smaller one.');
+      const original = req.headers.get('x-wdn-le-original') === '1';
+      const name = fileName(req, IMG_TYPES[type]);
+      if (r2) await r2.put(mediaDir(url) + (original ? 'originals/' : '') + name, body, { httpMetadata: { contentType: type } });
+      else await kv.put((original ? 'orig:' : 'img:') + name, body, { metadata: { type } });
+      return json({ url: '/__live-edit/' + (original ? 'original/' : 'img/') + name });
     }
     return fail('Not found', 404);
   }
@@ -315,13 +506,19 @@ export function createLiveEdit(options = {}) {
     }
     const all = isOwner ? await items(kv, true) : await visitorItems(kv, url);
     const pagePath = url.pathname || '/';
-    const mine = Object.values(all).filter(it => it.scope === '*' || it.scope === pagePath);
+    // A React app changes pages without asking the server, so it gets every page's edits.
+    const mine = Object.values(all).filter(it => o.react || it.scope === '*' || it.scope === pagePath);
     if (!mine.length && !isOwner) return res;
 
     const shown = isOwner ? mine : mine.map(({ prev, ...rest }) => rest);
-    let html = '<script data-wdn-live-edit>' + APPLY_JS + '\nWDNLiveEdit.apply(document,' + scriptJson(shown) + ',' + scriptJson({ page: pagePath, siteWide: o.siteWide }) + ');</script>';
-    if (isOwner) {
-      const cfg = { items: mine, page: pagePath, siteWide: o.siteWide, skip: o.skip, open: url.searchParams.has('wdn-edit') };
+    let html = '<script data-wdn-live-edit>' + APPLY_JS + '\nWDNLiveEdit.apply(document,' + scriptJson(shown) + ',' + scriptJson({ page: pagePath, siteWide: o.siteWide, react: !!o.react }) + ');</script>';
+    // Inside the editor's All sizes preview: the changes only, never a second editor.
+    if (isOwner && !url.searchParams.has('wdn-le-frame')) {
+      const cfg = { items: mine, page: pagePath, siteWide: o.siteWide, skip: o.skip, open: url.searchParams.has('wdn-edit'), react: !!o.react, backups: '/__live-edit' };
+      // The site's look editor, opened on this page from the bar (ADR-144): a same-site address with {page} in it.
+      if (o.lookUrl) cfg.lookUrl = o.lookUrl;
+      // ?wdn-le-hold: changes are kept until Save instead of going live one by one.
+      if (url.searchParams.has('wdn-le-hold')) cfg.hold = await heldState(kv);
       html += '<script data-wdn-live-edit>' + EDITOR_JS + '\nWDNLiveEdit.startEditor((function(c){c.adapter=WDNLiveEdit.restAdapter({base:"/__live-edit",uploadUrl:"/__live-edit/upload"});return c;})(' + scriptJson(cfg) + '));</script>';
     }
     const out = inject(res, html);
@@ -333,6 +530,21 @@ export function createLiveEdit(options = {}) {
   }
 
   return { handle, page, owner };
+}
+
+async function heldState(kv) {
+  const s = await kv.get('held', { type: 'json' });
+  return cleanHeldShape(s);
+}
+const cleanHeldShape = s => ({ ops: s && s.ops && typeof s.ops === 'object' ? s.ops : {}, cleared: (s && typeof s.cleared === 'string' && s.cleared) || '' });
+
+// The server's unsaved changes, without any older than DRAFT_DAYS.
+async function liveDrafts(kv) {
+  const all = await kv.get('drafts', { type: 'json' });
+  const out = {};
+  const since = Date.now() - DRAFT_DAYS * 86400000;
+  if (all && typeof all === 'object') for (const [id, d] of Object.entries(all)) if (d && d.item && Date.parse(d.t) > since) out[id] = d;
+  return out;
 }
 
 // End of <body>, with HTMLRewriter on Cloudflare (tests pass their own).
