@@ -3,6 +3,10 @@
 Newest first. Dates are when the change went live, or "not live" for
 merged-but-unpublished work.
 
+## 2026-12-23 (Live Edit changes one place, not live)
+
+- Live Edit (the owner's on-page editor): a word change now applies only to the place clicked. A new **Change it everywhere** button does the whole site. An edit never replaces a button or typing box anymore. Copied from dugwdn/wdn-website PR 244 (ADR-148 there).
+
 ## 2026-12-23 (content finder, no change to the site)
 
 - `node tools/find-new.mjs` lists new Marvel theories, rumors, reviews, trailers and reader posts from 11 feeds and our own boards. A scheduled task runs it every two weeks and turns the best leads into a pull request of three new pages at most (`docs/features/CONTENT-FINDER.md`).
