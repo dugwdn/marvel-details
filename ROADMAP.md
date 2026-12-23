@@ -32,24 +32,24 @@ need his OK, accounts or his laptop; the rest Claude does on a branch with a PR.
 
 ## Avengers: Doomsday releases (started 2026-12-23)
 Doug: "an exhaustive amount of content related to the movie ... safely spread out to not flag google problems."
-Three pages a week at most. Each answers its own question, passes the thin check and links its sources. Before each
+Three pages every two weeks at most (Doug 2026-12-23, "only biweekly"), in the same run as the content finder. Each answers its own question, passes the thin check and links its sources. Before each
 batch: check Search Console indexing (stop adding pages if indexed pages fall), run the keyword check, re-read sources.
 Skip any topic a live page already answers, and improve that page instead.
 - Batch 1, 2026-12-23: easter eggs, post-credits scene, who dies, ending explained.
 - Order set by Keyword Planner, 2026-12-23 (US, all languages, Dec 2025 to Nov 2026, so before release; report in
   `/mnt/project-files/Marketing/keyword-planner/results-2026-12-23/`). Google's ranges, never single numbers.
-- Batch 2, Tue 2026-12-29: cast and characters, answering "is Deadpool in it" and "is Spider-Man in it" on the same page
+- Batch 2, Thu 2027-01-07: cast and characters, answering "is Deadpool in it" and "is Spider-Man in it" on the same page
   (each 10K-100K); what to watch before Doomsday (10K-100K, only useful while it is in theaters); what Battleworld is (10K-100K).
-- Batch 3, Tue 2027-01-05: Doctor Doom explained: his face, powers and Latveria (doctor doom 100K-1M, the others 10K-100K; leave
+- Batch 3, Thu 2027-01-21: Doctor Doom explained: his face, powers and Latveria (doctor doom 100K-1M, the others 10K-100K; leave
   "is Doom Tony Stark" to the live theory page); God Emperor Doom, film and comics (10K-100K); Avengers: Secret Wars, what we
   know, cast and new fan theories (100K-1M; cast 10K-100K).
-- Batch 4, Tue 2027-01-12: Doom's family, Valeria and Malachi (valeria von doom 10K-100K); Franklin Richards (10K-100K);
+- Batch 4, Thu 2027-02-04: Doom's family, Valeria and Malachi (valeria von doom 10K-100K); Franklin Richards (10K-100K);
   what happened to the X-Men (under 10K).
-- Batch 5, Tue 2027-01-19: the universe numbers, 616, 828, 1127 and 1438, with that Spider-Man and the Stark Solutions Tony
+- Batch 5, Thu 2027-02-18: the universe numbers, 616, 828, 1127 and 1438, with that Spider-Man and the Stark Solutions Tony
   (earth 616 10K-100K); Molecule Man and the Beyonders, comics and whether the film uses them (each 10K-100K); the full plot
   in order, with Loki's World Heart, the Haazareth witches and Doom's captives as parts of it (under 10K).
 - No page of its own: runtime (10K-100K) goes on the post-credits page, which already answers "how long do I stay".
-- Content finder runs (every two weeks from 2027-01-07) add no new pages until batch 5 is out; they update existing pages and save page ideas below.
+- Until batch 5 is out, new leads the content finder turns up update existing pages or are saved as page ideas below.
 - Then: update the four batch 1 pages with anything the home release confirms.
 
 ## Next
