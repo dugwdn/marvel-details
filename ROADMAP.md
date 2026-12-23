@@ -36,10 +36,19 @@ Three pages a week at most. Each answers its own question, passes the thin check
 batch: check Search Console indexing (stop adding pages if indexed pages fall), run the keyword check, re-read sources.
 Skip any topic a live page already answers, and improve that page instead.
 - Batch 1, 2026-12-23: easter eggs, post-credits scene, who dies, ending explained.
-- Batch 2, week of 2026-12-30: the full plot in order; cast and characters; what Battleworld is.
-- Batch 3, week of 2027-01-06: what happened to the X-Men; Doom's wife and son, Valeria and Malachi; Stark Solutions and the Tony of Earth-1438.
-- Batch 4, week of 2027-01-13: which Spider-Man is on Earth-1127; Loki's World Heart; the Haazareth witches.
-- Batch 5, week of 2027-01-20: God Emperor Doom, film and comics; who Doom is holding captive; how it sets up Secret Wars, with new fan theories.
+- Order set by Keyword Planner, 2026-12-23 (US, all languages, Dec 2025 to Nov 2026, so before release; report in
+  `/mnt/project-files/Marketing/keyword-planner/results-2026-12-23/`). Google's ranges, never single numbers.
+- Batch 2, Tue 2026-12-29: cast and characters, answering "is Deadpool in it" and "is Spider-Man in it" on the same page
+  (each 10K-100K); what to watch before Doomsday (10K-100K, only useful while it is in theaters); what Battleworld is (10K-100K).
+- Batch 3, Tue 2027-01-05: Doctor Doom explained: his face, powers and Latveria (doctor doom 100K-1M, the others 10K-100K; leave
+  "is Doom Tony Stark" to the live theory page); God Emperor Doom, film and comics (10K-100K); Avengers: Secret Wars, what we
+  know, cast and new fan theories (100K-1M; cast 10K-100K).
+- Batch 4, Tue 2027-01-12: Doom's family, Valeria and Malachi (valeria von doom 10K-100K); Franklin Richards (10K-100K);
+  what happened to the X-Men (under 10K).
+- Batch 5, Tue 2027-01-19: the universe numbers, 616, 828, 1127 and 1438, with that Spider-Man and the Stark Solutions Tony
+  (earth 616 10K-100K); Molecule Man and the Beyonders, comics and whether the film uses them (each 10K-100K); the full plot
+  in order, with Loki's World Heart, the Haazareth witches and Doom's captives as parts of it (under 10K).
+- No page of its own: runtime (10K-100K) goes on the post-credits page, which already answers "how long do I stay".
 - Content finder runs (every two weeks from 2027-01-07) add no new pages until batch 5 is out; they update existing pages and save page ideas below.
 - Then: update the four batch 1 pages with anything the home release confirms.
 
