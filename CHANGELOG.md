@@ -3,6 +3,10 @@
 Newest first. Dates are when the change went live, or "not live" for
 merged-but-unpublished work.
 
+## Unreleased (site check, 2026-12-23)
+
+- Movie hub pages showed the cast gallery 15 times: each media build added another copy. It shows once now, a test checks it, and the Endgame page file is 73% smaller. Links to a single deleted scene land on that scene. Credits lines for Ironheart and Werewolf by Night no longer point at nothing, and callback, article and character links go straight to the page. An empty ad box takes no room on any screen. Web fonts no longer hold up the first paint, and pages keep the room for the Save buttons, so words stay put while a page loads.
+
 ## Unreleased (Live Edit up to date, 2026-12-23)
 
 - Doug's on-page editor (`functions/_lib/live-edit/`, copied from dugwdn/wdn-website) is the current version. It reads each page once instead of once per saved edit (wdn ADR-147), and brings the tools added there since October: photo zoom, move, size and hide per screen size, background photos, repeated words changed everywhere by default with Only this page, unsaved words kept, and daily backups with Put back an earlier day. Saved edits show exactly as before.

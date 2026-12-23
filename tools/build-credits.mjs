@@ -13,7 +13,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const usedOn = (x) => {
   const pages = [x.page, ...(x.pages || [])];
   if (x.character || /^\/characters\//.test(x.page)) pages.push('/');
-  return [...new Set(pages)].map((p) => `<a href="${esc(p)}">${p === '/' ? 'home page' : esc(p)}</a>`).join(', ');
+  return [...new Set(pages)].map((p) => `<a href="${esc(p === '/characters/all' ? '/characters/all/' : p)}">${p === '/' ? 'home page' : esc(p)}</a>`).join(', ');
 };
 const imgs = data.images.map((i) =>
   `<li><strong>${esc(i.subject)}</strong><br>Photo: ${esc(i.author)}, <a href="${esc(i.licenseUrl)}" rel="nofollow noopener">${esc(i.license)}</a>, <a href="${esc(i.sourceUrl)}" rel="nofollow noopener">via Wikimedia Commons</a>${i.changes ? ` (${esc(i.changes)})` : ''}.<br>Used on ${usedOn(i)}.</li>`
@@ -29,8 +29,9 @@ const vids = data.videos.map((v) =>
 // source, the license and a note of our changes: one line per title lives here.
 const triviaFile = path.join(ROOT, 'data/trivia.json');
 const trivia = fs.existsSync(triviaFile) ? JSON.parse(fs.readFileSync(triviaFile, 'utf8')) : null;
-const triviaList = trivia ? trivia.works.map((w) =>
-  `<li><a href="/trivia/${esc(w.slug)}">${esc(w.work)} trivia</a>: adapted from <a href="${esc(w.source)}" rel="nofollow noopener">${esc(w.work)}/Trivia</a> on the Marvel Cinematic Universe Wiki (revision ${esc(w.revid)}).</li>`
+const triviaList = trivia ? trivia.works.map((w) => !w.source
+  ? `<li><a href="/trivia/${esc(w.slug)}">${esc(w.work)} trivia</a>: our own list, with the sources named beside each fact.</li>`
+  : `<li><a href="/trivia/${esc(w.slug)}">${esc(w.work)} trivia</a>: adapted from <a href="${esc(w.source)}" rel="nofollow noopener">${esc(w.work)}/Trivia</a> on the Marvel Cinematic Universe Wiki (revision ${esc(w.revid)}).</li>`
 ).join('\n            ') : '';
 
 const html = `<!DOCTYPE html>

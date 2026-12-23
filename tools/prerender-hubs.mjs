@@ -36,7 +36,7 @@ fill('rabbit-holes/index.html', 'holes-container', holes.map(h =>
 // Callbacks: where each one is set up and where it pays off.
 const cbs = data('callbacks.json').callbacks;
 fill('callbacks/index.html', 'callbacks-results', `<ul class="prerender-list">\n${cbs.map(c =>
-  `<li><a href="/callbacks/callback-${esc(c.id)}.html">${esc(c.title)}</a>: set up in ${esc(c.foreshadow.movieTitle)} (${c.foreshadow.movieYear}), ${esc(c.foreshadow.scene.charAt(0).toLowerCase() + c.foreshadow.scene.slice(1))}; paid off in ${esc(c.fulfillment.movieTitle)} (${c.fulfillment.movieYear}), ${esc(c.fulfillment.scene.charAt(0).toLowerCase() + c.fulfillment.scene.slice(1))}.</li>`).join('\n')}\n</ul>`);
+  `<li><a href="/callbacks/callback-${esc(c.id)}">${esc(c.title)}</a>: set up in ${esc(c.foreshadow.movieTitle)} (${c.foreshadow.movieYear}), ${esc(c.foreshadow.scene.charAt(0).toLowerCase() + c.foreshadow.scene.slice(1))}; paid off in ${esc(c.fulfillment.movieTitle)} (${c.fulfillment.movieYear}), ${esc(c.fulfillment.scene.charAt(0).toLowerCase() + c.fulfillment.scene.slice(1))}.</li>`).join('\n')}\n</ul>`);
 
 // Deleted scenes: grouped by film, with running time and where the scene was released.
 const scenes = data('deleted-scenes.json').deletedScenes;

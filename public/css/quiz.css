@@ -1,7 +1,7 @@
 /* Marvel quiz (/quiz/). Colors and fonts come from theme.css. */
 .quiz-main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 16px 3rem; }
 .quiz-head { padding: 1.4rem 1.5rem; margin: 1rem 0 2rem; }
-.quiz-head h1 { font-family: 'Bangers', Impact, 'Arial Black', sans-serif; font-weight: 400; letter-spacing: .04em; font-size: clamp(2.1rem, 6vw, 3.4rem); line-height: 1.05; margin: 0 0 .7rem; }
+.quiz-head h1 { font-family: 'Bangers', 'Bangers Fallback', Impact, 'Arial Black', sans-serif; font-weight: 400; letter-spacing: .04em; font-size: clamp(2.1rem, 6vw, 3.4rem); line-height: 1.05; margin: 0 0 .7rem; }
 .quiz-head p { margin: 0 0 .6rem; font-size: 1.08rem; line-height: 1.55; }
 .quiz-main .detail-section { margin-bottom: 2.2rem; padding: 2rem 1.4rem 1.3rem; }
 .quiz-main .detail-section p { line-height: 1.6; margin: 0 0 .9rem; }
@@ -22,7 +22,7 @@ html body .quiz-tier:disabled { opacity: .6; cursor: default; }
 .quiz-tier-hard { --tier: #c62828; }
 .quiz-tier-inevitable { --tier: #5b2a9a; }
 .quiz-tier-level { font: 700 max(17px,.8rem)/1.2 var(--dym-head); text-transform: uppercase; letter-spacing: .08em; }
-.quiz-tier-name { font-family: 'Bangers', Impact, sans-serif; font-size: 2rem; letter-spacing: .05em; line-height: 1; }
+.quiz-tier-name { font-family: 'Bangers', 'Bangers Fallback', Impact, sans-serif; font-size: 2rem; letter-spacing: .05em; line-height: 1; }
 .quiz-tier-blurb { font-size: max(17px, .98rem); line-height: 1.4; }
 .quiz-tier-pts { font-size: max(17px, .85rem); font-weight: 600; opacity: .95; margin-top: auto; }
 
@@ -46,17 +46,17 @@ html body .quiz-choice.is-right { background: #1b7a34; color: #fff; }
 html body .quiz-choice.is-wrong { background: #b3202b; color: #fff; }
 .quiz-letter { flex: none; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; background: #ffd60a; color: #111; border: 2px solid #000; border-radius: 50%; font: 700 max(17px,.95rem) var(--dym-head); }
 .quiz-feedback { border-top: 3px dashed var(--dym-line); padding-top: 1rem; }
-.quiz-verdict { font-family: 'Bangers', Impact, sans-serif; font-size: 1.8rem; letter-spacing: .05em; margin: 0 0 .4rem !important; }
+.quiz-verdict { font-family: 'Bangers', 'Bangers Fallback', Impact, sans-serif; font-size: 1.8rem; letter-spacing: .05em; margin: 0 0 .4rem !important; }
 .quiz-verdict.is-right { color: #1b7a34; }
 .quiz-verdict.is-wrong { color: #b3202b; }
-html body .quiz-go { background: #ffd60a; color: #111; border: 3px solid #000; border-radius: 6px; box-shadow: 4px 4px 0 #000; padding: .55rem 1.2rem .45rem; font: 400 1.25rem 'Bangers', Impact, sans-serif; letter-spacing: .05em; cursor: pointer; }
+html body .quiz-go { background: #ffd60a; color: #111; border: 3px solid #000; border-radius: 6px; box-shadow: 4px 4px 0 #000; padding: .55rem 1.2rem .45rem; font: 400 1.25rem 'Bangers', 'Bangers Fallback', Impact, sans-serif; letter-spacing: .05em; cursor: pointer; }
 html body .quiz-go:hover { background: #ffe55c; }
 html body .quiz-go-alt { background: #c62828; color: #fff; }
 html body .quiz-go-alt:hover { background: #e0303c; }
 html body .quiz-link { background: none; border: 0; box-shadow: none; padding: 0; color: var(--dym-link); text-decoration: underline; font: 600 max(17px,1rem) var(--dym-body); text-transform: none; letter-spacing: 0; cursor: pointer; }
 html body .quiz-link:hover { background: none; color: var(--dym-link-hover); }
 .quiz-actions { display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: center; }
-.quiz-big { font-family: 'Bangers', Impact, sans-serif; font-size: 3rem; letter-spacing: .04em; line-height: 1; margin: 0 0 .5rem !important; }
+.quiz-big { font-family: 'Bangers', 'Bangers Fallback', Impact, sans-serif; font-size: 3rem; letter-spacing: .04em; line-height: 1; margin: 0 0 .5rem !important; }
 .quiz-up[hidden], .quiz-timer[hidden] { display: none; }
 .quiz-up { background: #ffd60a; color: #111; border: 3px solid #000; padding: .5rem .8rem; font-weight: 600; display: inline-block; }
 .quiz-progress { height: 16px; border: 2px solid #000; background: var(--dym-line); margin: 0 0 .7rem; max-width: 520px; }

@@ -70,6 +70,10 @@ const SceneCards = {
       }
       if (countEl) countEl.textContent = `Showing ${scenes.length} deleted scene${scenes.length !== 1 ? 's' : ''}`;
       container.innerHTML = scenes.map(scene => SceneCards.card(scene)).join('');
+      // Links such as /scenes/iron-man-1-scenes#im1-scene-007 point at cards that are drawn
+      // just now, after the browser looked for the address, so go there once they exist.
+      const wanted = /^#[\w-]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+      if (wanted && container.contains(wanted)) wanted.scrollIntoView({ block: 'start' });
     } catch (error) {
       console.error('Error loading deleted scenes:', error);
       container.innerHTML = '<p class="error-message">Error loading scenes. Please try again.</p>';
