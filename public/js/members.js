@@ -173,7 +173,7 @@ function saveButton(key, meta, opts) {
     b.innerHTML = `${ICONS.save}${on ? 'Saved' : 'Save'}`;
     b.title = on ? 'Saved to My Marvel. Tap to remove.' : 'Save to My Marvel';
   };
-  b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); api.toggleSave(key, meta()); });
+  b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); api.toggleSave(key, meta()); if (api.isSaved(key)) window.WDNMotion?.pulse(b, 'save'); });
   document.addEventListener('dym:change', paint);
   paint();
   return b;

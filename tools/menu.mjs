@@ -47,6 +47,8 @@ const STYLE = '<link rel="stylesheet" href="/css/theme.css">';
 const MEMBERS = '<script type="module" src="/js/members.js"></script>';
 const SEARCH = '<script type="module" src="/js/search.js"></script>';
 // Typing boxes stay in view above the on-screen keyboard (Doug's standing rule, 2026-10-06; see CLAUDE.md).
+// Shared motion (dugwdn/wdn-website tools/site-standard/motion): press, growing question boxes, picture wipes below the first screen.
+const MOTION = '<script src="/js/motion.js" defer data-wipe="main figure img"></script>';
 const KEYBOARD = '<script type="module" src="/js/keyboard.js"></script>';
 // Sign-in pop-up for signed-out visitors after 12 seconds (Doug's standing rule, 2026-10-07; see CLAUDE.md).
 const SIGNIN_POPUP = '<script type="module" src="/js/signin-popup.js"></script>';
@@ -258,6 +260,7 @@ export function addMenu(html, rel) {
   if (!html.includes('/css/theme.css')) html = html.replace('</head>', `    ${STYLE}\n</head>`);
   if (!html.includes('/js/members.js')) html = html.replace('</body>', `    ${MEMBERS}\n</body>`);
   if (!html.includes('/js/search.js')) html = html.replace('</body>', `    ${SEARCH}\n</body>`);
+  if (!html.includes('/js/motion.js')) html = html.replace('</body>', `    ${MOTION}\n</body>`);
   if (!html.includes('/js/keyboard.js')) html = html.replace('</body>', `    ${KEYBOARD}\n</body>`);
   if (!html.includes('/js/menu.js')) html = html.replace('</body>', `    ${MENU_JS}\n</body>`);
   if (!html.includes('/js/signin-popup.js')) html = html.replace('</body>', `    ${SIGNIN_POPUP}\n</body>`);
