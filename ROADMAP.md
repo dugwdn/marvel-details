@@ -40,6 +40,7 @@ Skip any topic a live page already answers, and improve that page instead.
 - Batch 3, week of 2027-01-06: what happened to the X-Men; Doom's wife and son, Valeria and Malachi; Stark Solutions and the Tony of Earth-1438.
 - Batch 4, week of 2027-01-13: which Spider-Man is on Earth-1127; Loki's World Heart; the Haazareth witches.
 - Batch 5, week of 2027-01-20: God Emperor Doom, film and comics; who Doom is holding captive; how it sets up Secret Wars, with new fan theories.
+- Content finder runs (every two weeks from 2027-01-07) add no new pages until batch 5 is out; they update existing pages and save page ideas below.
 - Then: update the four batch 1 pages with anything the home release confirms.
 
 ## Next
