@@ -3,7 +3,7 @@
 Newest first. Dates are when the change went live, or "not live" for
 merged-but-unpublished work.
 
-## 2026-12-23 (Live Edit changes one place, not live)
+## 2026-12-23 (Live Edit changes one place)
 
 - Live Edit (the owner's on-page editor): a word change now applies only to the place clicked. A new **Change it everywhere** button does the whole site. An edit never replaces a button or typing box anymore. Copied from dugwdn/wdn-website PR 244 (ADR-148 there).
 
