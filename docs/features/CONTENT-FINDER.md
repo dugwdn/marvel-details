@@ -4,7 +4,7 @@ Every two weeks, look for new Marvel theories, rumors, reviews, trailers and rea
 into one pull request. Asked for by Doug, 2026-12-23. **Nothing goes live until Doug types "merge N".**
 
 ## A run, step by step
-1. Check that the last finder PR and any Tuesday Doomsday PR are merged. If one is still open, add to it or wait; never stack two.
+1. Check that the last PR from this job is merged. If it is still open, add to it or wait; never stack two.
 2. Search Console (`sc-domain:mcueastereggs.com`): compare the last 14 days with the 14 before, and spot-check that recent
    pages are indexed. If impressions or indexed pages are falling, add no new pages this run; improve existing ones.
 3. `node tools/find-new.mjs --days 15 --out <scratch>/leads.md`. In a cloud session set `NODE_USE_ENV_PROXY=1`.
@@ -23,8 +23,8 @@ into one pull request. Asked for by Doug, 2026-12-23. **Nothing goes live until 
      words, links. Never a review page per film, never another outlet's rating marked up as ours.
    - **Trailer:** `media-credits.json`, official uploads only (`tools/find-trailers.py` checks the channel).
    - **Article:** one question, one page, sources listed.
-7. **At most three new pages per run, and never more than three new pages in one week across all jobs.** While ROADMAP still
-   has Doomsday batches to publish, a finder run adds no new pages.
+7. **At most three new pages per run, and one run every two weeks (Doug, "only biweekly").** While ROADMAP still has
+   Doomsday batches, the next batch is the three pages, and other leads only update existing pages.
 8. Run the builders, `npm test`, `node scripts/thin-check.mjs`, `node tools/check-links.mjs`; look at 390px and desktop.
 9. Open a draft PR to `phase-1-build`. Send Doug one short list: what is new, one line each, with the preview link.
    If nothing is worth adding, say nothing and open no PR.
