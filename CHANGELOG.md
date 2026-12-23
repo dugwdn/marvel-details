@@ -3,6 +3,10 @@
 Newest first. Dates are when the change went live, or "not live" for
 merged-but-unpublished work.
 
+## Unreleased (Live Edit up to date, 2026-12-23)
+
+- Doug's on-page editor (`functions/_lib/live-edit/`, copied from dugwdn/wdn-website) is the current version. It reads each page once instead of once per saved edit (wdn ADR-147), and brings the tools added there since October: photo zoom, move, size and hide per screen size, background photos, repeated words changed everywhere by default with Only this page, unsaved words kept, and daily backups with Put back an earlier day. Saved edits show exactly as before.
+
 ## Unreleased (motion, 2026-12-22)
 
 - Buttons press when tapped, question boxes grow open instead of jumping, and a finished save, copy or send answers with one short beat. Nothing moves for visitors who ask for less motion. Words, looks and addresses are unchanged.
