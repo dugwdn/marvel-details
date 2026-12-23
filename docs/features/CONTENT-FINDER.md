@@ -9,6 +9,9 @@ into one pull request. Asked for by Doug, 2026-12-23. **Nothing goes live until 
    pages are indexed. If impressions or indexed pages are falling, add no new pages this run; improve existing ones.
 3. `node tools/find-new.mjs --days 15 --out <scratch>/leads.md`. In a cloud session set `NODE_USE_ENV_PROXY=1`.
    Then a few web searches for what the feeds miss (fan theories, rumors, official trailers).
+   Every run also refreshes `/upcoming/`: dates, cast, trailers and the "Last checked" date (this replaced the Monday news
+   scan, turned off 2026-12-23). A title that came out since the last run is added to `mcu-characters.json`
+   (`python3 tools/build-directory.py`), with the character count on `/characters/` and in CLAUDE.md.
 4. Drop leads a live page already answers. Update that page instead: a new clue, a new verdict, a new source.
 5. Keyword check on what is left. Keep only questions people really search for.
 6. Write, in this order of preference:
