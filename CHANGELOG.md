@@ -5,6 +5,7 @@ merged-but-unpublished work.
 
 ## 2026-12-23 (Live Edit changes one place)
 
+- Live Edit (the owner's on-page editor): **Change it everywhere** now shows only on headings and buttons, the things that repeat on purpose. Running text, tool names and other single words change only where they are clicked. Copied from dugwdn/wdn-website (ADR-149 there).
 - Live Edit (the owner's on-page editor): a word change now applies only to the place clicked. A new **Change it everywhere** button does the whole site. An edit never replaces a button or typing box anymore. Copied from dugwdn/wdn-website PR 244 (ADR-148 there).
 
 ## 2026-12-23 (content finder, no change to the site)
