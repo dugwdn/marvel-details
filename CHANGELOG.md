@@ -3,6 +3,11 @@
 Newest first. Dates are when the change went live, or "not live" for
 merged-but-unpublished work.
 
+## Not live (help Google find the articles, 2026-12-24)
+
+- The Iron Man, Iron Man 2, Avengers and Endgame pages now list the articles about that film (`articles` in `public/data/movie-hubs.json`). Five articles were linked from only one or two pages, and Google had not fetched them.
+- `tools/build-hubs.mjs` no longer adds a second poster each time it runs.
+
 ## 2026-12-23 (Live Edit changes one place)
 
 - Live Edit (the owner's on-page editor): **Change it everywhere** now shows only on headings and buttons, the things that repeat on purpose. Running text, tool names and other single words change only where they are clicked. Copied from dugwdn/wdn-website (ADR-149 there).
