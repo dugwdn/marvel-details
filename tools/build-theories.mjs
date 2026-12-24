@@ -43,7 +43,8 @@ const GROUPS = Object.entries({ ...STATUS, spoiler: SPOILER }).sort(([, a], [, b
 const cardStamp = t => groupOf(t) === 'spoiler' ? `<span class="th-stamp spoiler">Answered: spoiler</span>` : stamp(t.status);
 const spoilerNote = t => t.spoiler ? `            <aside class="th-hook" aria-label="Spoiler warning"><b>Spoiler warning</b><p>This page says what happens in ${esc(t.spoiler)}.</p></aside>\n` : '';
 const stamp = s => `<span class="th-stamp ${esc(s)}">${esc(STATUS[s].label)}</span>`;
-const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+// An archived copy (the original page is gone) still shows the name of the site it came from.
+const host = u => { try { return new URL(String(u).replace(/^https:\/\/web\.archive\.org\/web\/\d+\//, '')).hostname.replace(/^www\./, ''); } catch { return u; } };
 const ext = (u, text) => `<a href="${esc(u)}" rel="noopener nofollow" target="_blank">${esc(text || host(u))}</a>`;
 const place = t => { const w = t.origin?.where || ''; return /^unknown/i.test(w) ? '' : w.split(' (')[0]; };
 // Card line: "Started on r/FanTheories, 2019", "Fans talking since 2024" or nothing.
