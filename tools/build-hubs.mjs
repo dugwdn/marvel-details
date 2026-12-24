@@ -86,6 +86,13 @@ ${film.details.map(detailCard).join('\n')}
             <h3 class="section-title">${film.creditsScenes.length ? 'Credits Scenes' : 'After the Credits'}</h3>${creditsNote}${credits}
         </div>`);
 
+  if (film.articles?.length) {
+    out.push(`
+        <div class="subsection">
+            <h3 class="section-title">Articles About This Film</h3>
+            ${linkList(film.articles.map((slug) => site.articles.find((a) => a.u === `/articles/${slug}`)).map((a) => ({ href: a.u, label: a.t.replace(/&#x27;/g, "'") })))}
+        </div>`);
+  }
   if (scenes.length && exists(scenePage)) {
     out.push(`
         <div class="subsection">
@@ -123,7 +130,7 @@ ${film.details.map(detailCard).join('\n')}
 
 // Trailer blocks and figures (photos with credits) stay as they are on the page.
 export function keptBlocks(container) {
-  const blocks = container.match(/\n[ \t]*(?:<section class="(?:trailer-block|media-gallery)"[\s\S]*?<\/section>|<figure[\s\S]*?<\/figure>)/g) || [];
+  const blocks = container.match(/\n[ \t]*(?:<section class="(?:trailer-block|media-gallery)"[\s\S]*?<\/section>|<figure(?! class="film-poster")[\s\S]*?<\/figure>)/g) || [];
   return blocks.join('\n') + (blocks.length ? '\n' : '');
 }
 
@@ -134,6 +141,7 @@ export function build() {
     callbacks: read('data/callbacks.json').callbacks,
     characters: read('data/characters.json').characters,
     holes: read('data/rabbit-holes.json').rabbitHoles,
+    articles: read('data/search-pages.json').filter((p) => p.k === 'Article'),
   };
   for (const film of hubs) {
     const file = path.join(ROOT, 'movies', `${film.id}.html`);

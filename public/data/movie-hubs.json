@@ -112,6 +112,9 @@
             "url": "https://www.cnet.com/culture/entertainment/marvel-cinematic-universe-post-credits-scenes-ranked-as-shang-chi-hits-theaters/"
           }
         }
+      ],
+      "articles": [
+        "iron-man-mark-i-cave-box-of-scraps"
       ]
     },
     {
@@ -237,6 +240,11 @@
             "url": "https://variety.com/lists/marvel-studios-post-credits-scenes-ranked/"
           }
         }
+      ],
+      "articles": [
+        "natalie-rushman-black-widow-iron-man-2",
+        "iron-man-2-whiplash-ivan-vanko",
+        "iron-man-2-green-drink"
       ]
     },
     {
@@ -338,6 +346,11 @@
             "url": "https://www.thrillist.com/entertainment/nation/the-avengers-battle-of-new-york-joss-whedon"
           }
         }
+      ],
+      "articles": [
+        "avengers-shawarma-post-credits-scene",
+        "avengers-loki-scepter-mind-stone",
+        "how-vision-got-the-mind-stone"
       ]
     },
     {
@@ -553,7 +566,14 @@
         }
       ],
       "creditsScenes": [],
-      "creditsNote": "The original 2019 release has no mid- or post-credits scene. As the score fades at the very end, you can hear only a faint metal clanging, widely read as Tony Stark forging his first armor in the cave in Iron Man (source: Den of Geek, https://www.denofgeek.com/movies/avengers-endgame-post-credits-sound-explained/). The 2019 'With Bonus Content' re-release added about seven minutes after the credits, including a Stan Lee tribute and a deleted scene (source: IGN, https://www.ign.com/articles/2019/06/20/avengers-endgame-rerelease-release-date-runtime-new-footage-description). The 2026 Endgame Encore re-release adds a credits scene of Doctor Doom confronting Bruce Banner and puts images of Doom forging his mask over the closing clang (source: Variety, https://variety.com/2026/film/news/avengers-endgame-encore-new-scenes-doctor-doom-hulk-loki-1236873843/)."
+      "creditsNote": "The original 2019 release has no mid- or post-credits scene. As the score fades at the very end, you can hear only a faint metal clanging, widely read as Tony Stark forging his first armor in the cave in Iron Man (source: Den of Geek, https://www.denofgeek.com/movies/avengers-endgame-post-credits-sound-explained/). The 2019 'With Bonus Content' re-release added about seven minutes after the credits, including a Stan Lee tribute and a deleted scene (source: IGN, https://www.ign.com/articles/2019/06/20/avengers-endgame-rerelease-release-date-runtime-new-footage-description). The 2026 Endgame Encore re-release adds a credits scene of Doctor Doom confronting Bruce Banner and puts images of Doom forging his mask over the closing clang (source: Variety, https://variety.com/2026/film/news/avengers-endgame-encore-new-scenes-doctor-doom-hulk-loki-1236873843/).",
+      "articles": [
+        "endgame-final-portal-detail",
+        "avengers-doomsday-ending-explained",
+        "who-dies-in-avengers-doomsday",
+        "avengers-doomsday-easter-eggs",
+        "avengers-doomsday-post-credits-scene"
+      ]
     }
   ]
 }

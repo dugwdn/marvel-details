@@ -82,14 +82,14 @@
     <!-- Movie Hub Pages -->
     <url>
         <loc>https://mcueastereggs.com/movies/iron-man-1</loc>
-        <lastmod>2026-10-05</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.85</priority>
     </url>
 
     <url>
         <loc>https://mcueastereggs.com/movies/iron-man-2</loc>
-        <lastmod>2026-10-05</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.85</priority>
     </url>
@@ -103,14 +103,14 @@
 
     <url>
         <loc>https://mcueastereggs.com/movies/avengers-1</loc>
-        <lastmod>2026-10-05</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.85</priority>
     </url>
 
     <url>
         <loc>https://mcueastereggs.com/movies/endgame</loc>
-        <lastmod>2026-10-05</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.85</priority>
     </url>
