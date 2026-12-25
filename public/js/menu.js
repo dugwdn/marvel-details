@@ -46,6 +46,23 @@ for (const [sel, max] of LONG) for (const list of document.querySelectorAll(sel)
   });
   folds.push({ list, open });
 }
+// Home, phones: the trailers and the filming places are one button each until asked for (Doug 2026-12-25).
+for (const [sel, words] of [['.media-watch', 'See the trailers'], ['.media-places', 'See the places']]) {
+  const sec = document.querySelector(sel);
+  if (!sec) continue;
+  sec.classList.add('is-cut');
+  const wrap = document.createElement('p');
+  wrap.className = 'fold-more';
+  wrap.innerHTML = `<button type="button">${words}</button>`;
+  sec.append(wrap);
+  wrap.firstChild.addEventListener('click', () => {
+    sec.classList.remove('is-cut');
+    wrap.remove();
+    const h = sec.querySelector('h2');
+    h.tabIndex = -1;
+    h.focus({ preventScroll: true });
+  });
+}
 // A link straight to one fact (site search, trivia answers) opens the list it sits in.
 const openTarget = () => {
   const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));

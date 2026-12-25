@@ -2,16 +2,24 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { WAIT_MS, REST_MS, excludedPage, liveProviders, buttons, addTime, restUntil, shouldShow } from '../public/js/signin-popup-core.js';
+import { WAIT_MS, REST_MS, atPageEnd, excludedPage, liveProviders, buttons, addTime, restUntil, shouldShow } from '../public/js/signin-popup-core.js';
 
 const NOW = 1_800_000_000_000;
 const on = { google: 'client-id.apps.googleusercontent.com', facebook: false, x: false };
-const ready = { elapsedMs: WAIT_MS, now: NOW, signedIn: false, providers: on, pathname: '/' };
+const ready = { elapsedMs: WAIT_MS, now: NOW, signedIn: false, pageEnd: true, providers: on, pathname: '/' };
 
 test('waits 12 seconds of time on the site', () => {
   assert.equal(WAIT_MS, 12_000);
   assert.equal(shouldShow({ ...ready, elapsedMs: 11_999 }), false);
   assert.equal(shouldShow(ready), true);
+});
+
+test('waits for the end of the page, so it never covers what someone is reading', () => {
+  assert.equal(shouldShow({ ...ready, pageEnd: false }), false);
+  assert.equal(atPageEnd(0, 800, 8000), false);
+  assert.equal(atPageEnd(5000, 800, 8000), false);
+  assert.equal(atPageEnd(6500, 800, 8000), true);
+  assert.equal(atPageEnd(0, 800, 800), true, 'a page that fits the screen');
 });
 
 test('time adds up across pages and skips sleep jumps', () => {

@@ -8,7 +8,7 @@
 // (functions/_lib/auth.js), which makes the account or signs in. Shows once a
 // visit; closing it rests it for 3 days. The rules are in signin-popup-core.js.
 // Loaded on every page by tools/menu.mjs.
-import { WAIT_MS, excludedPage, buttons, addTime, restUntil, shouldShow } from './signin-popup-core.js';
+import { WAIT_MS, atPageEnd, excludedPage, buttons, addTime, restUntil, shouldShow } from './signin-popup-core.js';
 
 const ELAPSED = 'dym-pop-ms'; // sessionStorage: visible time this visit
 const SHOWN = 'dym-pop-shown'; // sessionStorage: shown this visit
@@ -45,6 +45,7 @@ function base() {
     restedUntil: Number(ls.get(REST)) || 0,
     shownThisVisit: ss.get(SHOWN) === '1',
     signedIn: ls.get(SIGNED) === '1' ? true : null,
+    pageEnd: atPageEnd(window.scrollY, window.innerHeight, document.documentElement.scrollHeight),
     pathname: location.pathname,
     search: location.search,
   };
@@ -60,7 +61,7 @@ function tick() {
   last = now;
   const s = base();
   if (s.signedIn || s.shownThisVisit || excludedPage(s.pathname, s.search) || s.restedUntil > s.now) return stop();
-  if (s.elapsedMs >= WAIT_MS && !asking && !busy()) check();
+  if (s.elapsedMs >= WAIT_MS && s.pageEnd && !asking && !busy()) check();
 }
 
 function stop() { clearInterval(timer); timer = null; }

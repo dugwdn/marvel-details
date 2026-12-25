@@ -1,7 +1,7 @@
 // Pure rules for the sign-in pop-up (public/js/signin-popup.js), kept apart
 // so test/signin-popup.test.mjs can check them without a browser.
-// Doug's standing rule (2026-10-07): after 10 to 15 seconds on the site, a
-// signed-out visitor sees one pop-up with big buttons for the free sign-in
+// Doug (2026-10-07, changed 2026-12-25): a signed-out visitor who has been on the
+// site 12 seconds and has reached the end of a page sees one pop-up with big buttons for the free sign-in
 // providers that are on right now. Never X or any paid provider.
 
 export const WAIT_MS = 12_000; // time on the site, added up across pages in one visit
@@ -18,6 +18,9 @@ export function excludedPage(pathname = '/', search = '') {
   const q = new URLSearchParams(search);
   return q.get('from') === 'rightplace';
 }
+
+/** Has the visitor reached the end of the page (within one screen of the bottom)? A page that fits the screen counts. */
+export const atPageEnd = (scrollY, innerHeight, pageHeight) => scrollY + innerHeight >= pageHeight - innerHeight;
 
 /** The providers to show, in order, from GET /api/auth's `providers`. */
 export function liveProviders(providers) {
@@ -51,12 +54,13 @@ export const restUntil = (now) => now + REST_MS;
  * signedIn: true, false, or null when not known yet (then only the timer is checked
  * so the page knows it is worth asking /api/auth).
  */
-export function shouldShow({ elapsedMs = 0, now = Date.now(), restedUntil = 0, shownThisVisit = false, signedIn = null, pathname = '/', search = '', busy = false } = {}) {
+export function shouldShow({ elapsedMs = 0, now = Date.now(), restedUntil = 0, shownThisVisit = false, signedIn = null, pageEnd = false, pathname = '/', search = '', busy = false } = {}) {
   if (signedIn === true) return false;
   if (shownThisVisit) return false;
   if (excludedPage(pathname, search)) return false;
   if ((Number(restedUntil) || 0) > now) return false;
   if (elapsedMs < WAIT_MS) return false;
+  if (!pageEnd) return false;
   if (busy) return false;
   // It shows even before any provider is on (all buttons "Coming soon").
   return true;
