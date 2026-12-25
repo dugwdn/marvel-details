@@ -42,6 +42,9 @@ const FONT =
   '<link rel="preconnect" href="https://fonts.googleapis.com">\n' +
   '    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
   '    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&display=swap">';
+// The reading font. The trivia, theory and board pages were written without it and fell back to the
+// phone's own font (UX review 2026-12-25), so every page gets it here.
+const TEXT_FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap">';
 const STYLE = '<link rel="stylesheet" href="/css/theme.css">';
 // Member perks (Seen it, Save, favorites, found counter): one module per page.
 const MEMBERS = '<script type="module" src="/js/members.js"></script>';
@@ -183,6 +186,9 @@ export function brandFor(html) {
   );
 }
 
+/** The address of one easter egg on its movie page (tools/build-hubs.mjs writes the same id). */
+export const eggId = (title) => title.toLowerCase().replace(/['\u2019]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').split('-').slice(0, 7).join('-');
+
 // Titles and one-line descriptions of the articles and movie pages, for the
 // search box (the other things it searches already have JSON data files).
 export function searchPages(root = ROOT) {
@@ -198,6 +204,13 @@ export function searchPages(root = ROOT) {
       out.push({ t: title.replace(/\s*[|\u2013-]\s*MCU Easter Eggs\s*$/i, '').trim(), u: `/${dir}/${name.replace(/\.html$/, '')}`, k: kind, d: desc });
     }
   }
+  // Every easter egg on the movie pages and every fan theory, by its own title: "shield" has to find
+  // the shield in Tony's workshop, not only pages with shield in their name.
+  const load = (f) => { const p = path.join(root, 'data', f); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : null; };
+  for (const film of load('movie-hubs.json')?.films || []) {
+    for (const d of film.details) out.push({ t: d.title, u: `/movies/${film.id}#${eggId(d.title)}`, k: 'Easter egg', d: `${film.title} ${film.year}` });
+  }
+  for (const t of load('theories.json')?.theories || []) out.push({ t: t.title, u: `/theories/${t.id}`, k: 'Theory', d: (t.films || []).join(' ') });
   return out;
 }
 
@@ -249,6 +262,8 @@ export function addMenu(html, rel) {
   html = existing.test(html)
     ? html.replace(existing, menu)
     : html.replace(/(<body[^>]*>)/, `$1\n    ${menu}\n`);
+  // The site bar is always the top of the page: a page title written above it moves under the menu.
+  html = html.replace(/(<body[^>]*>)(\s*<header>(?:(?!<\/header>)[\s\S])*<\/header>)(\s*<header class="site-brand[\s\S]*?<\/nav>)/, '$1$3$2');
   // One GA4 snippet per page: drop any earlier one (hand-written or ours), then
   // write it, or write nothing when GA_ID is empty (analytics off).
   html = html
@@ -257,6 +272,7 @@ export function addMenu(html, rel) {
     .replace(/[ \t]*<script>\s*window\.dataLayer[\s\S]*?<\/script>[ \t]*\n?/g, '')
     .replace('</head>', GA ? `    ${GA}\n</head>` : '</head>');
   if (!html.includes('family=Bangers')) html = html.replace('</head>', `    ${FONT}\n</head>`);
+  if (!html.includes('family=Barlow')) html = html.replace('</head>', `    ${TEXT_FONT}\n</head>`);
   // Google Fonts must not hold up the first paint: load them beside the page (theme.css has
   // stand-ins of the same size, so nothing moves when they arrive).
   html = html

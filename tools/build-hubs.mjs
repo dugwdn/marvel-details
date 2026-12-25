@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { addFilmHeroes } from './build-media.mjs';
 import { exists } from './check-links.mjs';
+import { eggId } from './menu.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
@@ -25,7 +26,7 @@ function detailCard(d) {
   const title = d.link ? `<a href="${esc(d.link.href)}">${esc(d.title)}</a>` : esc(d.title);
   const more = d.link ? ` <a class="hub-more" href="${esc(d.link.href)}">${esc(d.link.label || 'Read more')} →</a>` : '';
   return `
-            <div class="detail-item">
+            <div class="detail-item" id="${eggId(d.title)}">
                 <h3>${title}</h3>
                 <p>${esc(d.text)}${more}</p>
                 <p class="hub-source">Source: ${sourceLink(d.source)}</p>
@@ -68,7 +69,7 @@ export function hubBody(film, site, keep) {
   const out = [];
   out.push(`<div class="container">
         <!-- Built by tools/build-hubs.mjs from public/data/movie-hubs.json. Edit the data, not this block. -->
-        <a href="/movies/" class="back-button">← All movies</a>
+        <p class="hub-top"><a href="/movies/" class="back-button">← All movies</a> <a href="#easter-eggs" class="back-button">${film.details.length} easter eggs ↓</a></p>
 
         <div class="movie-header">
             <h2>${esc(film.title)} (${film.year})</h2>
@@ -76,15 +77,16 @@ export function hubBody(film, site, keep) {
             <p>${esc(film.summary)}</p>
             <p class="hub-source">Source: ${sourceLink(f.source)}</p>
         </div>
-${keep}
-        <div class="subsection">
+
+        <div class="subsection" id="easter-eggs">
             <h3 class="section-title">Hidden Details &amp; Easter Eggs</h3>
 ${film.details.map(detailCard).join('\n')}
         </div>
 
         <div class="subsection">
             <h3 class="section-title">${film.creditsScenes.length ? 'Credits Scenes' : 'After the Credits'}</h3>${creditsNote}${credits}
-        </div>`);
+        </div>
+${keep}`);
 
   if (film.articles?.length) {
     out.push(`

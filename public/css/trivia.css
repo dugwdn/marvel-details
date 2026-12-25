@@ -1,6 +1,6 @@
 /* Scene trivia (/trivia/) and fan theories (/theories/), ADR-018. Colors come from
    theme.css tokens so light and dark both work. */
-.tv { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; max-width: 900px; margin-inline: auto; }
+.tv { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 .tv h1 { margin: 0; }
 .tv h2 { margin: 1.5rem 0 .5rem; }
 .tv-lede { margin: 0; font-size: 1.15rem; color: var(--dym-muted); }
@@ -111,3 +111,42 @@ html body .tv-fans a { display: inline-flex; align-items: center; min-height: 2.
 .th-more a { text-decoration: none; }
 .tv-about p { margin: 0 0 1rem; font-size: 1.0625rem; line-height: 1.6; }
 .tv-about .tv-about-src { display: block; margin-top: .25rem; color: var(--dym-muted); }
+
+/* ===== UX review 2026-12-25 ===== */
+/* Full width like the rest of the site; reading text keeps a line it can be read on. */
+.tv > :is(p, section) > p, .tv > p, .tv-lede { max-width: 78ch; }
+.tv > section:is(:not([class]), .th-more, .th-sources) { background: transparent; }
+html body .tv h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; }
+/* The open question is white and yellow on black. The theme's text color, written for light pages, had made it black on black. */
+html body .th-oq h2 { color: #ffd60a !important; }
+html body .th-oq :is(.th-oq-q, li, li a) { color: #fff !important; }
+html body .th-oq .th-trail b { color: #ffd60a; }
+html body .th-vbtns button { min-height: 3.2rem; }
+html body :is(.tv-chip, .tv-toc a, .th-share, .tv-more, .tv-fans a) { min-height: 3rem; }
+html body .tv-chip, .tv-toc a { display: inline-flex; align-items: center; justify-content: center; }
+html body .tv-ask-row :is(input, button) { min-height: 3.2rem; }
+@media (min-width: 1000px) {
+  /* Theory page: the short text sections sit in pairs. */
+  .tv:has(.th-board) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+  .tv:has(.th-board) > * { grid-column: 1 / -1; }
+  .tv:has(.th-board) > section:has(> #h-what):has(+ .th-more) { grid-column: 1; }
+  .tv:has(.th-board) > section:has(> #h-what) + .th-more { grid-column: 2; }
+  .tv:has(.th-board) .th-grid { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+  /* The vote is one row: question, three answers, Ask a friend. */
+  .th-vote { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .7rem 1.5rem; }
+  .th-vote > :is(.th-bars, .th-vnote) { grid-column: 1 / -1; }
+  .th-vote > h2 { grid-area: 1 / 1; } .th-vote > .th-vbtns { grid-area: 1 / 2; } html body .th-vote > .th-share { grid-area: 1 / 3; min-height: 3.2rem; }
+}
+@media (max-width: 640px) {
+  .tv-works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tv-chips, .tv-toc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :is(.tv-chips, .tv-toc) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .th-oq-row { display: grid; }
+  .th-oq-row a { text-wrap: balance; justify-content: center; text-align: center; min-height: 3.2rem; }
+  html body .th-share { justify-self: stretch; }
+}
+/* The whole theory card opens the theory, not only its title. */
+.th-card { position: relative; }
+.th-card h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 8px; }
+.th-card:hover { border-color: var(--dym-red); }
+.th-card:focus-within { outline: 3px solid var(--dym-red); outline-offset: 2px; }
