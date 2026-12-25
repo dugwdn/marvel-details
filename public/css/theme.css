@@ -1534,7 +1534,8 @@ html body .detail-item:target { outline: 4px solid var(--dym-red); outline-offse
 }
 html body .fold-more { display: none; }
 @media (max-width: 640px) {
-  html body .is-folded + .fold-more { display: block; margin: 1rem 0 0; }
+  html body .is-folded + .fold-more, html body .is-cut > .fold-more { display: block; margin: 1rem 0 0; }
+  html body .is-cut > :not(h2, .fold-more) { display: none; }
   html body .fold-more button { width: 100%; background: #ffd60a; color: #111 !important; border: 3px solid #000; border-radius: 6px; box-shadow: 4px 4px 0 #000; font: 700 1.15rem var(--dym-head); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
 }
 

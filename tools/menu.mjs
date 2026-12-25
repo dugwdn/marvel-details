@@ -55,7 +55,7 @@ const SEARCH = '<script type="module" src="/js/search.js"></script>';
 const JOIN = '<script src="/js/join-note.js" defer data-bg="var(--dym-surface)" data-fg="var(--dym-text)" data-line="var(--dym-line)" data-accent="var(--dym-red-dark)" data-on="#fff"></script>';
 const MOTION = '<script src="/js/motion.js" defer data-wipe="main figure img"></script>';
 const KEYBOARD = '<script type="module" src="/js/keyboard.js"></script>';
-// Sign-in pop-up for signed-out visitors after 12 seconds (Doug's standing rule, 2026-10-07; see CLAUDE.md).
+// Sign-in pop-up for signed-out visitors after 12 seconds and at the page end (Doug, 2026-10-07 and 2026-12-25; see CLAUDE.md).
 const SIGNIN_POPUP = '<script type="module" src="/js/signin-popup.js"></script>';
 // Discussions (ADR-015): the comment box at the end of content pages, the boards and the reply-email box on /account.
 const DISCUSS_CSS = '<link rel="stylesheet" href="/css/discuss.css">';

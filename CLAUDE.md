@@ -16,6 +16,7 @@ Endgame. Owner: Doug (dugwdn). Not affiliated with Marvel or Disney.
 
 - **UX review (2026-12-25, block "UX review 2026-12-25" at the end of `theme.css` and `trivia.css`):** every page gets the Barlow font from `tools/menu.mjs`, and `main.container` pages (theories, trivia, boards) run full width with 16px edges. The site bar is always first; a page title goes under the menu.
 - Movie pages: easter eggs and credits scenes come before the cast and place photos; each egg has an id (`eggId`) and the site search finds eggs and theories by title, with "Search all trivia" as its last row.
+- Home on phones: the trailers and filming places are one button each (`is-cut` in `js/menu.js`; the words stay in the HTML).
 - Phones: lists named in `LONG` in `js/menu.js` show the first few and a "Show all" button (words stay in the HTML); nothing swipes sideways in the faces wall. Text on black needs `!important` light ink, the theme forces dark ink on `p`, `li` and headings. `test/ux.test.mjs` checks these.
 - **Content finder (Doug 2026-12-23, "automatically finds viewer theories and adds them, new rumors, reviews"; "lets go biweekly"):** `node tools/find-new.mjs` lists leads; `docs/features/CONTENT-FINDER.md` says how a lead becomes a page. Runs every two weeks as a scheduled task, opens a PR of at most three new pages, and never merges without Doug's typed merge.
 - **Avengers: Doomsday (2026-12-23):** out December 18, 2026. Four articles (`avengers-doomsday-easter-eggs`, `-post-credits-scene`, `-ending-explained`, `who-dies-in-avengers-doomsday`), home hero, Coming Soon, 7 characters, 12 spotted details. More pages come at most three every two weeks (ROADMAP "Avengers: Doomsday releases"). Spoiler rule: a theory a new film settles gets `"spoiler": "<film>"` in theories.json; `tools/build-theories.mjs` and `homeLead` then hide its verdict everywhere but its own page. Remove the field once the film is old news. `tools/import-theories.py` overwrites theories.json from the project-files research, which does not hold these verdicts: carry them over before running it. Bylines on these pages say "MCU Easter Eggs" until Doug decides on the pen names.
@@ -137,7 +138,7 @@ with a 300px keyboard (add a line to its `CASES` for a new box; run it against
 pop up with big, nice, easy buttons ... in one click, they can create the
 account or sign in." And: never pay for a sign-in provider (no X).
 `public/js/signin-popup.js` (loaded on every page by `node tools/menu.mjs`)
-counts visible time in sessionStorage across pages; at 12 s it asks
+counts visible time in sessionStorage across pages; after 12 s AND at the end of a page (Doug 2026-12-25, `atPageEnd`) it asks
 `GET /api/auth` and, if no one is signed in, shows the pop-up in its final
 form: "Create your free account", one line on the perks (Seen it, saves,
 favorites, found-details rank on every device), the 13+ box (the site's
