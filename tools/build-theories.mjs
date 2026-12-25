@@ -33,12 +33,20 @@ const background = t => { const n = NOTES[t.id]; if (!n?.length) return '';
 ${n.map(c => `            <p>${esc(c.t)} <span class="th-where">Source: ${cite(c)}</span></p>`).join('\n')}
             </section>\n`; };
 
+// Quick answers (2026-12-25): the questions people type into Google about this page, each with its source.
+export const answers = (root = ROOT) => { const f = path.join(root, 'data', 'quick-answers.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { theories: {}, characters: {} }; };
+const ANSWERS = answers().theories;
+const quickAnswers = t => { const n = ANSWERS[t.id]; if (!n?.length) return '';
+  return `            <section class="qa" aria-labelledby="h-qa"><h2 id="h-qa">Quick answers</h2><div class="qa-grid">
+${n.map(c => `            <div><h3>${esc(c.q)}</h3><p>${esc(c.a)} <span class="qa-src">Source: ${cite(c)}</span></p></div>`).join('\n')}
+            </div></section>\n`; };
+
 export const theories = (root = ROOT) => JSON.parse(fs.readFileSync(path.join(root, 'data', 'theories.json'), 'utf8')).theories;
 
 // A theory a new film has just settled carries `spoiler: "<film>"` in theories.json. Its verdict then shows only on
 // its own page, after a warning; cards, the hub groups and the search description stay neutral.
 export const groupOf = t => t.spoiler && t.status !== 'open' ? 'spoiler' : t.status;
-const SPOILER = { label: 'Answered', order: 0.5, blurb: 'Avengers: Doomsday answered these, all or in part. Open one only if you have seen the film.' };
+const SPOILER = { label: 'Answered', order: 0.5, blurb: 'Avengers: Doomsday or VisionQuest answered these, all or in part. Open one only if you have seen them.' };
 const GROUPS = Object.entries({ ...STATUS, spoiler: SPOILER }).sort(([, a], [, b]) => a.order - b.order);
 const cardStamp = t => groupOf(t) === 'spoiler' ? `<span class="th-stamp spoiler">Answered: spoiler</span>` : stamp(t.status);
 const spoilerNote = t => t.spoiler ? `            <aside class="th-hook" aria-label="Spoiler warning"><b>Spoiler warning</b><p>This page says what happens in ${esc(t.spoiler)}.</p></aside>\n` : '';
@@ -123,7 +131,7 @@ export function theoryPage(t, list, next) {
             <p class="tv-lede">${esc(t.one_line)}</p>
 ${spoilerNote(t)}${t.hook ? `            <aside class="th-hook" aria-label="Why fans can't let it go"><b>Why fans can't let it go</b><p>${esc(t.hook)}</p></aside>\n` : ''}            <section aria-labelledby="h-what"><h2 id="h-what">What fans think</h2>
             <p>${esc(t.summary)}</p></section>
-${background(t)}            <section class="th-board" aria-labelledby="h-board"><h2 id="h-board">The evidence board</h2>
+${background(t)}${quickAnswers(t)}            <section class="th-board" aria-labelledby="h-board"><h2 id="h-board">The evidence board</h2>
             <ol class="th-clues">
 ${(t.evidence || []).map(e => `                <li class="th-clue"><p>${esc(e.point)}</p><span class="th-where">${esc(e.scene)}</span></li>`).join('\n')}
             </ol></section>

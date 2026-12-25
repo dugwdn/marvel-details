@@ -92,7 +92,7 @@ export function hub(data) {
     jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'MCU Trivia', url: `${SITE}/trivia/` },
     body: `            <p><a class="back-button" href="/">&larr; Home</a></p>
             <h1>MCU Trivia</h1>
-            <p class="tv-lede">The small stuff: what is on the screen behind Tony, which comic a line comes from, what the actors made up on the day. Ask, or pick a film or show.</p>
+            <p class="tv-lede">The small stuff: what is on the screen behind Tony, which comic a line comes from, what the actors made up on the day. Ask, or pick a film or show. Each page says where its facts come from.</p>
 ${askBox()}
             <div class="tv-chips" role="group" aria-label="Show only" data-trivia-chips hidden>${chips}</div>
             <p class="tv-status" data-trivia-status aria-live="polite"></p>

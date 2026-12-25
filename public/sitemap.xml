@@ -311,6 +311,12 @@
         <priority>0.6</priority>
     </url>
     <url>
+        <loc>https://mcueastereggs.com/trivia/avengers-secret-wars</loc>
+        <lastmod>2026-10-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
         <loc>https://mcueastereggs.com/trivia/black-panther</loc>
         <lastmod>2026-10-15</lastmod>
         <changefreq>monthly</changefreq>
@@ -389,6 +395,12 @@
         <priority>0.6</priority>
     </url>
     <url>
+        <loc>https://mcueastereggs.com/trivia/director-by-night</loc>
+        <lastmod>2026-10-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
         <loc>https://mcueastereggs.com/trivia/doctor-strange</loc>
         <lastmod>2026-10-15</lastmod>
         <changefreq>monthly</changefreq>
@@ -408,6 +420,12 @@
     </url>
     <url>
         <loc>https://mcueastereggs.com/trivia/eternals</loc>
+        <lastmod>2026-10-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://mcueastereggs.com/trivia/expanding-the-universe</loc>
         <lastmod>2026-10-15</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
@@ -509,6 +527,24 @@
         <priority>0.6</priority>
     </url>
     <url>
+        <loc>https://mcueastereggs.com/trivia/marvel-zombies-the-fist-of-khonshu</loc>
+        <lastmod>2026-10-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://mcueastereggs.com/trivia/marvel-zombies-the-last-guardian</loc>
+        <lastmod>2026-10-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://mcueastereggs.com/trivia/marvel-zombies-the-winter-soldier</loc>
+        <lastmod>2026-10-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
         <loc>https://mcueastereggs.com/trivia/moon-knight</loc>
         <lastmod>2026-10-15</lastmod>
         <changefreq>monthly</changefreq>
@@ -516,6 +552,12 @@
     </url>
     <url>
         <loc>https://mcueastereggs.com/trivia/ms-marvel</loc>
+        <lastmod>2026-10-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://mcueastereggs.com/trivia/new-warriors</loc>
         <lastmod>2026-10-15</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
@@ -612,6 +654,12 @@
     </url>
     <url>
         <loc>https://mcueastereggs.com/trivia/the-punisher</loc>
+        <lastmod>2026-10-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://mcueastereggs.com/trivia/the-punisher-one-last-kill</loc>
         <lastmod>2026-10-15</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
@@ -830,12 +878,6 @@
     </url>
     <url>
         <loc>https://mcueastereggs.com/theories/star-lord-still-celestial</loc>
-        <lastmod>2026-11-21</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://mcueastereggs.com/theories/tommy-in-a-new-body</loc>
         <lastmod>2026-11-21</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
@@ -1118,6 +1160,12 @@
     </url>
     <url>
         <loc>https://mcueastereggs.com/theories/adamantium-from-tiamut</loc>
+        <lastmod>2026-11-21</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://mcueastereggs.com/theories/tommy-in-a-new-body</loc>
         <lastmod>2026-11-21</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
