@@ -1490,3 +1490,72 @@ html body .movie-header.has-hero > h2 + .film-hero { margin-top: calc(111px + 1r
 html body article .article-meta + :not(.dym-actions):not(.ad-box) { margin-top: 104px; }
 html body article .article-meta + .ad-box:not(:has(ins[data-ad-status="filled"])) { margin-top: 80px; }
 html body .detail-header.has-hero > h1:has(+ .type-badge) { padding-bottom: 48px; }
+
+/* ===== UX review 2026-12-25 ===== */
+/* Pages without their own base styles (theories, trivia, boards, credits, account) get the same one as the rest. */
+html body { margin: 0; line-height: 1.6; }
+html body main.container { box-sizing: border-box; width: 100%; max-width: 1600px; margin-inline: auto; padding: 1rem 16px 2.5rem; background: transparent !important; }
+html body main.container :is(p, li) { text-wrap: pretty; }
+html body main.container > .content { background: transparent; }
+html body main.container > .content > :is(p, ul, ol) { max-width: 78ch; }
+html body main.container p:has(> .back-button) { margin: 0; }
+
+/* No heading, label or button ends on one stray word. */
+html body :is(h1, h2, h3, h4, .section-title, .tv-lede, .th-hook p, button, figcaption, label, .promo-kicker) { text-wrap: balance; }
+html body :is(.detail-item, .comic-panel, .movie-header, .hub-notes) p { text-wrap: pretty; }
+
+/* Buttons and links that are tapped are 48px tall. */
+html body .back-button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; box-sizing: border-box; line-height: 1.1; }
+html body :is(.dym-btn, .filter-btn, .site-result-none, .fold-more button) { min-height: 3rem; }
+html body .site-results a { min-height: 3rem; align-items: center; box-sizing: border-box; }
+@media (max-width: 640px) {
+  html body header.site-bar { min-height: 60px; }
+  html body .site-search-toggle { width: 3rem; height: 3rem; }
+  html body .site-member { min-height: 3rem; }
+  html body nav.site-nav a { min-height: 3rem; }
+  html body .site-brand-link { min-height: 3rem; }
+}
+
+/* Movie pages: the way to the easter eggs is beside the way back. */
+html body .hub-top { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0 0 1.25rem; }
+html body .hub-top .back-button { margin: 0; }
+@media (max-width: 640px) { html body .hub-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } html body .hub-top .back-button { padding-inline: .4rem; } }
+html body :is(#easter-eggs, .detail-item[id], .tv-facts li, main section h2[id]) { scroll-margin-top: 84px; }
+html body .container > .subsection { background: transparent; }
+html body .subsection > .section-title { justify-self: start; }
+html body .detail-item:target { outline: 4px solid var(--dym-red); outline-offset: 4px; }
+
+/* Faces: rows of three on phones, nothing to swipe. */
+@media (max-width: 640px) {
+  html body .faces-wall { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem .7rem; overflow: visible; padding-bottom: .25rem; }
+  html body .faces-wall .face-name { overflow-wrap: anywhere; }
+  html body .faces-wall .face-tile img { box-shadow: 3px 3px 0 #000; }
+  .is-folded > .fold-rest { display: none; }
+}
+html body .fold-more { display: none; }
+@media (max-width: 640px) {
+  html body .is-folded + .fold-more { display: block; margin: 1rem 0 0; }
+  html body .fold-more button { width: 100%; background: #ffd60a; color: #111 !important; border: 3px solid #000; border-radius: 6px; box-shadow: 4px 4px 0 #000; font: 700 1.15rem var(--dym-head); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
+}
+
+/* The parts inside a card are not cards themselves: no box in a box. */
+html body :is(.character-card-header, .character-card-actions, .scene-card-header, .hole-card-header) { border: 0; border-radius: 0; background: transparent; }
+html body :is(.character-card-header, .character-card-actions, .scene-card-header, .hole-card-header):hover { transform: none; box-shadow: none; }
+
+/* Articles: the title and panels keep the page's side margin, and "Reported" is readable on its red. */
+html body .comic-panel > h2 .status.reported, html body .status.reported { color: #fff !important; }
+html body .article-container:has(.comic-strip) article { background: transparent; }
+@media (max-width: 700px) {
+  html body .article-container:has(.comic-strip) { margin-top: .5rem; padding: 0 16px !important; }
+  html body .comic-panel { padding-inline: 1.05rem; box-shadow: 5px 5px 0 #000; }
+}
+html body .dir-cta :is(strong, b, h2, h3, p, span) { text-wrap: balance; }
+html body .spot-facts .fold-more { margin-top: .6rem; }
+/* Character cards: two buttons of one size. */
+html body .character-card-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; padding: 0; }
+html body .character-card-actions > * { display: flex; align-items: center; justify-content: center; width: auto; min-height: 3rem; margin: 0; padding: .3rem .4rem; box-sizing: border-box; border: 2px solid #000; border-radius: 6px; text-align: center; font: 700 1.0625rem/1.1 var(--dym-head); text-transform: uppercase; letter-spacing: .04em; }
+html body .character-card-actions > a { background: #ffd60a; color: #111 !important; }
+@media (prefers-color-scheme: dark) { html body .character-card-actions > * { border-color: #f2f2f2; } }
+@media (max-width: 700px) { html body .article-container:has(.comic-strip) article h1 { margin-top: 1rem; } }
+html body .character-card-actions > button { background: #fff !important; color: #111 !important; }
+html body .character-card-actions > button:hover, html body .character-card-actions > a:hover { background: #ffe55c !important; }

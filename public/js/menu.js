@@ -23,3 +23,34 @@ if (nav && more) {
   window.addEventListener('pageshow', () => setOpen(false));
   matchMedia('(min-width: 641px)').addEventListener('change', (m) => { if (m.matches) setOpen(false); });
 }
+
+// Long lists on phones show the first few and one button for the rest (UX review 2026-12-25). The rest stays
+// in the page for search engines; the hiding is CSS, phones only, and only when this script runs.
+const LONG = [['.tv .th-grid', 6], ['.tv .tv-facts', 8], ['.faces-wall', 9], ['.spot-facts dd', 6]];
+const folds = [];
+for (const [sel, max] of LONG) for (const list of document.querySelectorAll(sel)) {
+  const n = list.children.length;
+  if (n <= max + 2) continue;
+  [...list.children].forEach((el, i) => { if (i >= max) el.classList.add('fold-rest'); });
+  list.classList.add('is-folded');
+  const wrap = document.createElement('p');
+  wrap.className = 'fold-more';
+  wrap.innerHTML = `<button type="button">Show all ${n}</button>`;
+  list.after(wrap);
+  const open = () => { list.classList.remove('is-folded'); wrap.remove(); };
+  wrap.firstChild.addEventListener('click', () => {
+    open();
+    const next = list.children[max];
+    const link = next.querySelector('a, button');
+    if (link) link.focus({ preventScroll: true }); else { next.tabIndex = -1; next.focus({ preventScroll: true }); }
+  });
+  folds.push({ list, open });
+}
+// A link straight to one fact (site search, trivia answers) opens the list it sits in.
+const openTarget = () => {
+  const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const f = el && folds.find((x) => x.list.contains(el) && x.list.classList.contains('is-folded'));
+  if (f) { f.open(); el.scrollIntoView(); }
+};
+openTarget();
+window.addEventListener('hashchange', openTarget);

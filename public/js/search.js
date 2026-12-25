@@ -12,7 +12,7 @@ const bar = dom && document.querySelector('.site-bar');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : Promise.reject(new Error(u))));
-const KIND_ORDER = { Movie: 0, Article: 1, Character: 2, Callback: 3, 'Deleted scene': 4, 'Rabbit hole': 5 };
+const KIND_ORDER = { Movie: 0, 'Easter egg': 1, Article: 2, Character: 3, Callback: 4, Theory: 5, 'Deleted scene': 6, 'Rabbit hole': 7 };
 
 let indexP = null;
 function buildIndex() {
@@ -96,6 +96,8 @@ async function run() {
   const items = await buildIndex();
   if (input.value !== q) return; // a newer keystroke already ran
   shown = rank(items, q);
+  // The last row always leads somewhere: the trivia pages answer in the browser from about 80 films and shows.
+  if (q.trim()) shown.push({ t: `Search all trivia for "${q.trim()}"`, u: `/trivia/?q=${encodeURIComponent(q.trim())}`, k: 'Trivia' });
   paint(q);
 }
 

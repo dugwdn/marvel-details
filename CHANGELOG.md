@@ -3,6 +3,14 @@
 Newest first. Dates are when the change went live, or "not live" for
 merged-but-unpublished work.
 
+## Not live (easier to read and find, 2026-12-25)
+
+- Theory, trivia and board pages use the site's font and margins and the full screen; before, text touched the edge of a phone.
+- "The open question" on theory pages is readable (it was black on black), and so are the "Reported" tags on articles.
+- Site search finds the easter eggs on the movie pages and the fan theories by name, and can pass the words on to trivia.
+- Movie pages: easter eggs come before the cast photos, with a button to them at the top.
+- Phones: long lists show the first few with "Show all"; the cast photos are rows of three.
+
 ## Not live (help Google find the articles, 2026-12-24)
 
 - The Iron Man, Iron Man 2, Avengers and Endgame pages now list the articles about that film (`articles` in `public/data/movie-hubs.json`). Five articles were linked from only one or two pages, and Google had not fetched them.

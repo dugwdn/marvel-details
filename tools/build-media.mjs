@@ -424,7 +424,8 @@ export function build() {
     const file = path.join(ROOT, 'movies', `${id}.html`);
     let html = fs.readFileSync(file, 'utf8').replace(/\n[ \t]*<section class="media-gallery"[^>]*>[\s\S]*?<\/section>/g, '');
     const g = hubGallery(m, film);
-    const at = html.indexOf('<div class="subsection">');
+    // After the easter eggs and the credits scenes: those are what the visitor came for (UX review 2026-12-25).
+    const at = html.indexOf('<div class="subsection">', html.search(/<h3 class="section-title">(?:Credits Scenes|After the Credits)/));
     if (g && at > 0) html = html.slice(0, html.lastIndexOf('\n', at)) + g + html.slice(html.lastIndexOf('\n', at));
     html = html.replace(/\n(?:[ \t]*\n)+([ \t]*<section class="media-gallery"[^>]*>)/, '\n\n$1');
     fs.writeFileSync(file, addScript(html));
