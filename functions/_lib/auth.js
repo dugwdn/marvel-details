@@ -16,6 +16,11 @@
 //   POST /api/auth/signout               end this session
 //   POST /api/auth/delete                delete the account and its sessions
 
+import { saveJoin, markSeen, askCookie, whyRoute, forgetJoin } from './join-note.js';
+
+/** The answers to "What made you join?" (join-note.js). */
+const WHYS = ['Track what I have watched', 'Quizzes and hidden details', 'Join the discussions', 'Use it on all my devices'];
+
 export const SESSION = 'dym_s';
 export const PENDING = 'dym_o';
 const FB = 'v21.0';
@@ -84,7 +89,7 @@ export async function verifyGoogle(token, clientId, keys, now = Date.now()) {
   if (!ok) return null;
   if (body.iss !== 'accounts.google.com' && body.iss !== 'https://accounts.google.com') return null;
   if (body.aud !== clientId || !body.sub || !body.exp || body.exp * 1000 < now) return null;
-  return { sub: String(body.sub), name: body.given_name || body.name || '' };
+  return { sub: String(body.sub), name: body.given_name || body.name || '', email: body.email_verified === true ? body.email : null };
 }
 
 let googleKeys = null;
@@ -108,10 +113,10 @@ export async function who(db, token) {
 }
 
 async function signIn(db, provider, sub, name) {
-  const now = Date.now();
+  const now = Date.now(), id = randomB64(12);
   await db
     .prepare('INSERT INTO users (id, provider, sub, name, created) VALUES (?, ?, ?, ?, ?) ON CONFLICT (provider, sub) DO NOTHING')
-    .bind(randomB64(12), provider, sub, name, now)
+    .bind(id, provider, sub, name, now)
     .run();
   const user = await db.prepare('SELECT id, name, provider FROM users WHERE provider = ? AND sub = ?').bind(provider, sub).first();
   const token = randomB64(32);
@@ -120,7 +125,7 @@ async function signIn(db, provider, sub, name) {
     // Tidy up: expired sessions go whenever someone signs in.
     db.prepare('DELETE FROM sessions WHERE expires < ?').bind(now),
   ]);
-  return { token, user };
+  return { token, user, isNew: user.id === id };
 }
 
 // ---------- routes ----------
@@ -133,11 +138,12 @@ const failed = back => new Response(null, {
   headers: { location: `${back}${back.includes('?') ? '&' : '?'}signin=failed`, 'set-cookie': cookie(PENDING, '', 0) },
 });
 
-async function startSession(env, provider, sub, name, back) {
-  const { token, user } = await signIn(env.DB, provider, sub, cleanName(name));
+async function startSession(req, env, provider, sub, name, back, email = null) {
+  const { token, user, isNew } = await signIn(env.DB, provider, sub, cleanName(name));
   const headers = new Headers({ 'cache-control': 'no-store' });
   headers.append('set-cookie', cookie(SESSION, token, YEAR));
   headers.append('set-cookie', cookie(PENDING, '', 0));
+  if (isNew && await saveJoin(env.DB, req, user.id, { email })) headers.append('set-cookie', askCookie);
   if (back) {
     headers.set('location', back);
     return new Response(null, { status: 302, headers });
@@ -171,6 +177,7 @@ export async function handleAuth(req, env) {
 
   if (path === '/api/auth' && req.method === 'GET') {
     const user = await who(env.DB, token);
+    if (user) await markSeen(env.DB, user.id);
     return json({ user: shown(user), providers: { google: env.GOOGLE_CLIENT_ID || null, facebook: fbOn, x: xOn } });
   }
 
@@ -180,13 +187,18 @@ export async function handleAuth(req, env) {
     if (origin && origin !== url.origin) return new Response('wrong origin', { status: 403 });
   }
 
+  if (path === '/api/why') {
+    const user = await who(env.DB, token);
+    return user ? whyRoute(env.DB, req, user.id, WHYS) : new Response('not signed in', { status: 401 });
+  }
+
   if (path === '/api/auth/google' && req.method === 'POST') {
     if (!env.GOOGLE_CLIENT_ID) return new Response('off', { status: 404 });
     const body = await req.json().catch(() => null);
     const cred = typeof body?.credential === 'string' && body.credential.length < 4096 ? body.credential : '';
     const person = cred ? await verifyGoogle(cred, env.GOOGLE_CLIENT_ID, await googleCerts()).catch(() => null) : null;
     if (!person) return new Response('not signed in', { status: 401 });
-    return startSession(env, 'google', person.sub, person.name);
+    return startSession(req, env, 'google', person.sub, person.name, null, person.email);
   }
 
   if (path === '/api/auth/signout' && req.method === 'POST') {
@@ -199,6 +211,7 @@ export async function handleAuth(req, env) {
     if (!user) return new Response('not signed in', { status: 401 });
     // Their posts, hides, blocks, reports and reply-email address go too (ADR-015, functions/_lib/discuss.js FORGET).
     const { forgetStatements } = await import('./discuss.js');
+    await forgetJoin(env.DB, user.id);
     await env.DB.batch([
       ...(await forgetStatements(env, user.id)),
       // Member perks synced to the account (migrations/0002_member_saves.sql).
@@ -224,7 +237,7 @@ export async function handleAuth(req, env) {
     if (!tok?.access_token) return failed(pending.back);
     const me = await (await fetch(`https://graph.facebook.com/${FB}/me?fields=id,first_name,name&access_token=${encodeURIComponent(tok.access_token)}`)).json().catch(() => null);
     if (!me?.id) return failed(pending.back);
-    return startSession(env, 'facebook', String(me.id), me.first_name || me.name || '', pending.back);
+    return startSession(req, env, 'facebook', String(me.id), me.first_name || me.name || '', pending.back);
   }
 
   // X: the same, with PKCE (the verifier waits in the short-lived cookie).
@@ -247,7 +260,7 @@ export async function handleAuth(req, env) {
     if (!tok?.access_token) return failed(pending.back);
     const me = await (await fetch('https://api.x.com/2/users/me', { headers: { authorization: `Bearer ${tok.access_token}` } })).json().catch(() => null);
     if (!me?.data?.id) return failed(pending.back);
-    return startSession(env, 'x', String(me.data.id), me.data.name || '', pending.back);
+    return startSession(req, env, 'x', String(me.data.id), me.data.name || '', pending.back);
   }
 
   // A redirect route for a provider that isn't set up goes home; anything else is unknown.

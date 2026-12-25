@@ -48,6 +48,8 @@ const MEMBERS = '<script type="module" src="/js/members.js"></script>';
 const SEARCH = '<script type="module" src="/js/search.js"></script>';
 // Typing boxes stay in view above the on-screen keyboard (Doug's standing rule, 2026-10-06; see CLAUDE.md).
 // Shared motion (dugwdn/wdn-website tools/site-standard/motion): press, growing question boxes, picture wipes below the first screen.
+// The one question after joining, and how a visitor found the site (dugwdn/wdn-website tools/join-note).
+const JOIN = '<script src="/js/join-note.js" defer data-bg="var(--dym-surface)" data-fg="var(--dym-text)" data-line="var(--dym-line)" data-accent="var(--dym-red-dark)" data-on="#fff"></script>';
 const MOTION = '<script src="/js/motion.js" defer data-wipe="main figure img"></script>';
 const KEYBOARD = '<script type="module" src="/js/keyboard.js"></script>';
 // Sign-in pop-up for signed-out visitors after 12 seconds (Doug's standing rule, 2026-10-07; see CLAUDE.md).
@@ -266,6 +268,7 @@ export function addMenu(html, rel) {
   if (!html.includes('/css/theme.css')) html = html.replace('</head>', `    ${STYLE}\n</head>`);
   if (!html.includes('/js/members.js')) html = html.replace('</body>', `    ${MEMBERS}\n</body>`);
   if (!html.includes('/js/search.js')) html = html.replace('</body>', `    ${SEARCH}\n</body>`);
+  if (!html.includes('/js/join-note.js')) html = html.replace('</body>', `    ${JOIN}\n</body>`);
   if (!html.includes('/js/motion.js')) html = html.replace('</body>', `    ${MOTION}\n</body>`);
   if (!html.includes('/js/keyboard.js')) html = html.replace('</body>', `    ${KEYBOARD}\n</body>`);
   if (!html.includes('/js/menu.js')) html = html.replace('</body>', `    ${MENU_JS}\n</body>`);

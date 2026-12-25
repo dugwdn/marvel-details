@@ -49,7 +49,7 @@ async function googleSetup() {
 test('verifyGoogle checks signature, audience, issuer and expiry', async () => {
   const { jwk, sign } = await googleSetup();
   const good = { iss: 'https://accounts.google.com', aud: 'cid', sub: '42', given_name: 'Pepper', exp: Date.now() / 1000 + 600 };
-  assert.deepEqual(await verifyGoogle(await sign(good), 'cid', [jwk]), { sub: '42', name: 'Pepper' });
+  assert.deepEqual(await verifyGoogle(await sign(good), 'cid', [jwk]), { sub: '42', name: 'Pepper', email: null });
   assert.equal(await verifyGoogle(await sign({ ...good, aud: 'other' }), 'cid', [jwk]), null);
   assert.equal(await verifyGoogle(await sign({ ...good, iss: 'evil' }), 'cid', [jwk]), null);
   assert.equal(await verifyGoogle(await sign({ ...good, exp: 1 }), 'cid', [jwk]), null);
@@ -125,4 +125,28 @@ test('Facebook and X redirects carry state, and a wrong state fails safely', asy
   assert.equal(xl.hostname, 'x.com');
   assert.equal(xl.searchParams.get('code_challenge_method'), 'S256');
   assert.match(decodeURIComponent(setCookies(x)), /"back":"\/"/);
+});
+
+test('joining saves where from, asks one question once, and goes with the account', async () => {
+  const { jwk, sign } = await googleSetup(), realFetch = globalThis.fetch;
+  globalThis.fetch = async () => Response.json({ keys: [jwk] });
+  try {
+    // A fresh module: the first tests' Google keys are cached in the shared one.
+    const { handleAuth: h } = await import('../functions/_lib/auth.js?join');
+    const env = { DB: fakeD1(), GOOGLE_CLIENT_ID: 'cid' }, credential = await sign({ iss: 'accounts.google.com', aud: 'cid', sub: 'j1', given_name: 'Ann', exp: Date.now() / 1000 + 600 });
+    const send = (path, cookie, body, origin = ORIGIN) => h(req(path, { method: 'POST', headers: { origin, cookie }, body: JSON.stringify(body) }), env);
+    const from = `wdn_from=${encodeURIComponent(JSON.stringify({ s: 'google.com', p: '/x' }))}`, first = await send('/api/auth/google', from, { credential });
+    assert.match(setCookies(first), /wdn_why=1/);
+    assert.doesNotMatch(setCookies(await send('/api/auth/google', from, { credential })), /wdn_why/);
+    const c = first.headers.getSetCookie().find(x => x.startsWith(SESSION)).split(';')[0], row = () => env.DB.raw.prepare('SELECT source, landing, why FROM join_notes').all().map(r => ({ ...r }));
+    assert.deepEqual(row(), [{ source: 'google.com', landing: '/x', why: null }]);
+    assert.equal((await h(req('/api/why'), env)).status, 401);
+    const q = await (await h(req('/api/why', { headers: { cookie: c } }), env)).json();
+    assert.ok(q.ask && q.whys.length === 4);
+    assert.equal((await send('/api/why', c, { why: q.whys[0] }, 'https://evil.com')).status, 403);
+    await send('/api/why', c, { why: q.whys[0] });
+    assert.equal(row()[0].why, q.whys[0]);
+    await send('/api/auth/delete', c, {});
+    assert.deepEqual(row(), []);
+  } finally { globalThis.fetch = realFetch; }
 });
