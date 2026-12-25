@@ -3924,7 +3924,7 @@
    "id": "ultron-lives-inside-vision",
    "title": "Ultron never died: Vision kept him inside",
    "one_line": "Vision's final blast at Ultron cut to a far-off flash of light; fans said Vision absorbed him instead of destroying him.",
-   "summary": "Age of Ultron ends with Vision facing the last Ultron body in a forest; the Mind Stone lights up and the camera cuts to a distant flash. Fans argued Vision may have pulled Ultron into himself, and Reddit user u/Shadowblade3000 said Ultron's mind, which helped build Vision, could resurface once the Mind Stone was gone. The 2026 VisionQuest trailer shows Ultron, played by James Spader in a human form, as a guest in Vision's 'mind palace', and Spader described Ultron consuming the internet and history all this time.",
+   "summary": "Age of Ultron ends with Vision facing the last Ultron body in a forest; the Mind Stone lights up and the camera cuts to a distant flash. Fans argued Vision may have pulled Ultron into himself, and Reddit user u/Shadowblade3000 said Ultron's mind, which helped build Vision, could resurface once the Mind Stone was gone. VisionQuest, the 2026 Disney+ series, then put Ultron, played by James Spader in a human form, in Vision's 'mind palace', where he had been taking in the internet and history all this time.",
    "films": [
     "Avengers: Age of Ultron",
     "WandaVision",
@@ -3935,8 +3935,8 @@
     "Vision"
    ],
    "status": "partly",
-   "status_note": "VisionQuest's trailer and James Spader say Ultron lives in Vision's mind; how much of him is real, and whether he gets out, is still unknown.",
-   "status_source": "https://guides.justwatch.com/us/visionquest-ultron-alive-explained",
+   "status_note": "VisionQuest shows Ultron alive inside Vision's mind. In the finale he gets a new body from Jocasta's nanobots, and he is free when the series ends. Whether that flash in the forest is how he got in is the part we have not seen confirmed.",
+   "status_source": "https://www.radiotimes.com/tv/sci-fi/visionquest-ending-explained-ultron-fate/",
    "evidence": [
     {
      "point": "The camera cuts to a distant flash instead of showing Ultron destroyed.",
@@ -3956,7 +3956,7 @@
    ],
    "against": [
     {
-     "point": "Infinity War and WandaVision never hinted at Ultron inside Vision, and the trailer's Ultron may only be an echo or memory, not the real thing.",
+     "point": "Infinity War and WandaVision never hinted at Ultron inside Vision, so the idea may have come later rather than being planned in Age of Ultron.",
      "source": "https://slashfilm.com/2237685/marvel-visionquest-trailer-avengers-age-of-ultron-theory/"
     }
    ],
@@ -3971,8 +3971,9 @@
     "https://www.cinemablend.com/streaming-news/visionquest-coming-fans-wondered-how-ultron-survived-the-avengers"
    ],
    "hook": "Age of Ultron never showed Ultron's last moment, just a flash far away. Eleven years later, he's back inside Vision's head.",
-   "open_question": "Is the Ultron in Vision's mind the real Ultron, or a part of Vision he never faced?",
-   "rank": 10
+   "open_question": "Vision told Ultron to be good and let him go. Was that a mistake?",
+   "rank": 10,
+   "spoiler": "VisionQuest"
   },
   {
    "id": "symbiote-piece-stays-in-mcu",
@@ -3990,7 +3991,7 @@
     "Ned Leeds"
    ],
    "status": "open",
-   "status_note": "Not picked up on screen so far; Spider-Man: Brand New Day's plot does not mention it.",
+   "status_note": "Not picked up on screen so far. Spider-Man: Brand New Day came and went in July 2026 without mentioning it.",
    "status_source": null,
    "evidence": [
     {
@@ -4899,7 +4900,7 @@
    "id": "tommy-in-a-new-body",
    "title": "Tommy Maximoff is out there in a stranger's body",
    "one_line": "Agatha All Along ends with Billy's twin reborn in the body of a drowned teen, and fans want to know who.",
-   "summary": "In Agatha All Along, Billy learns his twin Tommy's soul is still looking for a home, and he guides it into a new body: a young man who drowned in a prank gone wrong at a swimming pool. The show hides the boy's face, and Billy and ghost Agatha set off to find him. Fans have guessed he will turn up as Speed, the comics' super-fast Young Avenger, possibly in VisionQuest. Showrunner Jac Schaeffer said no actor had been cast for Tommy.",
+   "summary": "In Agatha All Along, Billy learns his twin Tommy's soul is still looking for a home, and he guides it into a new body: a young man who drowned in a prank gone wrong at a swimming pool. The show hides the boy's face, and Billy and ghost Agatha set off to find him. Fans guessed he would turn up as Speed, the comics' super-fast Young Avenger, possibly in VisionQuest. At the time, showrunner Jac Schaeffer said no actor had been cast.",
    "films": [
     "Agatha All Along",
     "WandaVision",
@@ -4910,9 +4911,9 @@
     "Billy Maximoff",
     "Agatha Harkness"
    ],
-   "status": "open",
-   "status_note": "Tommy has not been cast or shown, and Schaeffer said future projects will decide.",
-   "status_source": null,
+   "status": "confirmed",
+   "status_note": "VisionQuest found him: Tommy lives in the body of Thomas Shepherd, played by Ruaridh Mollica. He has super speed, and he meets both Vision and Billy by the finale.",
+   "status_source": "https://www.hollywoodreporter.com/tv/tv-features/visionquest-finale-spoilers-paul-bettany-ruaridh-mollica-1236757670/",
    "evidence": [
     {
      "point": "Billy puts Tommy's soul into a teen who drowned in a prank; his face is not shown.",
@@ -4932,7 +4933,7 @@
    ],
    "against": [
     {
-     "point": "Schaeffer said they will 'see in future properties if they stick to that narrative', so nothing is fixed.",
+     "point": "Before VisionQuest, Schaeffer said they would 'see in future properties if they stick to that narrative', so nothing was fixed.",
      "source": "https://www.aol.com/agatha-along-creator-clarifies-tommy-160000718.html"
     }
    ],
@@ -4945,9 +4946,10 @@
    "coverage": [
     "https://wegotthiscovered.com/?p=1831812"
    ],
-   "hook": "Wanda's other son is alive somewhere, wearing the face of a boy who drowned. Not even the actor has been chosen.",
-   "open_question": "When Tommy is found, should he know he was ever Wanda's son?",
-   "rank": 50
+   "hook": "Wanda's other son woke up in the body of a boy who drowned, and the show hid whose face he had.",
+   "open_question": "Vision, Tommy and Billy are together again. Should Wanda find them next?",
+   "rank": 50,
+   "spoiler": "VisionQuest"
   },
   {
    "id": "adult-toussaint-other-timeline",

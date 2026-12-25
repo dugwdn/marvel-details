@@ -74,6 +74,8 @@ fill('map/index.html', 'map-contents', `<p><strong>On the map:</strong> ${map.no
 const cnotesFile = path.join(ROOT, 'data', 'character-notes.json');
 const CNOTES = fs.existsSync(cnotesFile) ? JSON.parse(fs.readFileSync(cnotesFile, 'utf8')).notes : {};
 const cite = c => c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.src)}</a>` : esc(c.src);
+const qaFile = path.join(ROOT, 'data', 'quick-answers.json');
+const QA = fs.existsSync(qaFile) ? JSON.parse(fs.readFileSync(qaFile, 'utf8')).characters : {};
 for (const c of chars) {
   const file = `characters/${c.slug}.html`;
   if (!fs.existsSync(path.join(ROOT, file))) continue;
@@ -83,7 +85,8 @@ for (const c of chars) {
   let s = fs.readFileSync(f, 'utf8');
   s = s.replace(/<p class="character-thesis">[^<]*<\/p>/, `<p class="character-thesis">${esc(c.arcThesis)}.</p>`);
   const n = CNOTES[c.slug] || [];
-  const block = n.length ? `<!-- notes:start -->\n        <section class="hub-notes char-notes" aria-labelledby="h-char-bg"><h3 id="h-char-bg">Behind the character</h3>\n${n.map(x => `            <p>${esc(x.t)} <span class="note-src">Source: ${cite(x)}</span></p>`).join('\n')}\n        </section>\n<!-- notes:end -->` : '<!-- notes:start --><!-- notes:end -->';
+  const qa = QA[c.slug]?.length ? `\n        <section class="hub-notes qa" aria-labelledby="h-qa"><h3 id="h-qa">Quick answers</h3><div class="qa-grid">\n${QA[c.slug].map(x => `            <div><h4>${esc(x.q)}</h4><p>${esc(x.a)} <span class="qa-src">Source: ${cite(x)}</span></p></div>`).join('\n')}\n        </div></section>` : '';
+  const block = n.length ? `<!-- notes:start -->\n        <section class="hub-notes char-notes" aria-labelledby="h-char-bg"><h3 id="h-char-bg">Behind the character</h3>\n${n.map(x => `            <p>${esc(x.t)} <span class="note-src">Source: ${cite(x)}</span></p>`).join('\n')}\n        </section>${qa}\n<!-- notes:end -->` : `<!-- notes:start -->${qa}<!-- notes:end -->`;
   if (s.includes('<!-- notes:start -->')) s = s.replace(/<!-- notes:start -->[\s\S]*?<!-- notes:end -->/, block);
   else s = s.replace(/(<section class="timeline-section">[\s\S]*?<\/section>)/, `$1\n${block}`);
   fs.writeFileSync(f, s);

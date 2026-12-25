@@ -1,0 +1,463 @@
+{
+  "about": "Quick answers on theory and character pages: questions people type into Google (Search Console, Nov 25 to Dec 22, 2026), answered in our own words. Each answer names its source: a scene, a comic issue or an article. theories = by theory id (tools/build-theories.mjs), characters = by page slug (tools/prerender-hubs.mjs). No Wikipedia, no copied lines. Added 2026-12-25.",
+  "theories": {
+    "maya-killed-kingpin": [
+      {
+        "q": "Who shot Kingpin in the face?",
+        "a": "Maya Lopez, the woman he raised after her father died. She did it at the end of Hawkeye, once she learned that Fisk had tipped Ronin off about the meeting where her father was killed.",
+        "src": "Hawkeye, episode 6 (2021)"
+      },
+      {
+        "q": "How did Kingpin survive the gunshot?",
+        "a": "The show gives no medical explanation beyond quick treatment. Echo finds him in a hospital bed, then wearing a high-tech eye patch. When he takes it off he has scars around the left eye, but he can see again.",
+        "src": "Screen Rant on how Kingpin survived",
+        "url": "https://screenrant.com/daredevil-born-again-kingpin-shot-eye-explainer/"
+      },
+      {
+        "q": "Did Maya ever go back and finish it?",
+        "a": "No. In Echo's last episode she uses her family's power to walk him through the worst night of his childhood instead. He leaves alive, and the closing scene has him thinking about running for mayor of New York.",
+        "src": "Echo, episode 5 (2024)"
+      }
+    ],
+    "bucky-killed-tonys-parents": [
+      {
+        "q": "When did Bucky kill Tony's parents?",
+        "a": "On December 16, 1991. Civil War opens with Hydra waking him for the job and comes back to that road near the end, when Zemo plays the camera footage.",
+        "src": "Captain America: Civil War (2016)"
+      },
+      {
+        "q": "Why did Hydra want Howard Stark dead?",
+        "a": "For what was in the trunk. Howard was carrying bags of super soldier serum, and the Winter Soldier's orders were to take them and leave no witnesses. Hydra used the serum on five more soldiers, the ones Zemo finds in Siberia.",
+        "src": "Captain America: Civil War (2016), the 1991 scenes"
+      },
+      {
+        "q": "Was Bucky mind controlled?",
+        "a": "Yes. Hydra wiped his memory and used a list of Russian trigger words to make him obey. He still remembers it: when Tony asks if he even remembers them, he says he remembers all of them.",
+        "src": "Captain America: Civil War (2016), the Siberia fight"
+      },
+      {
+        "q": "Did Steve know that Bucky killed Tony's parents?",
+        "a": "He knew Hydra had them killed, because Zola's computer showed him in The Winter Soldier. Asked in Siberia, he first says he did not know it was Bucky. Tony asks again, and Steve says yes. In his letter at the end he admits he kept quiet to spare himself, not Tony.",
+        "src": "Captain America: The Winter Soldier (2014); Captain America: Civil War (2016)"
+      },
+      {
+        "q": "Did Nick Fury know?",
+        "a": "No film says so. Fury is not in Civil War, and he never talks about the Starks' deaths in The Winter Soldier.",
+        "src": "Captain America: The Winter Soldier (2014); Captain America: Civil War (2016)"
+      }
+    ],
+    "mysterio-multiverse-real": [
+      {
+        "q": "Is Mysterio really from Earth-833?",
+        "a": "No. Quentin Beck is from the same Earth as Peter. Earth-833 was part of the script his team wrote for him, along with the dead family and the Elementals.",
+        "src": "Spider-Man: Far From Home (2019), the bar scene"
+      },
+      {
+        "q": "How did Mysterio know the number 616?",
+        "a": "The film never says. Three years later Doctor Strange in the Multiverse of Madness used 616 for the main MCU Earth too, when Christine Palmer of Earth-838 explains how her world numbers universes. So Beck's made-up story had one true number in it.",
+        "src": "Spider-Man: Far From Home (2019); Doctor Strange in the Multiverse of Madness (2022)"
+      },
+      {
+        "q": "How did he fake the Elementals?",
+        "a": "With drones that carried projectors and real weapons. The damage was real, the monsters were pictures. He needed Tony's E.D.I.T.H. glasses to get enough drones for the big London attack.",
+        "src": "Spider-Man: Far From Home (2019)"
+      }
+    ],
+    "rhodey-skrull-since-civil-war": [
+      {
+        "q": "When was Rhodey replaced by a Skrull?",
+        "a": "Most likely after his fall in Captain America: Civil War. Director Ali Selim said the hospital gown and the legs that do not work point there, then added that he would rather let viewers decide or have a later story answer it.",
+        "src": "Screen Rant, July 28, 2023, quoting Ali Selim's ComicBook interview",
+        "url": "https://screenrant.com/secret-invasion-rhodes-skrull-replacement-timeline-director/"
+      },
+      {
+        "q": "Where was the real Rhodey?",
+        "a": "In a pod at New Skrullos, the Skrull hideout in Russia, with the other people the Skrulls had copied. G'iah frees them in the last episode, and Rhodey has to be helped out.",
+        "src": "Secret Invasion, episode 6 (2023)"
+      },
+      {
+        "q": "Who was the Skrull pretending to be him?",
+        "a": "A Skrull named Raava, who worked for Gravik. Fury shoots her in President Ritson's hospital room, and she changes back to her own face.",
+        "src": "Secret Invasion, episode 6 (2023)"
+      },
+      {
+        "q": "Does the real Rhodey know Tony is dead?",
+        "a": "If he was taken after Civil War, he missed Infinity War, Endgame and Tony's funeral. Secret Invasion ends before anyone tells him.",
+        "src": "Screen Rant, July 28, 2023, quoting Ali Selim's ComicBook interview",
+        "url": "https://screenrant.com/secret-invasion-rhodes-skrull-replacement-timeline-director/"
+      }
+    ],
+    "fury-skrull-since-winter-soldier": [
+      {
+        "q": "Is Nick Fury a Skrull?",
+        "a": "No. The real Nick Fury is human. The mix-up comes from Spider-Man: Far From Home, where the Fury we follow for the whole film is Talos, a Skrull friend doing him a favor.",
+        "src": "Spider-Man: Far From Home (2019), post-credits scene"
+      },
+      {
+        "q": "When was Nick Fury replaced?",
+        "a": "The only time a film confirms is the summer of Far From Home. Every earlier date, 2014 included, is a guess by fans.",
+        "src": "Spider-Man: Far From Home (2019)"
+      },
+      {
+        "q": "Is Fury's wife a Skrull?",
+        "a": "Yes. Secret Invasion introduces Priscilla, whose Skrull name is Varra. Fury knows who she is, and at the end she goes back to space with him in her own face.",
+        "src": "Secret Invasion (2023)"
+      }
+    ],
+    "peter-parker-in-iron-man-2": [
+      {
+        "q": "Who played the boy in the Iron Man mask?",
+        "a": "Director Jon Favreau's own son. Jon Watts says he only found that out after he had suggested the boy could be Peter.",
+        "src": "Looper, June 27, 2017",
+        "url": "https://www.looper.com/72372/real-story-behind-peter-parkers-iron-man-2-cameo/"
+      },
+      {
+        "q": "Was it planned when Iron Man 2 was made?",
+        "a": "No. The film came out in 2010, and Marvel Studios could not use Spider-Man until its 2015 deal with Sony. Watts said the idea came to him years later while he rewatched the older films to get ready for Homecoming.",
+        "src": "Looper, June 27, 2017",
+        "url": "https://www.looper.com/72372/real-story-behind-peter-parkers-iron-man-2-cameo/"
+      },
+      {
+        "q": "Does the age work?",
+        "a": "Close enough for Kevin Feige. Watts says people asked if the math worked, and Feige's answer was that it might.",
+        "src": "Looper, June 27, 2017",
+        "url": "https://www.looper.com/72372/real-story-behind-peter-parkers-iron-man-2-cameo/"
+      },
+      {
+        "q": "Does Peter ever bring it up with Tony?",
+        "a": "Not on screen. They meet as strangers in Peter's apartment in Civil War, and nobody mentions the Stark Expo.",
+        "src": "Captain America: Civil War (2016)"
+      }
+    ],
+    "endgame-rat-is-ant-man-rat": [
+      {
+        "q": "How long was Ant-Man stuck in the Quantum Realm?",
+        "a": "Five years for everyone else, five hours for him. That gap is what gives Scott the idea that the Quantum Realm could be used to travel through time.",
+        "src": "Avengers: Endgame (2019), Scott at the Avengers compound"
+      },
+      {
+        "q": "How did Scott get stuck?",
+        "a": "He went in to collect energy for Ghost while Hank, Janet and Hope ran the machine from the roof. The snap turned all three to dust before they could bring him back.",
+        "src": "Ant-Man and the Wasp (2018), mid-credits scene"
+      },
+      {
+        "q": "How did the rat free him?",
+        "a": "The machine was still in the van, and the van was in a storage unit in San Francisco. The rat walked across the controls and switched it on.",
+        "src": "Avengers: Endgame (2019)"
+      }
+    ],
+    "loki-took-tesseract-ragnarok": [
+      {
+        "q": "Why did Loki take the Tesseract?",
+        "a": "Nobody in the films says. What we do see is what it cost: Thanos came to the refugee ship for it, and Loki gave it up to stop him from killing Thor.",
+        "src": "Marvel.com, Loki on screen",
+        "url": "https://www.marvel.com/characters/loki/on-screen"
+      },
+      {
+        "q": "How did the Tesseract get to Asgard?",
+        "a": "Thor took it home after the battle of New York, along with Loki in chains. It sat in Odin's vault until Ragnarok.",
+        "src": "The Avengers (2012), ending; Thor: Ragnarok (2017)"
+      },
+      {
+        "q": "Is this the same Tesseract Loki steals in Endgame?",
+        "a": "No. In Endgame the 2012 Loki grabs that year's Tesseract during the time heist and vanishes. That Loki is the one in the Loki series. The Loki who took it in Ragnarok died on the refugee ship.",
+        "src": "Avengers: Endgame (2019); Loki, episode 1 (2021)"
+      }
+    ],
+    "loki-disguised-as-banner": [
+      {
+        "q": "Did Loki fake his death in Infinity War?",
+        "a": "No. The directors said he is dead, and Marvel's own biography of him ends with Thanos killing him in front of Thor.",
+        "src": "Marvel.com, Loki on screen",
+        "url": "https://www.marvel.com/characters/loki/on-screen"
+      },
+      {
+        "q": "Then why is Loki alive in his own series?",
+        "a": "That is a different Loki. He is the 2012 version who escaped with the Tesseract during Endgame's time heist, so he never lived through The Dark World, Ragnarok or Infinity War.",
+        "src": "Avengers: Endgame (2019); Loki (2021)"
+      },
+      {
+        "q": "Why did the Hulk refuse to come out?",
+        "a": "He had just lost badly to Thanos. Banner keeps calling for him and the Hulk keeps saying no, so Banner fights in the Hulkbuster armor. By Endgame the two have worked it out and share one body.",
+        "src": "Avengers: Infinity War (2018); Avengers: Endgame (2019)"
+      }
+    ],
+    "time-heist-created-doom": [
+      {
+        "q": "Did the time heist create Doctor Doom?",
+        "a": "Not directly. The film puts it on what came after: Steve staying in the past with Peggy. Their arrival on Earth-828 led to the accident that killed Doom's wife and son.",
+        "src": "Avengers: Doomsday (2026); see our page on who dies in the film"
+      },
+      {
+        "q": "Which times did the Avengers visit?",
+        "a": "New York in 2012, Asgard in 2013, Morag and Vormir in 2014, and Camp Lehigh in New Jersey in 1970. The last stop was not in the plan. Tony and Steve went there after losing the 2012 Tesseract.",
+        "src": "Avengers: Endgame (2019)"
+      },
+      {
+        "q": "Did they put the stones back?",
+        "a": "Steve did, on his own, at the end of Endgame. We see him leave with the case and Thor's hammer, but none of the stops.",
+        "src": "Avengers: Endgame (2019), ending"
+      }
+    ],
+    "doom-is-tony-variant": [
+      {
+        "q": "Is Doctor Doom Tony Stark from another universe?",
+        "a": "No. He is Victor von Doom. Robert Downey Jr. plays both men, and Kevin Feige told Empire that Doom is not another character's variant.",
+        "src": "Avengers: Doomsday (2026); Kevin Feige to Empire"
+      },
+      {
+        "q": "Then why do they have the same face?",
+        "a": "The film does not explain it. That is the part of the theory still open before Avengers: Secret Wars.",
+        "src": "Avengers: Doomsday (2026)"
+      },
+      {
+        "q": "Have Doom and Iron Man ever swapped places in the comics?",
+        "a": "Yes. In Infamous Iron Man, Doom builds his own armor and tries to be the hero while Tony is out of action.",
+        "src": "Infamous Iron Man #1 (2016), by Brian Michael Bendis and Alex Maleev"
+      }
+    ],
+    "steve-met-red-skull-returning-stone": [
+      {
+        "q": "What happened to old Steve Rogers?",
+        "a": "At the end of Endgame he is sitting on a bench by the lake, an old man who has lived a full life. He gives Sam the shield and will not say much about the woman he married. The last shot is him dancing with Peggy.",
+        "src": "Avengers: Endgame (2019), ending"
+      },
+      {
+        "q": "How do you return the Soul Stone?",
+        "a": "Nobody knows. The films only show how to get it, by giving up someone you love. Bringing it back is never shown or explained.",
+        "src": "Avengers: Infinity War (2018); Avengers: Endgame (2019)"
+      },
+      {
+        "q": "Did returning the stone bring Natasha back?",
+        "a": "No. Bruce says he tried to bring her back when he used the stones and could not. Steve's trip came after that, and she was still gone.",
+        "src": "Avengers: Endgame (2019)"
+      }
+    ],
+    "riri-sold-her-soul": [
+      {
+        "q": "Did Riri sell her soul to Mephisto?",
+        "a": "The show does not say it in words. Mephisto makes an offer, her friend Natalie comes back, and marks like Parker's spread on her arm. What she paid is left open.",
+        "src": "Ironheart, episode 6 (2025)"
+      },
+      {
+        "q": "Who plays Mephisto?",
+        "a": "Sacha Baron Cohen. Ironheart's last episode is the character's first time on screen in the MCU.",
+        "src": "Ironheart, episode 6 (2025)"
+      },
+      {
+        "q": "What did Parker trade for his hood?",
+        "a": "Mephisto tells him only that the price is something he will not even miss. In return he gets a cloak that lets him vanish and turn bullets aside, and dark marks that spread across his skin.",
+        "src": "Ironheart (2025)"
+      }
+    ],
+    "mephisto-in-wandavision": [
+      {
+        "q": "Has Mephisto appeared in the MCU at all?",
+        "a": "Yes, four years after WandaVision. He turns up in the last episode of Ironheart, played by Sacha Baron Cohen, and offers Riri Williams a deal.",
+        "src": "Ironheart, episode 6 (2025)"
+      },
+      {
+        "q": "Who was the real villain in WandaVision?",
+        "a": "Agatha Harkness was after Wanda's power, and Director Hayward of S.W.O.R.D. was rebuilding Vision as a weapon. But the town was trapped by Wanda's own grief.",
+        "src": "WandaVision (2021)"
+      }
+    ],
+    "stan-lee-watcher": [
+      {
+        "q": "Was Stan Lee a Watcher?",
+        "a": "No, he was their informant. In Guardians of the Galaxy Vol. 2 he sits on a rock in a spacesuit and tells the Watchers his stories until they walk away from him.",
+        "src": "Guardians of the Galaxy Vol. 2 (2017)"
+      },
+      {
+        "q": "Who is Stan Lee in Iron Man 3?",
+        "a": "A judge at the Christmas beauty pageant in Chattanooga. He is on the screen in the TV van, holding up a 10.",
+        "src": "Iron Man 3 (2013)"
+      },
+      {
+        "q": "What was his last cameo?",
+        "a": "Avengers: Endgame, as a driver passing Camp Lehigh in 1970. He was made to look younger for it. He had died in November 2018, five months before the film came out.",
+        "src": "Avengers: Endgame (2019)"
+      }
+    ],
+    "adult-toussaint-other-timeline": [
+      {
+        "q": "Who is Toussaint in Black Panther?",
+        "a": "The son of T'Challa and Nakia. Shuri meets him on a beach in Haiti in the mid-credits scene of Wakanda Forever. Toussaint is the name he uses there, and his Wakandan name is T'Challa, like his father.",
+        "src": "Black Panther: Wakanda Forever (2022), mid-credits scene"
+      },
+      {
+        "q": "Why was he kept a secret?",
+        "a": "Nakia says she and T'Challa agreed that he should grow up away from the pressure of the throne. It also explains why she missed the funeral: the two of them said their own goodbye.",
+        "src": "Black Panther: Wakanda Forever (2022)"
+      },
+      {
+        "q": "Where does the name Toussaint come from?",
+        "a": "The film does not say, but in Haiti it is a famous one. Toussaint Louverture led the revolution that ended slavery there.",
+        "src": "Black Panther: Wakanda Forever (2022), set in Cap-Haïtien"
+      }
+    ],
+    "teen-is-billy-maximoff": [
+      {
+        "q": "Is Billy Kaplan Billy Maximoff?",
+        "a": "Both. The body is William Kaplan's, a boy from Eastview who died in a car crash the night Wanda's spell over Westview ended. The soul that woke up in it is Billy Maximoff's, Wanda's son.",
+        "src": "Agatha All Along, episode 6 (2024)"
+      },
+      {
+        "q": "Why couldn't anyone hear Teen's name?",
+        "a": "A sigil was on him. Each time he said who he was, Agatha heard nothing and his mouth looked scribbled over. It was put there to hide him from other witches, and it came from Lilia, the fortune teller who later joins the coven. She did it when he was thirteen and then forgot.",
+        "src": "Agatha All Along (2024)"
+      }
+    ],
+    "ultron-lives-inside-vision": [
+      {
+        "q": "Is Ultron really dead?",
+        "a": "No. He gets a body again in VisionQuest's last episode, built from Jocasta's nanobots, and is free when it ends.",
+        "src": "Radio Times, November 10, 2026",
+        "url": "https://www.radiotimes.com/tv/sci-fi/visionquest-ending-explained-ultron-fate/"
+      },
+      {
+        "q": "How does VisionQuest end for Ultron?",
+        "a": "Losing Jocasta makes him send the nanobots at London. Vision traps him inside a made-up sitcom, then threatens to destroy them both. Ultron backs down and escapes into the internet. In the last scene he phones Vision, who tells him to be good.",
+        "src": "Radio Times, November 10, 2026",
+        "url": "https://www.radiotimes.com/tv/sci-fi/visionquest-ending-explained-ultron-fate/"
+      },
+      {
+        "q": "Who is the man with Ultron's face?",
+        "a": "Virgil Horton, a new character also played by James Spader. He is the inventor Ultron's human look comes from, and the client who sent the bounty hunter Paladin after Vision.",
+        "src": "Radio Times, November 10, 2026",
+        "url": "https://www.radiotimes.com/tv/sci-fi/visionquest-ending-explained-ultron-fate/"
+      }
+    ],
+    "tommy-in-a-new-body": [
+      {
+        "q": "Whose body is Tommy in?",
+        "a": "Thomas Shepherd's, a British teenager who grew up in foster homes and lived by stealing. In VisionQuest he has both sets of memories and starts the season denying the Tommy half.",
+        "src": "The Hollywood Reporter, VisionQuest finale interview",
+        "url": "https://www.hollywoodreporter.com/tv/tv-features/visionquest-finale-spoilers-paul-bettany-ruaridh-mollica-1236757670/"
+      },
+      {
+        "q": "Who plays Tommy Maximoff now?",
+        "a": "Ruaridh Mollica, a Scottish-Italian actor. Jett Klyne played him as a boy in WandaVision.",
+        "src": "The Hollywood Reporter, VisionQuest finale interview",
+        "url": "https://www.hollywoodreporter.com/tv/tv-features/visionquest-finale-spoilers-paul-bettany-ruaridh-mollica-1236757670/"
+      },
+      {
+        "q": "Do Tommy and Billy meet?",
+        "a": "Yes, in the last episode. Vision's power core is dead, Tommy cannot restart him alone, and Billy comes through a portal so they can do it together.",
+        "src": "The Hollywood Reporter, VisionQuest finale interview",
+        "url": "https://www.hollywoodreporter.com/tv/tv-features/visionquest-finale-spoilers-paul-bettany-ruaridh-mollica-1236757670/"
+      }
+    ]
+  },
+  "characters": {
+    "nebula": [
+      {
+        "q": "Is Nebula Thanos's real daughter?",
+        "a": "No. He took her as a child and raised her with Gamora, whom he had also taken. Both call him their father, and both turn on him.",
+        "src": "Guardians of the Galaxy (2014); Avengers: Infinity War (2018)"
+      },
+      {
+        "q": "What did Nebula look like before the machine parts?",
+        "a": "The main films do not show it. What If...? has one answer: in the world where T'Challa became Star-Lord, Thanos gave up his plan, and that Nebula has long blonde hair and far less metal.",
+        "src": "What If...?, season 1, episode 2 (2021)"
+      },
+      {
+        "q": "Why is so much of her machine?",
+        "a": "Thanos made the sisters fight. Each time Nebula lost, he replaced a part of her to make her Gamora's equal. She tells Gamora so in Vol. 2, and says she only ever wanted a sister.",
+        "src": "Guardians of the Galaxy Vol. 2 (2017)"
+      }
+    ],
+    "pepper-potts": [
+      {
+        "q": "What is Pepper Potts's real name?",
+        "a": "Virginia Potts. Pepper is a nickname she has had since her first comic, and the films almost always use it.",
+        "src": "Tales of Suspense #45 (1963), by Stan Lee and Don Heck"
+      },
+      {
+        "q": "What did Pepper whisper to Tony in The Avengers?",
+        "a": "The film does not let us hear it. Tony has files to read, asks what happens if he does not do his homework, and she leans in to tell him what happens when he has finished. His face is the joke. We have not found anyone from the film saying what the words were.",
+        "src": "The Avengers (2012), the Stark Tower scene with Agent Coulson"
+      },
+      {
+        "q": "What does \"Proof that Tony Stark has a heart\" mean?",
+        "a": "It is Pepper's gift in the first Iron Man. Tony told her to throw away his old arc reactor, and she had it mounted in a glass case with those words. It later saves his life when Stane steals the new one. At his funeral in Endgame, it floats out on the lake with the flowers.",
+        "src": "Iron Man (2008); Avengers: Endgame (2019)"
+      },
+      {
+        "q": "Do Tony and Pepper have children?",
+        "a": "One daughter, Morgan, born in the five years that Endgame skips over. Tony got the name from a dream he tells Pepper about at the start of Infinity War.",
+        "src": "Avengers: Infinity War (2018); Avengers: Endgame (2019)"
+      }
+    ],
+    "happy-hogan": [
+      {
+        "q": "What is Happy Hogan's real name?",
+        "a": "Harold Hogan. The nickname is a joke from his first comic: he hardly ever smiles.",
+        "src": "Tales of Suspense #45 (1963), by Stan Lee and Don Heck"
+      },
+      {
+        "q": "Is Happy Hogan still alive?",
+        "a": "Yes, in every film so far. In Deadpool & Wolverine he interviews Wade Wilson, who wants to join the Avengers, and turns him down.",
+        "src": "Deadpool & Wolverine (2024)"
+      },
+      {
+        "q": "Were Happy and Aunt May together?",
+        "a": "For a while. They start seeing each other around Far From Home, though they do not agree on what to call it. By No Way Home May has ended it, and Happy is at her grave in the last scenes.",
+        "src": "Spider-Man: Far From Home (2019); Spider-Man: No Way Home (2021)"
+      }
+    ],
+    "obadiah-stane": [
+      {
+        "q": "Who plays Obadiah Stane?",
+        "a": "Jeff Bridges, with a shaved head and a gray beard. He has not come back since, because Stane dies at the end of the first film.",
+        "src": "Iron Man (2008)"
+      },
+      {
+        "q": "Did Obadiah Stane kill Tony's parents?",
+        "a": "No. That was the Winter Soldier, on Hydra's orders, in 1991. Stane ran the company after Howard died until Tony was old enough to take over.",
+        "src": "Iron Man (2008); Captain America: Civil War (2016)"
+      },
+      {
+        "q": "Does Obadiah Stane have a son?",
+        "a": "Yes. Ironheart introduces Ezekiel Stane, played by Alden Ehrenreich, who hides behind the name Joe McGillicuddy because of what his father did.",
+        "src": "Ironheart (2025)"
+      },
+      {
+        "q": "Why did Stane want Tony dead?",
+        "a": "For the company. Tony owned it, and Stane had been selling Stark weapons behind his back. The Ten Rings raised the price when they saw who their target was, then kept Tony alive to build missiles.",
+        "src": "Iron Man (2008)"
+      }
+    ],
+    "war-machine": [
+      {
+        "q": "Was Rhodey a Skrull in Endgame?",
+        "a": "Probably. Secret Invasion shows the real Rhodey in a hospital gown and unable to walk well, and director Ali Selim said that points to Civil War, three years before Endgame came out.",
+        "src": "Screen Rant, July 28, 2023, quoting Ali Selim's ComicBook interview",
+        "url": "https://screenrant.com/secret-invasion-rhodes-skrull-replacement-timeline-director/"
+      },
+      {
+        "q": "Why did the actor change?",
+        "a": "Terrence Howard played Rhodey in Iron Man, and Don Cheadle has played him since Iron Man 2. The new film nods to it: Cheadle's first big line to Tony is, in effect, that he is here now and Tony should get over it.",
+        "src": "Iron Man (2008); Iron Man 2 (2010), the Senate hearing"
+      },
+      {
+        "q": "Can Rhodey walk?",
+        "a": "With help. He breaks his back in Civil War, and Tony builds leg braces that he wears from then on.",
+        "src": "Captain America: Civil War (2016), ending"
+      },
+      {
+        "q": "Is War Machine the same suit as Iron Patriot?",
+        "a": "In Iron Man 3, yes. The government repainted Rhodey's armor red, white and blue and gave it a friendlier name. In the comics, Iron Patriot was first worn by Norman Osborn.",
+        "src": "Iron Man 3 (2013); Dark Avengers #1 (2009)"
+      }
+    ],
+    "black-widow": [
+      {
+        "q": "What does \"hide the zucchini\" mean in Avengers?",
+        "a": "It is Tony's rude joke for having sex. In Age of Ultron, Natasha has been out of contact with Bruce while the team fights over the floating city, and Tony says over the radio that the two of them had better not be up to that. She tells him to relax, because not all of them can fly.",
+        "src": "Avengers: Age of Ultron (2015), the battle of Sokovia; IMDb quotes",
+        "url": "https://www.imdb.com/title/tt2395427/quotes/?item=qt2791763"
+      }
+    ]
+  }
+}
