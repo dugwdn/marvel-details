@@ -56,7 +56,7 @@ const JOIN = '<script src="/js/join-note.js" defer data-bg="var(--dym-surface)" 
 const MOTION = '<script src="/js/motion.js" defer data-wipe="main figure img"></script>';
 // Recently viewed (Doug 2026-12-26; shared file, dugwdn/wdn-website tools/site-standard/recent): content pages are kept on the
 // visitor's own device, and the last four show under the home page's top and at the end of every other page.
-const RECENT = (keep) => `<script src="/js/recent.js" defer${keep ? ' data-keep="body"' : ''} data-title="h1:not(.site-brand-title)" data-img=".film-poster img, main img[src^='/'], .character-header img, article img" data-place="after:.home-hero; before:.ad-box[data-ad-box=end]; before:footer"></script>`;
+const RECENT = (keep) => `<script src="/js/recent.js" defer${keep ? ' data-keep="body"' : ''} data-title="h1:not(.site-brand-title)" data-img=".film-poster img, main img[src^='/'], .character-header img, article img" data-place="after:.home-hero; before:#discuss; before:.ad-box[data-ad-box=end]; before:footer"></script>`;
 const KEYBOARD = '<script type="module" src="/js/keyboard.js"></script>';
 // Sign-in pop-up for signed-out visitors after 12 seconds and at the page end (Doug, 2026-10-07 and 2026-12-25; see CLAUDE.md).
 const SIGNIN_POPUP = '<script type="module" src="/js/signin-popup.js"></script>';
