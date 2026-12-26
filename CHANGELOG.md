@@ -3,6 +3,11 @@
 Newest first. Dates are when the change went live, or "not live" for
 merged-but-unpublished work.
 
+## Not live (search opens from its button, 2026-12-25)
+
+- On phones the search box unrolls out of the button you tap.
+- While a discussion or a board loads, three grey bars hold its place, then the comments take over.
+
 ## Not live (easier to read and find, 2026-12-25)
 
 - Home on phones: "Watch the Trailers" and "Where They Filmed" are one button each; tapping shows them.
