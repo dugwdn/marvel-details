@@ -165,7 +165,10 @@ function composerHtml({ id, label, title, button, me }) {
 // ---------- a whole discussion (page thread or board thread) ----------
 async function discussion(box, query, opts = {}) {
   const sort = box.dataset.sort || 'top';
+  const spot = box.querySelector('[data-list]');
+  const ready = spot.children.length ? null : window.WDNMotion?.wait(spot, 3);   // grey bars only while there is nothing to read yet
   const v = await api(`/api/discuss?${query}&sort=${sort}`);
+  if (!v.ok) ready?.();
   if (!v.ok) { box.querySelector('[data-list]').innerHTML = `<p class="small">${esc(v.error || 'The discussion did not load. Refresh to try again.')}</p>`; return; }
   const me = v.me;
   learn(v);
@@ -184,6 +187,7 @@ async function discussion(box, query, opts = {}) {
   const po = { mod: me?.mod, showTitle: opts.showTitle };
   list.innerHTML = (await Promise.all(tops.map(p => postHtml(p, kids, po)))).join('')
     + hiddenBox(await Promise.all(folded.map(p => postHtml({ ...p, depth: 0 }, kids, { ...po, inFold: true }))), folded.length);
+  ready?.();
   const comp = box.querySelector('[data-composer]');
   if (!opts.noComposer) comp.innerHTML = composerHtml({ id: box.id + '-new', label: opts.label || 'Your comment', button: opts.button || 'Post comment', me });
   if (opts.parent) comp.querySelector('.d-form')?.setAttribute('data-parent', opts.parent);   // a board thread: new replies answer its first post
@@ -322,6 +326,8 @@ if (boardBox) {
   boardBox.dataset.thread = 'b:' + slug;
   boardBox.id ||= 'board';
   const list = async () => {
+    const spot = boardBox.querySelector('[data-list]');
+    const ready = spot.children.length ? null : window.WDNMotion?.wait(spot, 3);
     const v = await api(`/api/discuss?t=b:${slug}&sort=${boardBox.dataset.sort || 'active'}`);
     const me = v.me;
     learn(v);
@@ -338,6 +344,7 @@ if (boardBox) {
     const card = async p => `<a class="d-thread${p.featured ? ' d-feat' : ''}" href="/boards/thread?id=${encodeURIComponent(p.id)}">
       <b>${esc(p.title || p.body.slice(0, 80))}</b><span class="d-tmeta">${esc(p.name)} ${await badge(p.read)} · ${p.replies} ${p.replies === 1 ? 'reply' : 'replies'} · active ${esc(ago(p.last))}${p.featured ? ' · <span class="d-pick">Picked for a write-up</span>' : ''}${p.held ? ' · <span class="d-held">Waiting for a moderator</span>' : ''}${p.folded ? ` · <span class="d-held">${esc(foldNote(p.hides))}</span>` : ''}</span></a>`;
     boardBox.querySelector('[data-list]').innerHTML = (await Promise.all(open.map(card))).join('') + hiddenBox(await Promise.all(folded.map(card)), folded.length);
+    ready?.();
     boardBox.dataset.ts = v.turnstile || '';
     boardBox.querySelectorAll('.d-form').forEach(f => armForm(f, v.turnstile));
     wire(boardBox, me, { onPosted: p => { location.href = `/boards/thread?id=${encodeURIComponent(p.id)}`; }, again: list }, '');
