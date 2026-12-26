@@ -318,12 +318,17 @@ class UniverseMap {
     const types = filters.types || [];
     const phases = filters.phases || [];
     const searchTerm = filters.search?.toLowerCase() || '';
+    // Nothing by that spelling: the closest one instead (closest.js)
+    const C = window.mcuClosest, textOf = node => `${node.label} ${node.description || ''}`;
+    let fix = '';
+    if (C && searchTerm.trim() && !this.allNodes.some(node => textOf(node).toLowerCase().includes(searchTerm))) fix = C.closest([...this.allNodes.map(n => n.label), ...this.allNodes.map(textOf)], searchTerm);
+    if (C) C.fixNote(document.querySelector('.search-box'), filters.search || '', fix);
 
     // Filter nodes
     this.filteredNodes = this.allNodes.filter(node => {
       const typeMatch = types.length === 0 || types.includes(node.type);
       const phaseMatch = phases.length === 0 || phases.includes(node.phase);
-      const searchMatch = !searchTerm ||
+      const searchMatch = !searchTerm || (fix && C.has(textOf(node), fix)) ||
         node.label.toLowerCase().includes(searchTerm) ||
         (node.description && node.description.toLowerCase().includes(searchTerm));
 

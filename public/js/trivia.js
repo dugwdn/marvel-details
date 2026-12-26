@@ -2,6 +2,7 @@
 // answers in the browser: no server, no account, nothing sent anywhere.
 // Matching rules live in trivia-core.js (tested by test/trivia.test.mjs).
 import { ask, terms } from './trivia-core.js';
+import { closest } from './closest.js';
 
 const form = document.querySelector('[data-trivia-ask]');
 const input = document.getElementById('tv-q');
@@ -11,6 +12,7 @@ const chips = document.querySelector('[data-trivia-chips]');
 const moreWrap = document.querySelector('[data-trivia-more-wrap]');
 const more = document.querySelector('[data-trivia-more]');
 const PAGE = 20;
+let fixed = '';
 let data = null, answers = [], shown = 0, kind = '';
 
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
@@ -50,10 +52,10 @@ function render(reset) {
     return;
   }
   if (!shown) {
-    status.textContent = pick[0].close ? `No fact matches every word of "${q}" yet. These are the closest.` : `Answers for "${q}"`;
+    status.textContent = fixed ? `No answer for "${q}". Showing "${fixed}".` : pick[0].close ? `No fact matches every word of "${q}" yet. These are the closest.` : `Answers for "${q}"`;
     askFans(q, pick[0].close);
   }
-  const words = terms(q);
+  const words = terms(fixed || q);
   const html = pick.slice(shown, shown + PAGE).map(a => `<li class="tv-answer${a.close ? ' tv-close' : ''}"><p class="tv-answer-meta"><a href="/trivia/${a.work.slug}#${a.fact.id}">${esc(a.work.work)}</a><span>${esc(a.fact.kind)}</span></p><p>${factHtml(a.fact, words)}</p></li>`).join('');
   list.insertAdjacentHTML('beforeend', html);
   shown = Math.min(pick.length, shown + PAGE);
@@ -67,7 +69,12 @@ async function run() {
   history.replaceState(null, '', url);
   if (!q) { answers = []; render(true); return; }
   status.textContent = 'Looking…';
-  answers = ask(await load(), q);
+  const facts = await load();
+  answers = ask(facts, q);
+  // No fact has the word as typed: the closest spelling instead.
+  fixed = answers.length ? '' : closest([...facts.works.map(w => w.work), ...facts.works.flatMap(w => w.facts.map(f => `${f.text} ${f.scene || ''}`))], q);
+  if (fixed) answers = ask(facts, fixed);
+  if (!answers.length) fixed = '';
   render(true);
   if (window.gtag) window.gtag('event', 'trivia_ask', { has_answer: answers.length > 0 });
 }
