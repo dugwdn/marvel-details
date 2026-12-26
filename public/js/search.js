@@ -126,7 +126,7 @@ if (box && input && list) {
       const open = !bar.classList.contains('search-open');
       bar.classList.toggle('search-open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      if (open) input.focus(); else close();
+      if (open) { window.WDNMotion?.unroll(box, toggle); input.focus(); } else close();   // the box unrolls out of the button tapped
     });
   }
 }
