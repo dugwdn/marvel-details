@@ -280,7 +280,7 @@ class CharacterArcTracker {
                   title="${isFavorite ? 'Favorite (tap to remove)' : 'Add to favorites'}"
                   aria-pressed="${isFavorite ? 'true' : 'false'}"
                   aria-label="Favorite ${char.heroName}">
-            ${isFavorite ? '★' : '☆'}
+            <span aria-hidden="true">${isFavorite ? '★' : '☆'}</span><b>Favorite</b>
           </button>
         </div>
         <div class="character-role ${roleClass}">

@@ -54,6 +54,9 @@ const SEARCH = '<script type="module" src="/js/search.js"></script>';
 // The one question after joining, and how a visitor found the site (dugwdn/wdn-website tools/join-note).
 const JOIN = '<script src="/js/join-note.js" defer data-bg="var(--dym-surface)" data-fg="var(--dym-text)" data-line="var(--dym-line)" data-accent="var(--dym-red-dark)" data-on="#fff"></script>';
 const MOTION = '<script src="/js/motion.js" defer data-wipe="main figure img"></script>';
+// Recently viewed (Doug 2026-12-26; shared file, dugwdn/wdn-website tools/site-standard/recent): content pages are kept on the
+// visitor's own device, and the last four show under the home page's top and at the end of every other page.
+const RECENT = (keep) => `<script src="/js/recent.js" defer${keep ? ' data-keep="body"' : ''} data-title="h1:not(.site-brand-title)" data-img=".film-poster img, main img[src^='/'], .character-header img, article img" data-place="after:.home-hero; before:#discuss; before:.ad-box[data-ad-box=end]; before:footer"></script>`;
 const KEYBOARD = '<script type="module" src="/js/keyboard.js"></script>';
 // Sign-in pop-up for signed-out visitors after 12 seconds and at the page end (Doug, 2026-10-07 and 2026-12-25; see CLAUDE.md).
 const SIGNIN_POPUP = '<script type="module" src="/js/signin-popup.js"></script>';
@@ -182,7 +185,7 @@ export function brandFor(html) {
     '            <input id="site-q" class="site-search-input" type="search" placeholder="Search movies, characters, easter eggs" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="site-results" aria-autocomplete="list">\n' +
     '            <ul id="site-results" class="site-results" role="listbox" aria-label="Search results" hidden></ul>\n' +
     '        </div>\n' +
-    '        <button type="button" class="site-search-toggle" aria-label="Search" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></button>\n' +
+    '        <button type="button" class="site-search-toggle" aria-label="Search" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg><span aria-hidden="true">Search</span></button>\n' +
     '        <a class="site-member" href="/me/"><span class="site-member-text">My Marvel</span></a>\n' +
     '    </header>'
   );
@@ -286,6 +289,8 @@ export function addMenu(html, rel) {
   if (!html.includes('/js/search.js')) html = html.replace('</body>', `    ${SEARCH}\n</body>`);
   if (!html.includes('/js/join-note.js')) html = html.replace('</body>', `    ${JOIN}\n</body>`);
   if (!html.includes('/js/motion.js')) html = html.replace('</body>', `    ${MOTION}\n</body>`);
+  html = html.replace(/[ \t]*<script src="\/js\/recent\.js[^>]*><\/script>\n?/g, '');
+  if (!/^(me|account|privacy|404)/.test(rel)) html = html.replace('</body>', `    ${RECENT(/^(articles|movies|scenes|callbacks|characters|rabbit-holes|trivia|theories)\//.test(rel) && discussFor(rel))}\n</body>`);
   if (!html.includes('/js/keyboard.js')) html = html.replace('</body>', `    ${KEYBOARD}\n</body>`);
   if (!html.includes('/js/menu.js')) html = html.replace('</body>', `    ${MENU_JS}\n</body>`);
   if (!html.includes('/js/signin-popup.js')) html = html.replace('</body>', `    ${SIGNIN_POPUP}\n</body>`);

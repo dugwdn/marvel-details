@@ -3,6 +3,11 @@
 Newest first. Dates are when the change went live, or "not live" for
 merged-but-unpublished work.
 
+## Not live (recently viewed, 2026-12-26)
+
+- The last pages you opened are one tap away, kept in your browser only, with a Clear button.
+- Every icon carries a word, and one filled button shows on a screen at a time.
+
 ## Not live (search opens from its button, 2026-12-25)
 
 - On phones the search box unrolls out of the button you tap.
