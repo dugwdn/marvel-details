@@ -395,7 +395,9 @@ html body .site-search-toggle {
   flex: none; display: none; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; margin: 0 0 0 auto; padding: 0;
   background: #fff; color: #111; border: 3px solid #000; border-radius: 6px; box-shadow: 3px 3px 0 #000; cursor: pointer;
 }
-html body .site-search-toggle svg { width: 1.4rem; height: 1.4rem; }
+html body .site-search-toggle { flex-direction: column; gap: 0; }
+html body .site-search-toggle span { font: 700 17px/1.1 var(--dym-body); letter-spacing: 0; text-transform: none; }
+html body .site-search-toggle svg { width: 1.3rem; height: 1.3rem; }
 html body .site-search-toggle:focus-visible { outline: 3px solid #ffd60a; outline-offset: 2px; }
 
 /* Member chip: found counter and rank. White on near-black, yellow numbers. */
@@ -419,8 +421,8 @@ html body nav.site-nav {
 html body nav.site-nav a {
   --hero: #c62828; --hero-ink: #fff;
   flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; min-width: 0; min-height: 2.6rem; margin: 0; padding: .35rem .25rem .25rem;
-  text-align: center; background: var(--hero); color: var(--hero-ink);
-  border: 3px solid #000; border-radius: 6px; box-shadow: 3px 3px 0 #000;
+  text-align: center; background: #14141f; color: #fff;
+  border: 3px solid var(--hero); border-radius: 6px; box-shadow: 3px 3px 0 #000;
   font-family: 'Bangers', 'Bangers Fallback', Impact, 'Arial Black', sans-serif; font-size: max(17px, clamp(.95rem, 1.15vw, 1.35rem)); font-weight: 400;
   letter-spacing: .03em; line-height: 1; text-decoration: none; text-transform: uppercase; text-shadow: 2px 2px 0 #000;
   transition: transform .12s ease, box-shadow .12s ease;
@@ -433,11 +435,13 @@ html body nav.site-nav a:nth-child(9n+6) { --hero: #0b7783; }
 html body nav.site-nav a:nth-child(9n+7) { --hero: #c2185b; }
 html body nav.site-nav a:nth-child(9n+8) { --hero: #3f51b5; }
 html body nav.site-nav a:nth-child(9n+9) { --hero: #5d6b7a; }
-html body nav.site-nav a:hover, html body nav.site-nav a:focus-visible { color: var(--hero-ink); transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #000; }
+html body nav.site-nav a:hover, html body nav.site-nav a:focus-visible { background: var(--hero); color: var(--hero-ink); transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #000; }
 html body nav.site-nav a:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000; }
 html body nav.site-nav a:focus-visible { outline: 3px solid #ffd60a; outline-offset: 3px; }
-/* The page you're on: yellow, like the "POW!" panel. */
-html body nav.site-nav a[aria-current] { --hero: #ffd60a; --hero-ink: #111; text-shadow: none; }
+/* One filled button per screen (Doug 2026-12-26): the menu is outlines in each section's color, so the page's own
+   button is the one that stands out. The page you're on: yellow edge and yellow words. */
+html body nav.site-nav a[aria-current] { --hero: #ffd60a; --hero-ink: #111; color: #ffd60a; }
+html body nav.site-nav a[aria-current]:hover { color: #111; text-shadow: none; }
 
 /* The menu is an even grid with no orphan at every width: 6 columns (two rows
    of six), then 2 columns on phones. Under 800px the bar loses the search box (a button opens it). */
@@ -488,14 +492,14 @@ html body nav.site-nav a.site-nav-more { display: none; }
   html body nav.site-nav a { font-size: 1.125rem; min-height: 2.6rem; padding: .25rem .1rem .1rem; letter-spacing: 0; line-height: .95; }
   html body nav.site-nav:not(.is-open):not(:target) a:not([data-tab]):not(.site-nav-more) { display: none; }
   html body nav.site-nav a.site-nav-more {
-    --hero: #fff; --hero-ink: #111; display: inline-flex; gap: .3rem; text-shadow: none;
+    --hero: #fff; --hero-ink: #111; display: inline-flex; gap: .3rem;
   }
   html body nav.site-nav a.site-nav-more span { align-items: center; gap: .3rem; }
   html body nav.site-nav .site-nav-more-open { display: inline-flex; }
   html body nav.site-nav a.site-nav-more svg { flex: none; width: 1rem; height: 1rem; }
   html body nav.site-nav .site-nav-more-close { display: none; }
   /* The page is one of the hidden sections: More is lit like the current tab. */
-  html body nav.site-nav:not(.is-open):not(:target):has(a:not([data-tab]):not(.site-nav-more)[aria-current]) a.site-nav-more { --hero: #ffd60a; }
+  html body nav.site-nav:not(.is-open):not(:target):has(a:not([data-tab]):not(.site-nav-more)[aria-current]) a.site-nav-more { --hero: #ffd60a; color: #ffd60a; }
   /* Open: every section, two to a row, bigger buttons, Close at the end. */
   html body nav.site-nav.is-open, html body nav.site-nav:target {
     position: fixed; z-index: 59; left: 0; right: 0; top: var(--nav-top, 56px); bottom: 0; overflow-y: auto; overscroll-behavior: contain;
@@ -1510,7 +1514,7 @@ html body :is(.dym-btn, .filter-btn, .site-result-none, .fold-more button) { min
 html body .site-results a { min-height: 3rem; align-items: center; box-sizing: border-box; }
 @media (max-width: 640px) {
   html body header.site-bar { min-height: 60px; }
-  html body .site-search-toggle { width: 3rem; height: 3rem; }
+  html body .site-search-toggle { width: 4.1rem; height: 3.25rem; }
   html body .site-member { min-height: 3rem; }
   html body nav.site-nav a { min-height: 3rem; }
   html body .site-brand-link { min-height: 3rem; }
@@ -1575,3 +1579,20 @@ html body .character-card-actions > button:hover, html body .character-card-acti
 
 /* A search with a typo shows the closest spelling and says so (js/closest.js, 2026-12-26). */
 html body .search-fix { grid-column: 1 / -1; margin: 0 0 1rem; padding: .6rem .8rem; font-size: max(17px, 1rem); font-weight: 600; color: #111 !important; background: #ffd60a; border: 3px solid #000; border-radius: 3px; }
+
+/* Recently viewed (js/recent.js), and the word under the favorite star. */
+html body .rv { --rv-bg: var(--dym-surface); --rv-ink: var(--dym-text); --rv-line: var(--dym-line); --rv-hover: var(--dym-link); --rv-r: 6px; box-sizing: border-box; max-width: 1600px; margin: 1.5rem auto; padding: 0 16px; }
+html body .rv .rv-top h2 { font-family: 'Bangers', Impact, sans-serif; font-weight: 400; font-size: 1.6rem; letter-spacing: .03em; color: var(--dym-text); }
+html body .rv .rv-clear { color: var(--dym-text); }
+html body .rv .rv-go { color: var(--dym-text) !important; }
+html body .rv .rv-go img { object-position: 50% 20%; }
+html body .character-favorite-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; flex: none; min-width: 72px; min-height: 52px; font-size: 1.6rem; line-height: 1; }
+html body .character-favorite-btn b { font: 600 17px/1.1 var(--dym-body); letter-spacing: 0; text-transform: none; color: var(--dym-text); }
+/* One filled button per screen (Doug 2026-12-26): beside the page's main yellow button, these are outlines. */
+html body .hl-card .hh-cta { background: transparent; color: #fff !important; border-color: #ffd60a; box-shadow: none; }
+html body .hl-card .hh-cta:hover, html body .hl-card .hh-cta:focus-visible { background: #ffd60a; color: #111 !important; }
+html body a.hub-more, html body .hub-top .back-button[href^="/"], html body .character-card .character-full-link, html body .spot-cta a { background: transparent; color: var(--dym-text) !important; border: 3px solid var(--dym-text); box-shadow: none; text-shadow: none; }
+html body .spot-cta a { color: inherit !important; border-color: currentColor; }
+html body .hub-top .back-button[href^="/"]:hover, html body .character-card .character-full-link:hover, html body .character-card .character-full-link:focus-visible { background: #ffd60a; color: #111 !important; border-color: #000; }
+html body .spot-cta a:hover, html body .spot-cta a:focus-visible { background: #ffd60a; color: #111 !important; border-color: #000; }
+@media (max-width: 640px) { html body .fold-more button { background: transparent; color: var(--dym-text) !important; border-color: var(--dym-text); box-shadow: none; } }
