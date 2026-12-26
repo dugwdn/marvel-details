@@ -156,6 +156,13 @@ class DeletedScenesRegistry {
    * Apply all active filters
    */
   applyFilters() {
+    const textOf = scene => [scene.title, scene.description, scene.synopsis, scene.movieTitle].filter(Boolean).join(' ').toLowerCase();
+    // Nothing by that spelling: the closest one instead (closest.js)
+    const term = this.currentFilters.searchTerm, C = window.mcuClosest;
+    let fix = '';
+    if (term && C && !this.allScenes.some(scene => textOf(scene).includes(term))) fix = C.closest(this.allScenes.map(textOf), term);
+    if (C) C.fixNote(document.getElementById('scenes-container'), term || '', fix);
+
     this.filteredScenes = this.allScenes.filter(scene => {
       // Movie filter
       if (this.currentFilters.movie !== 'all' && scene.movieId !== this.currentFilters.movie) {
@@ -171,8 +178,8 @@ class DeletedScenesRegistry {
 
       // Search term filter
       if (this.currentFilters.searchTerm) {
-        const searchFields = [scene.title, scene.description, scene.synopsis, scene.movieTitle].filter(Boolean).join(' ').toLowerCase();
-        if (!searchFields.includes(this.currentFilters.searchTerm)) {
+        const searchFields = textOf(scene);
+        if (fix ? !C.has(searchFields, fix) : !searchFields.includes(this.currentFilters.searchTerm)) {
           return false;
         }
       }

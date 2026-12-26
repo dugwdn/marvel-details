@@ -22,9 +22,15 @@
 
   function apply() {
     var words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    // Nobody by that spelling: the closest names instead ("wolverene"). closest.js says so above the list.
+    var fix = '', C = window.mcuClosest;
+    if (C && words.length && !items.some(function (li) { return words.every(function (w) { return li.dataset.s.indexOf(w) !== -1; }); })) {
+      fix = C.closest(items.map(name).concat(items.map(function (li) { return li.dataset.s; })), q.value);
+    }
+    if (C) C.fixNote(list, q.value, fix);
     var title = t.value, kind = k.value, shown = 0;
     items.forEach(function (li) {
-      var ok = words.every(function (w) { return li.dataset.s.indexOf(w) !== -1; });
+      var ok = fix ? C.has(li.dataset.s, fix) : words.every(function (w) { return li.dataset.s.indexOf(w) !== -1; });
       if (ok && title) ok = (',' + li.dataset.t + ',').indexOf(',' + title + ',') !== -1;
       if (ok && kind === 'f') ok = li.dataset.k.indexOf('f') !== -1;
       if (ok && kind === 's') ok = li.dataset.k.indexOf('s') !== -1;
@@ -52,6 +58,7 @@
   q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(apply, 120); });
   [t, k, o].forEach(function (el) { el.addEventListener('change', apply); });
   apply();
+  if (q.value && !window.mcuClosest) addEventListener('load', apply);   // a shared link with a typo: the helper loads after this file
 
   // Opening a link to one character (#loki) shows it even if filters hide it.
   if (location.hash) {

@@ -14,6 +14,7 @@ Endgame. Owner: Doug (dugwdn). Not affiliated with Marvel or Disney.
 
 ## Current state (2026-11-14; audited 2026-10-06)
 
+- **Search forgives typos (2026-12-26):** `public/js/closest.js` finds the closest spelling only when nothing matches as typed, and every search box (site search, trivia, all characters, characters, callbacks, deleted scenes, rabbit holes, map) says what it shows instead. The plain scripts reach it through `window.mcuClosest`. A new search box uses it too. `test/closest.test.mjs`.
 - **UX review (2026-12-25, block "UX review 2026-12-25" at the end of `theme.css` and `trivia.css`):** every page gets the Barlow font from `tools/menu.mjs`, and `main.container` pages (theories, trivia, boards) run full width with 16px edges. The site bar is always first; a page title goes under the menu.
 - Movie pages: easter eggs and credits scenes come before the cast and place photos; each egg has an id (`eggId`) and the site search finds eggs and theories by title, with "Search all trivia" as its last row.
 - Home on phones: the trailers and filming places are one button each (`is-cut` in `js/menu.js`; the words stay in the HTML).

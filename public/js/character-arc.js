@@ -176,10 +176,16 @@ class CharacterArcTracker {
    */
   filterBySearch(searchTerm) {
     const term = searchTerm.toLowerCase();
+    // Nobody by that spelling: the closest one instead (closest.js)
+    const C = window.mcuClosest, textOf = char => `${char.heroName} ${char.fullName} ${char.actor} ${char.arcThesis}`;
+    let fix = '';
+    if (C && term.trim() && !this.allCharacters.some(char => [char.fullName, char.heroName, char.arcThesis, char.actor].some(s => s.toLowerCase().includes(term)))) fix = C.closest(this.allCharacters.map(textOf), term);
+    if (C) C.fixNote(document.getElementById('characters-grid'), searchTerm, fix);
     this.filteredCharacters = this.allCharacters.filter(char => {
       if (this.currentRole !== 'all' && char.role !== this.currentRole) {
         return false;
       }
+      if (fix) return C.has(textOf(char), fix);
       return (
         char.fullName.toLowerCase().includes(term) ||
         char.heroName.toLowerCase().includes(term) ||

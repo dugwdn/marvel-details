@@ -2,6 +2,8 @@
 // the site's own data files; nothing is sent anywhere. The index loads the first
 // time someone opens the box. Keyboard: type, Up/Down to move, Enter to go,
 // Esc to close, "/" to jump to the box from anywhere.
+import { closest } from './closest.js';
+
 const dom = typeof document !== 'undefined';
 const box = dom && document.querySelector('.site-search');
 const input = dom && document.getElementById('site-q');
@@ -10,7 +12,7 @@ const toggle = dom && document.querySelector('.site-search-toggle');
 const bar = dom && document.querySelector('.site-bar');
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ'’]/g, '');
 const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : Promise.reject(new Error(u))));
 const KIND_ORDER = { Movie: 0, 'Easter egg': 1, Article: 2, Character: 3, Callback: 4, Theory: 5, 'Deleted scene': 6, 'Rabbit hole': 7 };
 
@@ -66,11 +68,15 @@ export function rank(items, q) {
   return out.slice(0, 8).map((x) => x.it);
 }
 
+/** What was typed as the site spells it, when nothing matches it as typed ("wolverene"). Names win over the longer texts. */
+export const respell = (items, q) => closest([...items.map((i) => i.hay), ...items.map((i) => i.extra)], q);
+
 let shown = [];
+let fixed = '';
 let active = -1;
 function setActive(i) {
   active = i;
-  [...list.children].forEach((li, n) => li.setAttribute('aria-selected', n === i ? 'true' : 'false'));
+  [...list.querySelectorAll('[role="option"]')].forEach((li, n) => li.setAttribute('aria-selected', n === i ? 'true' : 'false'));
   if (i >= 0) input.setAttribute('aria-activedescendant', `site-r${i}`); else input.removeAttribute('aria-activedescendant');
 }
 function close() {
@@ -87,7 +93,8 @@ function paint(q) {
     setActive(-1);
     return;
   }
-  list.innerHTML = shown.map((s, i) =>
+  // The line about a typo sits above the results and cannot be picked, so it is left out of the arrow keys' list.
+  list.innerHTML = (fixed ? `<li class="site-result-none" role="presentation">No match for "${esc(q.trim())}". Showing "${esc(fixed)}".</li>` : '') + shown.map((s, i) =>
     `<li id="site-r${i}" role="option" aria-selected="false"><a href="${esc(s.u)}" tabindex="-1"><span class="site-result-kind">${esc(s.k)}</span><span class="site-result-title">${esc(s.t)}</span></a></li>`).join('');
   setActive(0);
 }
@@ -96,6 +103,9 @@ async function run() {
   const items = await buildIndex();
   if (input.value !== q) return; // a newer keystroke already ran
   shown = rank(items, q);
+  fixed = shown.length ? '' : respell(items, q);
+  if (fixed) shown = rank(items, fixed);
+  if (!shown.length) fixed = '';
   // The last row always leads somewhere: the trivia pages answer in the browser from about 80 films and shows.
   if (q.trim()) shown.push({ t: `Search all trivia for "${q.trim()}"`, u: `/trivia/?q=${encodeURIComponent(q.trim())}`, k: 'Trivia' });
   paint(q);
