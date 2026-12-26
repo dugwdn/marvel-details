@@ -86,6 +86,13 @@ class RabbitHolesRegistry {
    * Apply all active filters
    */
   applyFilters() {
+    const textOf = hole => `${hole.title} ${hole.tagline} ${hole.summary} ${this.characterNames(hole).join(' ')} ${hole.movies.map(m => this.filmName(m)).join(' ')}`.toLowerCase();
+    // Nothing by that spelling: the closest one instead (closest.js)
+    const term = this.currentFilters.searchTerm, C = window.mcuClosest;
+    let fix = '';
+    if (term && C && !this.allHoles.some(hole => textOf(hole).includes(term))) fix = C.closest(this.allHoles.map(textOf), term);
+    if (C) C.fixNote(document.getElementById('holes-container'), term || '', fix);
+
     this.filteredHoles = this.allHoles.filter(hole => {
       // Difficulty filter
       if (this.currentFilters.difficulty !== 'all' &&
@@ -105,8 +112,8 @@ class RabbitHolesRegistry {
 
       // Search term filter
       if (this.currentFilters.searchTerm) {
-        const searchFields = `${hole.title} ${hole.tagline} ${hole.summary} ${this.characterNames(hole).join(' ')} ${hole.movies.map(m => this.filmName(m)).join(' ')}`.toLowerCase();
-        if (!searchFields.includes(this.currentFilters.searchTerm)) {
+        const searchFields = textOf(hole);
+        if (fix ? !C.has(searchFields, fix) : !searchFields.includes(this.currentFilters.searchTerm)) {
           return false;
         }
       }

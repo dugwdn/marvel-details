@@ -1572,3 +1572,6 @@ html body .character-card-actions > button:hover, html body .character-card-acti
   .qa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .qa-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+/* A search with a typo shows the closest spelling and says so (js/closest.js, 2026-12-26). */
+html body .search-fix { grid-column: 1 / -1; margin: 0 0 1rem; padding: .6rem .8rem; font-size: max(17px, 1rem); font-weight: 600; color: #111 !important; background: #ffd60a; border: 3px solid #000; border-radius: 3px; }

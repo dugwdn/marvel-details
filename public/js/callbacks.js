@@ -150,7 +150,10 @@ const CallbacksUI = {
     let results = window.marvelData.hub.getCallbacks();
 
     // Apply search
+    let fix = '';
     if (this.searchQuery) {
+      const all = results;
+      const text = cb => `${cb.title} ${(cb.relatedCharacters || []).join(' ')} ${cb.explanation}`;
       results = results.filter(cb =>
         cb.title.toLowerCase().includes(this.searchQuery.toLowerCase()) ||
         cb.explanation.toLowerCase().includes(this.searchQuery.toLowerCase()) ||
@@ -158,7 +161,13 @@ const CallbacksUI = {
           c.toLowerCase().includes(this.searchQuery.toLowerCase())
         )
       );
+      // Nothing by that spelling: the closest one instead (closest.js)
+      if (!results.length && window.mcuClosest) {
+        fix = window.mcuClosest.closest(all.map(text), this.searchQuery);
+        if (fix) results = all.filter(cb => window.mcuClosest.has(text(cb), fix));
+      }
     }
+    if (window.mcuClosest) window.mcuClosest.fixNote(document.getElementById('callbacks-results'), this.searchQuery, fix);
 
     // Apply type filter
     if (this.filters.type) {
