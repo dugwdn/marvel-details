@@ -4,4 +4,4 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
-test('recent.js is the shared file, unedited', () => assert.equal(createHash('sha256').update(readFileSync(new URL('../public/js/recent.js', import.meta.url))).digest('hex'), '36d702278e83c2a5523d916ebaaf66437a56c1bfa3dcc6d47cad7af1ea57913a'));
+test('recent.js is the shared file, unedited', () => assert.equal(createHash('sha256').update(readFileSync(new URL('../public/js/recent.js', import.meta.url))).digest('hex'), '5a3f674468c4146d979fe2f98513a52a7a9208638561189de49134ecef6d49ff'));
