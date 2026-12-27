@@ -3,6 +3,10 @@
 Newest first. Dates are when the change went live, or "not live" for
 merged-but-unpublished work.
 
+## Not live (Live Edit up to date, 2026-12-27)
+
+- Live Edit (the owner's on-page editor) is the current copy from dugwdn/wdn-website (ADR-165 there): saves made at the same moment are all kept, a restore first saves what is there and refuses a wrong file, the pages stay up when the edit storage fails, old sign-ins can be ended for every site at once, and `/__live-edit/version` tells which copy runs. Edits already saved keep working.
+
 ## Not live (emails: typed name and replies, 2026-12-27)
 
 - Reply emails type the site's name on top instead of a logo picture, because some mail apps block pictures. Answers to them now reach a real mailbox, and a person's first email asks for a short reply as a quick favor.
