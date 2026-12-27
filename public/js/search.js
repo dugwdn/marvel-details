@@ -13,6 +13,8 @@ const bar = dom && document.querySelector('.site-bar');
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ'’]/g, '');
+// "Spider-Man" is also kept as "spiderman", because that is how most people type it.
+export const joined = (s) => { const j = s.match(/[a-z0-9]+(?:-[a-z0-9]+)+/g); return j ? `${s} ${j.join(' ').replace(/-/g, '')}` : s; };
 const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : Promise.reject(new Error(u))));
 const KIND_ORDER = { Movie: 0, 'Easter egg': 1, Article: 2, Character: 3, Callback: 4, Theory: 5, 'Deleted scene': 6, 'Rabbit hole': 7 };
 
@@ -28,7 +30,7 @@ function buildIndex() {
   ]).then((r) => {
     const v = (i) => (r[i].status === 'fulfilled' ? r[i].value : null);
     const items = [];
-    const add = (t, u, k, extra, alias = '') => items.push({ t, u, k, hay: norm(`${t} ${alias}`), extra: norm(extra) });
+    const add = (t, u, k, extra, alias = '') => items.push({ t, u, k, hay: joined(norm(`${t} ${alias}`)), extra: joined(norm(extra)) });
     (v(0) || []).forEach((p) => add(p.t, p.u, p.k, p.d));
     ((v(1) || {}).callbacks || []).forEach((c) => add(c.title, `/callbacks/callback-${c.id}`, 'Callback',
       [c.foreshadow && c.foreshadow.movieTitle, c.fulfillment && c.fulfillment.movieTitle, c.explanation].join(' ')));
@@ -50,7 +52,7 @@ function buildIndex() {
 }
 
 export function rank(items, q) {
-  const words = norm(q).split(/\s+/).filter(Boolean);
+  const words = norm(q).trim().replace(/^dr\.? (?=\w)/, 'doctor ').split(/\s+/).filter(Boolean);
   if (!words.length) return [];
   const out = [];
   for (const it of items) {
