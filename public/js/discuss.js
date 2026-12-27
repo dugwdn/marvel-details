@@ -56,7 +56,7 @@ const mine = { hides: new Set(), blocks: new Set(), hideAt: 5, me: null };
 const local = k => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch { return []; } };
 const saveLocal = (k, set) => { try { localStorage.setItem(k, JSON.stringify([...set].slice(-500))); } catch {} };
 for (const id of local(HIDE_KEY)) mine.hides.add(id);
-for (const b of local(BLOCK_KEY)) mine.blocks.add(b);
+for (const b of local(BLOCK_KEY)) mine.blocks.add(b.replace(/\+/g, '-').replace(/\//g, '_'));   // keys saved before 2026-12-27 could hold + or /
 const foldNote = n => `Hidden by ${n} ${n === 1 ? 'reader' : 'readers'}`;
 
 // ---------- Cloudflare Turnstile, when the site has keys (worker/discuss.js checks the token) ----------
@@ -296,7 +296,7 @@ function wire(box, me, opts, query) {
     await discussion(box, query, opts);
     const el = document.getElementById('c-' + r.post.id);
     el?.scrollIntoView({ block: 'center' });
-    if (r.held) el?.querySelector('.d-head')?.insertAdjacentHTML('beforeend', '<span class="small"> New members\' links wait for a quick check.</span>');
+    if (r.held) el?.querySelector('.d-head')?.insertAdjacentHTML('beforeend', '<span class="small"> A moderator looks at this one first. Nobody else sees it until then.</span>');
   };
 }
 
@@ -428,15 +428,15 @@ if (alertBox) {
     const v = await api('/api/discuss/alerts');
     if (!v.ok) { alertBox.innerHTML = '<p class="small">Sign in above to get an email when someone replies to you.</p>'; return; }
     alertBox.innerHTML = `<form class="acct-news" data-alerts>
-      <label class="acct-check"><input type="checkbox" name="on" ${v.on ? 'checked' : ''}> Email me when someone replies to my posts</label>
+      <label class="acct-check"><input type="checkbox" name="on" ${v.on || v.waiting ? 'checked' : ''}> Email me when someone replies to my posts</label>
       <label class="label" for="alert-email">Email address</label>
       <input id="alert-email" name="email" type="email" value="${esc(v.email)}" inputmode="email" enterkeyhint="done" autocomplete="email" autocorrect="off" autocapitalize="off" spellcheck="false">
-      <button type="submit" class="dym-btn">Save reply alerts</button> <span class="small" data-msg role="status"></span></form>`;
+      <button type="submit" class="dym-btn">Save reply alerts</button><p class="small" data-msg role="status">${v.waiting ? 'Not on yet. Open the email we sent you and press the button.' : ''}</p></form>`;
     alertBox.querySelector('form').onsubmit = async e => {
       e.preventDefault();
       const f = e.target;
       const r = await api('/api/discuss/alerts', { on: f.on.checked, email: f.email.value });
-      f.querySelector('[data-msg]').textContent = r.ok ? (r.on ? 'Saved. We will email you when someone replies.' : 'Reply alerts off and your address deleted.') : (r.error || 'That did not save.');
+      f.querySelector('[data-msg]').textContent = r.ok ? (r.on ? 'Saved. We will email you when someone replies.' : r.waiting ? `One step left. We sent a link to ${r.email}. Open it and press the button. Look in spam too.` : 'Reply alerts off and your address deleted.') : (r.error || 'That did not save.');
     };
   };
   show();

@@ -168,9 +168,10 @@ test('only the first reply email to a person asks for a short reply', async () =
   const { call, DB } = await setup();
   const a = await call('/api/discuss', { as: 'ann', body: { t: 'p:characters/thor', body: 'my post' } });
   await call('/api/discuss/alerts', { as: 'ann', body: { on: true, email: 'ann@example.com' } });
+  DB.raw.exec('UPDATE reply_confirms SET ok = 1');   // Ann pressed the button in the first email
   for (const body of ['first answer', 'second answer']) { await call('/api/discuss', { as: 'bo', body: { parent: a.post.id, body } }); await new Promise(r => setTimeout(r, 20)); }
   const sent = DB.raw.prepare('SELECT body FROM mail_queue ORDER BY id').all().map(r => /Quick favor/.test(r.body));
-  assert.deepEqual(sent, [true, false]);
+  assert.deepEqual(sent, [false, true, false], 'the question, then two replies');
 });
 
 test('Delete my account removes posts, hides, blocks, reports and the reply-email address', async () => {
@@ -185,7 +186,7 @@ test('Delete my account removes posts, hides, blocks, reports and the reply-emai
   const all = sql => DB.raw.prepare(sql).all();
   assert.equal(all("SELECT 1 FROM posts WHERE member_id = 'ann' OR name = 'Ann' OR body LIKE '%mine%' OR body LIKE '%lonely%'").length, 0);
   assert.equal(all("SELECT 1 FROM posts WHERE body = 'reply to Ann'").length, 1, 'other people\'s replies stay');
-  assert.equal(all('SELECT 1 FROM reply_alerts').length, 0);
+  assert.equal(all('SELECT 1 FROM reply_alerts').length + all('SELECT 1 FROM reply_confirms').length, 0);
   assert.equal(all("SELECT 1 FROM post_reports WHERE member_id = 'ann'").length, 0);
   assert.equal(all("SELECT 1 FROM post_hides WHERE member_id = 'ann'").length, 0);
   assert.equal(all("SELECT 1 FROM users WHERE id = 'ann'").length, 0);
