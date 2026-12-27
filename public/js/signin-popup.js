@@ -98,7 +98,7 @@ function open(mod, providers) {
     <div class="dym-pop-card" role="dialog" aria-modal="true" aria-labelledby="dym-pop-title" aria-describedby="dym-pop-why">
       <button type="button" class="dym-pop-x" data-close aria-label="Close">×</button>
       <h2 id="dym-pop-title" class="dym-pop-title">Create your free account</h2>
-      <p id="dym-pop-why" class="dym-pop-why">Keep your Seen it list, saved pages, favorite characters and found-details rank on every device you use.</p>
+      <div id="dym-pop-why" class="dym-pop-why">On every device you use:<ul><li>Your Seen it list</li><li>Your saved pages</li><li>Your favorite characters</li><li>Your found-details rank</li></ul></div>
       <label class="dym-pop-age"><input type="checkbox" data-age> I’m 13 or older</label>
       <div class="dym-pop-btns">
         ${list.map(({ id, live }) => {
