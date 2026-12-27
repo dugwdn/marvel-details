@@ -92,3 +92,10 @@ test('contrast: no text smaller than 14px is set in theme.css', () => {
   const small = [...css.matchAll(/(?:font-size:\s*|font:\s*[\w ]*?\s)(\d*\.?\d+)rem/g)].filter((m) => parseFloat(m[1]) < 0.875).map((m) => m[0]);
   assert.deepEqual(small, [], 'body text and labels are 14px (.875rem) or larger');
 });
+
+test('boxes that keep one color in light and dark mode name their own ink', () => {
+  const trivia = fs.readFileSync(new URL('../public/css/trivia.css', import.meta.url), 'utf8');
+  assert.match(trivia, /html body \.th-hook p \{ color: #111 !important; \}/);
+  assert.match(css, /html body \.spot-facts \.fold-more button \{ color: #fff !important; border-color: #fff; \}/);
+  for (const sel of ['.qa-src', '.char-notes .note-src']) assert.ok(css.includes(`${sel} {`) && !css.slice(css.indexOf(`${sel} {`)).split('}')[0].includes('#555'), sel);
+});

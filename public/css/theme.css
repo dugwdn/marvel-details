@@ -1484,7 +1484,7 @@ html body .home-lead .hl-feed b { color: #ffd60a !important; }
 .hub-notes a, .prerender-list a, .prerender-h a { text-decoration: none; font-weight: 700; }
 .prerender-list { margin: 0 0 1.5rem; padding-left: 1.25rem; }
 .prerender-list li { margin: 0 0 .5rem; }
-.char-notes .note-src { display: block; margin-top: .25rem; font-size: 1.0625rem; color: #555; }
+.char-notes .note-src { display: block; margin-top: .25rem; font-size: 1.0625rem; color: var(--dym-muted); }
 
 /* Movie hubs: members.js puts "Seen it?", Save and the spoiler switch between the title and the
    film picture. Hold their room until then, so the page does not jump (site check 2026-12-23). */
@@ -1570,7 +1570,7 @@ html body .character-card-actions > button:hover, html body .character-card-acti
 .qa-grid :is(h3, h4) { margin: 0 0 .35rem; font-size: 1.2rem; line-height: 1.3; }
 .qa-grid p { margin: 0; font-size: 1.0625rem; line-height: 1.6; max-width: 70ch; }
 .qa-grid a { text-decoration: none; font-weight: 700; }
-.qa-src { display: block; margin-top: .25rem; font-size: 1.0625rem; color: #555; }
+.qa-src { display: block; margin-top: .25rem; font-size: 1.0625rem; color: var(--dym-muted); }
 .hub-notes.qa { max-width: none; }
 @media (min-width: 1000px) {
   .qa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1596,3 +1596,4 @@ html body .spot-cta a { color: inherit !important; border-color: currentColor; }
 html body .hub-top .back-button[href^="/"]:hover, html body .character-card .character-full-link:hover, html body .character-card .character-full-link:focus-visible { background: #ffd60a; color: #111 !important; border-color: #000; }
 html body .spot-cta a:hover, html body .spot-cta a:focus-visible { background: #ffd60a; color: #111 !important; border-color: #000; }
 @media (max-width: 640px) { html body .fold-more button { background: transparent; color: var(--dym-text) !important; border-color: var(--dym-text); box-shadow: none; } }
+html body .spot-facts .fold-more button { color: #fff !important; border-color: #fff; } /* the spotlight is black in both modes */
