@@ -268,3 +268,9 @@ three mockups.
 **Decision.** Doug picked option B from the mockups (`/mnt/project-files/Marvel-Details/phone-menu-mockups-2026-11-22/`): under 641px, one row of four equal buttons, three sections plus More. More opens all twelve sections as a sheet under the header bar, with Close at the end. The three sections are the most viewed on phones in GA4 (2026-08-24 to 2026-11-21: Characters 45, Theories 16, Rabbit Holes 14 of 241 phone views); change `PHONE_TABS` in tools/menu.mjs when the numbers change. More lights yellow when the current page is one of the hidden sections. Desktop is unchanged.
 **Trade-off.** Nine sections take one more tap on phones. The numbers behind the pick are small (241 phone views in 90 days), so check them again after a few months.
 
+
+## ADR-021: Typed name, a reply address and one favor line in reply emails (2026-12-27)
+
+**Context.** Doug's AOL inbox blocked a logo picture in one of our emails, and this site's domain cannot receive mail, so a reply bounced. He asked for a short line that gets people to reply, "to build trust and not be looked at as spam", and tapped "Yes, build both" for every site.
+**Decision.** The name is typed on top and the email holds no picture. Every reply alert has the reply address hello@webdesignnerd.com (`REPLY_TO`), which names no person. A person's first email from us ends with the favor line (`FAVOR` in the shared letter file); `mail_queue` tells whether it is the first.
+**Trade-off.** hello@webdesignnerd.com has to stay a working address. Mail services count replies as a sign the mail is wanted, but none says how much one reply is worth. Someone who deletes their account and comes back gets the line once more, because their queue rows are deleted with the account.
