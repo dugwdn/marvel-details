@@ -14,6 +14,7 @@ Endgame. Owner: Doug (dugwdn). Not affiliated with Marvel or Disney.
 
 ## Current state (2026-11-14; audited 2026-10-06)
 
+- **Callbacks page (2026-12-27):** cards are short and `details.callback-more` holds the scenes; phones show `FIRST` (10) until "Show all", a filter or a search (`renderResults` in `js/callbacks.js`). `test/callbacks-page.test.mjs`.
 - **Character timelines on phones (2026-12-27):** year and + on one line, title full width under them (end of `theme.css`).
 - **Fixed-color boxes (2026-12-27):** a box that keeps one color in both modes (yellow `.th-hook`, black spotlight) names its own ink with `!important`; the theme paints every `p` and button for the page color.
 - **Names typed as one word (2026-12-27):** `joined()` in `js/search.js` also keeps "Spider-Man" as "spiderman", and "dr" at the start of a search means "doctor".
