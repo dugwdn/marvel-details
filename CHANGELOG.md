@@ -3,6 +3,11 @@
 Newest first. Dates are when the change went live, or "not live" for
 merged-but-unpublished work.
 
+## Not live (shorter callbacks page, 2026-12-27)
+
+- The callbacks page shows each callback as a short card: its title, the two films and Save. "See both scenes" opens the rest. Phones show the first 10 with a "Show all" button, so the page went from about 53 phone screens to under 4.
+- Phones: the filters open with a tap, and "Clear all filters" shows only while one is on.
+
 ## Not live (emails: typed name and replies, 2026-12-27)
 
 - Reply emails type the site's name on top instead of a logo picture, because some mail apps block pictures. Answers to them now reach a real mailbox, and a person's first email asks for a short reply as a quick favor.

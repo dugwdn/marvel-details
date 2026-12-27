@@ -19,7 +19,7 @@
     <link rel="canonical" href="https://mcueastereggs.com/callbacks/">
     <meta name="keywords" content="Marvel, MCU, callbacks, foreshadowing, Easter eggs, phase 1, continuity">
     <link rel="stylesheet" href="/css/style.css?v=43576d79">
-    <link rel="stylesheet" href="/css/callbacks.css?v=4561feb5">
+    <link rel="stylesheet" href="/css/callbacks.css?v=c9389e4a">
     <style>
         .callbacks-page {
             max-width: 1400px;
@@ -161,31 +161,34 @@
         <div class="callbacks-search-bar">
             <div class="search-input-group">
                 <label for="callback-search" class="filter-label">Search:</label>
-                <input type="text" id="callback-search" placeholder="Search callbacks, characters, or themes..." inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <input type="text" id="callback-search" placeholder="A character, scene or theme" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
             </div>
 
+            <details class="callbacks-filters">
+            <summary>Filter by type or movie</summary>
             <div class="filter-group">
                 <span class="filter-label">Type:</span>
                 <div class="filter-buttons">
-                    <button class="filter-btn" data-filter-type="setup">Setup</button>
-                    <button class="filter-btn" data-filter-type="payoff">Payoff</button>
-                    <button class="filter-btn" data-filter-type="dialogue">Dialogue</button>
-                    <button class="filter-btn" data-filter-type="visual-motif">Visual Motif</button>
-                    <button class="filter-btn" data-filter-type="thematic">Thematic</button>
-                    <button class="filter-btn" data-filter-type="plot-twist">Plot Twist</button>
+                    <button type="button" class="filter-btn" aria-pressed="false" data-filter-type="setup">Setup</button>
+                    <button type="button" class="filter-btn" aria-pressed="false" data-filter-type="payoff">Payoff</button>
+                    <button type="button" class="filter-btn" aria-pressed="false" data-filter-type="dialogue">Dialogue</button>
+                    <button type="button" class="filter-btn" aria-pressed="false" data-filter-type="visual-motif">Visual Motif</button>
+                    <button type="button" class="filter-btn" aria-pressed="false" data-filter-type="thematic">Thematic</button>
+                    <button type="button" class="filter-btn" aria-pressed="false" data-filter-type="plot-twist">Plot Twist</button>
                 </div>
             </div>
 
             <div class="filter-group">
                 <span class="filter-label">Movies:</span>
                 <div class="filter-buttons">
-                    <button class="filter-btn" data-filter-movie="iron-man-1 → iron-man-2">IM1 → IM2</button>
-                    <button class="filter-btn" data-filter-movie="iron-man-1 → avengers-1">IM1 → Avengers</button>
-                    <button class="filter-btn" data-filter-movie="avengers-1 → endgame">Avengers → Endgame</button>
+                    <button type="button" class="filter-btn" aria-pressed="false" data-filter-movie="iron-man-1 → iron-man-2">Iron Man → Iron Man 2</button>
+                    <button type="button" class="filter-btn" aria-pressed="false" data-filter-movie="iron-man-1 → avengers-1">Iron Man → Avengers</button>
+                    <button type="button" class="filter-btn" aria-pressed="false" data-filter-movie="avengers-1 → endgame">Avengers → Endgame</button>
                 </div>
             </div>
 
-            <button class="clear-filters-btn" id="clear-filters">Clear All Filters</button>
+            </details>
+            <button class="clear-filters-btn" id="clear-filters" hidden>Clear All Filters</button>
         </div>
 
         <!-- Results -->
@@ -233,7 +236,7 @@
 
     <!-- Scripts -->
     <script src="/js/shared-data.js?v=a0e2688e"></script>
-    <script src="/js/callbacks.js?v=1e6cedf9"></script>
+    <script src="/js/callbacks.js?v=1f308790"></script>
     <script src="/js/ads.js?v=46d2d40a" defer></script>
     <script type="module" src="/js/members.js?v=69820892"></script>
     <div class="ad-box" data-ad-box="end" data-ad-placeholder="end" data-ad-stamp><div class="ad-label">Advertisement</div><div class="ad-ph">Ad space</div></div>
