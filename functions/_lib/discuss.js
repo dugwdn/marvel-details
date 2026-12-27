@@ -32,6 +32,7 @@
 // check, rate limits, a link limit, a duplicate-post check, the blocked-word list and a review hold for new members' links.
 
 import { readCookie, hashToken, SESSION } from './auth.js';
+import { replyLetter } from './reply-email.js';
 
 export const MAX_DEPTH = 5;
 export const VOTES = ['buy', 'unsure', 'no'];   // "Do you buy it?" on theory pages: Buy it, Not sure, No way
@@ -187,40 +188,40 @@ export function mailSender(env) {
 }
 
 /** One sender's request for one email as [url, init] (pure, tested). */
-function requestFor(kind, env, to, subject, body) {
+function requestFor(kind, env, to, subject, body, html) {
   const from = (env.MAIL_FROM || 'MCU Easter Eggs <replies@mcueastereggs.com>').trim();
   const m = from.match(/^(.*?)\s*<([^>]+)>$/);
   if (kind === 'cloudflare') return [`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`, {
     method: 'POST',
     headers: { authorization: `Bearer ${env.CF_EMAIL_TOKEN}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from: m ? { address: m[2], name: m[1] } : from, to: [to], subject, text: body }),
+    body: JSON.stringify({ from: m ? { address: m[2], name: m[1] } : from, to: [to], subject, text: body, ...(html ? { html } : {}) }),
   }];
   if (kind === 'brevo') return ['https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
-    body: JSON.stringify({ sender: m ? { name: m[1], email: m[2] } : { email: from }, to: [{ email: to }], subject, textContent: body }),
+    body: JSON.stringify({ sender: m ? { name: m[1], email: m[2] } : { email: from }, to: [{ email: to }], subject, textContent: body, ...(html ? { htmlContent: html } : {}) }),
   }];
   if (kind === 'resend') return ['https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from, to: [to], subject, text: body }),
+    body: JSON.stringify({ from, to: [to], subject, text: body, ...(html ? { html } : {}) }),
   }];
   return null;
 }
 
-/** Every set-up sender's request, in the order to try them (pure, tested). */
-export function mailRequests(env, to, subject, body) {
-  return mailSenders(env).map(k => requestFor(k, env, to, subject, body));
+/** Every set-up sender's request, in the order to try them (pure, tested). `html` is the designed copy; the plain words always go too. */
+export function mailRequests(env, to, subject, body, html) {
+  return mailSenders(env).map(k => requestFor(k, env, to, subject, body, html));
 }
 
 /** The first sender's request, or null when no sender is set up (pure, tested). */
-export function mailRequest(env, to, subject, body) {
-  return mailRequests(env, to, subject, body)[0] || null;
+export function mailRequest(env, to, subject, body, html) {
+  return mailRequests(env, to, subject, body, html)[0] || null;
 }
 
 /** Tries each sender in turn until one takes the email; never throws. */
-export async function deliver(env, to, subject, body) {
-  for (const req of mailRequests(env, to, subject, body)) {
+export async function deliver(env, to, subject, body, html) {
+  for (const req of mailRequests(env, to, subject, body, html)) {
     const res = await fetch(...req).catch(() => null);
     if (res?.ok) return true;
     console.log(`mail: ${new URL(req[0]).host} ${res ? res.status : 'unreachable'}; trying the next sender`);
@@ -229,9 +230,9 @@ export async function deliver(env, to, subject, body) {
 }
 
 /** Send one email through Cloudflare, Brevo or Resend (mailSenders, first that works); with neither set up it waits in mail_queue until a sender exists. */
-export async function sendMail(env, d, to, subject, body) {
+export async function sendMail(env, d, to, subject, body, html) {
   const r = await d.prepare('INSERT INTO mail_queue (to_email, subject, body) VALUES (?, ?, ?) RETURNING id').bind(to, subject, body).first();
-  const ok = await deliver(env, to, subject, body);
+  const ok = await deliver(env, to, subject, body, html);
   if (ok) await d.prepare("UPDATE mail_queue SET sent_at = datetime('now') WHERE id = ?").bind(r.id).run();
   return ok;
 }
@@ -371,7 +372,7 @@ export async function handleDiscuss(req, env, url, ctx) {
       if (a?.email) {
         const where = t.startsWith('p:') ? `${url.origin}/${t.slice(2)}#c-${id}` : `${url.origin}/boards/thread?id=${root}#c-${id}`;
         const msg = `${me.name} replied to your post on MCU Easter Eggs:\n\n"${text.slice(0, 600)}"\n\nRead and answer: ${where}\n\nTurn these emails off on your account page: ${url.origin}/account#alerts`;
-        ctx?.waitUntil(sendMail(env, d, a.email, `${me.name} replied to you on MCU Easter Eggs`, msg));
+        ctx?.waitUntil(sendMail(env, d, a.email, `${me.name} replied to you on MCU Easter Eggs`, msg, replyLetter({ name: me.name, text: text.slice(0, 600), where, off: `${url.origin}/account#alerts` })));
       }
     }
     const row = await d.prepare(`SELECT p.*, ${READ_N} AS read_n FROM posts p WHERE p.id = ?`).bind(id).first();

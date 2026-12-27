@@ -155,3 +155,5 @@ Shared WDN checker (dugwdn/wdn-website `tools/thin-check/`, ADR-116) copied to `
 
 ## Join note (2026-12-25, Doug "Yes, build it")
 `functions/_lib/join-note.js` and `public/js/join-note.js` are copies from dugwdn/wdn-website `tools/join-note/` (README there, ADR-155); never edit them here. When an account is made they save the city, region and country the connection was in, how the person found the site and the first page they opened, then ask "What made you join?" once (`/api/why`; the answers are `WHYS` in `functions/_lib/auth.js`). One row in `join_notes`, deleted with the account; it shows in Doug's daily new-account email. The privacy page says so. Apply `migrations/0003_join_notes.sql` to the live database: until then nothing is saved and sign-in works as before.
+
+- **Designed emails (2026-12-27):** reply emails are drawn by `functions/_lib/reply-email.js`; the logo is `public/img/email/`. `functions/_lib/letter.js` is the shared email look copied unchanged from dugwdn/wdn-website `tools/site-standard/email/`; never edit the copy. Every email also carries its plain words, and only those wait in `mail_queue`.
