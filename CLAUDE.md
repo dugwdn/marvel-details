@@ -14,6 +14,7 @@ Endgame. Owner: Doug (dugwdn). Not affiliated with Marvel or Disney.
 
 ## Current state (2026-11-14; audited 2026-10-06)
 
+- **Character timelines on phones (2026-12-27):** year and + on one line, title full width under them (end of `theme.css`).
 - **Fixed-color boxes (2026-12-27):** a box that keeps one color in both modes (yellow `.th-hook`, black spotlight) names its own ink with `!important`; the theme paints every `p` and button for the page color.
 - **Names typed as one word (2026-12-27):** `joined()` in `js/search.js` also keeps "Spider-Man" as "spiderman", and "dr" at the start of a search means "doctor".
 - **Search forgives typos (2026-12-26):** `public/js/closest.js` finds the closest spelling only when nothing matches as typed, and every search box (site search, trivia, all characters, characters, callbacks, deleted scenes, rabbit holes, map) says what it shows instead. The plain scripts reach it through `window.mcuClosest`. A new search box uses it too. `test/closest.test.mjs`.

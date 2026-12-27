@@ -1597,3 +1597,11 @@ html body .hub-top .back-button[href^="/"]:hover, html body .character-card .cha
 html body .spot-cta a:hover, html body .spot-cta a:focus-visible { background: #ffd60a; color: #111 !important; border-color: #000; }
 @media (max-width: 640px) { html body .fold-more button { background: transparent; color: var(--dym-text) !important; border-color: var(--dym-text); box-shadow: none; } }
 html body .spot-facts .fold-more button { color: #fff !important; border-color: #fff; } /* the spotlight is black in both modes */
+
+/* Character timelines on phones: the year and the + share the first line and the title takes the full width,
+   so nothing spills out of the box (the base styles sit inside each character page). */
+@media (max-width: 640px) {
+  html body .milestone-header { flex-wrap: wrap; gap: .25rem .75rem; }
+  html body .milestone-header .milestone-year { flex: 1 1 auto; }
+  html body .milestone-header .milestone-info { order: 3; flex: 1 0 100%; min-width: 0; margin: 0; }
+}
