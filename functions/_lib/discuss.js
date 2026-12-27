@@ -21,7 +21,8 @@
 //   POST /api/discuss/delete    { id }           your own post (a moderator: any post)
 //   GET  /api/discuss/mod                        moderator queue (user ids listed in MOD_MEMBERS)
 //   POST /api/discuss/mod       { id, action }   hide, show, remove, feature, unfeature, block, unblock
-//   GET  /api/discuss/alerts / POST { on, email } reply alerts by email
+//   GET  /api/discuss/alerts / POST { on, email } reply alerts by email (on only after a yes from that address: alerts.js)
+//   GET+POST /api/discuss/alerts/yes?k=, /stop?k= the links in those emails; no sign-in
 //
 // Self-moderation (Doug's standing rule, 7 Oct 2026): every reader gets a big Hide button on each post and a Block
 // button for each person. When HIDE_THRESHOLD members (default 5) have hidden or reported a post, it folds for everyone
@@ -32,8 +33,10 @@
 // check, rate limits, a link limit, a duplicate-post check, the blocked-word list and a review hold for new members' links.
 
 import { readCookie, hashToken, SESSION } from './auth.js';
-import { replyLetter, REPLY_TO } from './reply-email.js';
+import { replyLetter, yesLetter, PAGE_LOOK, REPLY_TO } from './reply-email.js';
 import { FAVOR } from './letter.js';
+import { judge, judgeAll } from './words.js';
+import { ALERT_SCHEMA, alertPage, alertState, alertsOff, askYes, roomForReply, stopLink } from './alerts.js';
 
 export const MAX_DEPTH = 5;
 export const VOTES = ['buy', 'unsure', 'no'];   // "Do you buy it?" on theory pages: Buy it, Not sure, No way
@@ -70,15 +73,8 @@ export function cleanText(v, max) {
     .replace(/\n{4,}/g, '\n\n\n').trim().slice(0, max);
 }
 
-// Slurs and threats that never belong here. Matched on letters only, so spacing and symbols do not sneak them past.
-const BLOCKED = ['nigger', 'nigga', 'faggot', 'kike', 'spic', 'chink', 'wetback', 'tranny', 'retard', 'killyourself', 'kys', 'iwillkillyou', 'gasthejews'];
-const LEET = { 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', '@': 'a', $: 's', '!': 'i' };
-export function blockedWord(s) {
-  const words = String(s).toLowerCase().replace(/[013457@$!]/g, c => LEET[c]).split(/\s+/);
-  const flat = words.join('').replace(/[^a-z]/g, '');
-  const each = words.map(w => w.replace(/[^a-z]/g, ''));
-  return BLOCKED.some(b => (b.length <= 5 ? each.includes(b) || each.includes(b + 's') : flat.includes(b)));
-}
+/** Slurs and threats, refused outright (words.js). A post that only might hold one is held for a moderator instead. */
+export const blockedWord = s => judge(s) === 'no';
 
 /** Why a post is refused, or '' when it may go up. */
 export function postProblem({ body, title, needsTitle }) {
@@ -103,6 +99,7 @@ const sha = async s => btoa(String.fromCharCode(...new Uint8Array(await crypto.s
 // ---------- storage ----------
 
 export const SCHEMA = [
+  ...ALERT_SCHEMA,
   `CREATE TABLE IF NOT EXISTS posts (id TEXT PRIMARY KEY, thread TEXT NOT NULL, root TEXT NOT NULL, parent TEXT, depth INTEGER NOT NULL DEFAULT 0,
     member_id TEXT NOT NULL, name TEXT NOT NULL, title TEXT, body TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'ok', helpful INTEGER NOT NULL DEFAULT 0,
     replies INTEGER NOT NULL DEFAULT 0, reports INTEGER NOT NULL DEFAULT 0, featured INTEGER NOT NULL DEFAULT 0,
@@ -146,6 +143,7 @@ export const FORGET = [
     WHERE member_id = ?1`,
   'DELETE FROM mail_queue WHERE to_email IN (SELECT email FROM reply_alerts WHERE member_id = ?1)',
   'DELETE FROM reply_alerts WHERE member_id = ?1',
+  'DELETE FROM reply_confirms WHERE member_id = ?1',
   'DELETE FROM discuss_blocks WHERE member_id = ?1',
 ];
 export async function forgetStatements(env, id) {
@@ -162,7 +160,7 @@ const READ_N = "(SELECT COUNT(*) FROM saves s, json_each(s.data, '$.found') WHER
 const HIDES = '(SELECT COUNT(*) FROM post_hides h WHERE h.post_id = p.id)';
 // "by" is a one-way key for the writer, so Block works without showing anyone's account id
 const byKey = new Map();
-async function keyFor(id) { if (!byKey.has(id)) byKey.set(id, (await sha('by:' + id)).slice(0, 16)); return byKey.get(id); }
+async function keyFor(id) { if (!byKey.has(id)) byKey.set(id, (await sha('by:' + id)).slice(0, 16).replace(/\+/g, '-').replace(/\//g, '_')); return byKey.get(id); }
 async function withKeys(rows) { for (const r of rows) r.by = await keyFor(r.member_id); return rows; }
 const shown = (r, me, env) => ({ id: r.id, by: r.by, hides: r.hides || 0, folded: (r.hides || 0) >= hideAt(env), hidByMe: !!r.hid, root: r.root, parent: r.parent, depth: r.depth, name: r.name, title: r.title, body: r.body, helpful: r.helpful,
   replies: r.replies, at: r.created_at, last: r.last_at, read: r.read_n || 0, featured: !!r.featured, mine: !!me && r.member_id === me.id,
@@ -238,6 +236,10 @@ export async function sendMail(env, d, to, subject, body, html) {
   return ok;
 }
 
+/** Sends the one email that asks an address's owner for a yes (alerts.js). It carries nothing a member typed. */
+const sendYes = (env, d, to) => ({ yes, stop }) => sendMail(env, d, to, `Turn on reply emails from ${PAGE_LOOK.name}?`,
+  `Someone asked for an email here when a post of theirs on ${PAGE_LOOK.name} gets an answer. If that was you, turn it on: ${yes}\n\nIf it was not you, do nothing and no reply emails will come. To take this address off the list: ${stop}`, yesLetter({ yes, off: stop }));
+
 /** Cloudflare Turnstile check, only when TURNSTILE_SECRET is set (free; keys in RUNBOOK.md). */
 export async function humanCheck(env, token, ip) {
   if (!env.TURNSTILE_SECRET) return true;
@@ -269,6 +271,7 @@ export async function handleDiscuss(req, env, url, ctx) {
     if (Number(req.headers.get('content-length') || 0) > 20000) return new Response('too big', { status: 413 });
   }
   const d = await store(env);
+  if (path === '/api/discuss/alerts/yes' || path === '/api/discuss/alerts/stop') return req.method === 'GET' || req.method === 'POST' ? alertPage(req, url, d, { ...PAGE_LOOK, home: `${url.origin}/` }) : new Response('not found', { status: 404 });
   const me = await who(d, readCookie(req.headers.get('cookie'), SESSION));
   const body = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
 
@@ -356,7 +359,8 @@ export async function handleDiscuss(req, env, url, ctx) {
     const lately = (await d.prepare("SELECT body FROM posts WHERE member_id = ? AND created_at > datetime('now', '-1 day') AND status != 'removed' ORDER BY created_at DESC LIMIT 40").bind(me.id).all()).results;
     if (lately.some(r => sameText(r.body) === sameText(place.mention + text))) return oops('You already posted that. Add something new, or edit your words a little.');
     const fresh = Number(me.created) > Date.now() - 86400000;
-    const status = fresh && linkCount(text) ? 'held' : 'ok';   // a brand-new member's first links wait for a moderator
+    const doubt = judgeAll(text, title || '') === 'hold';   // might hold a slur or a threat, might be harmless (words.js)
+    const status = doubt || fresh && linkCount(text) ? 'held' : 'ok';   // a brand-new member's first links wait for a moderator
     const id = randomId();
     const root = parent ? parent.root : id;
     const stmts = [d.prepare('INSERT INTO posts (id, thread, root, parent, depth, member_id, name, title, body, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
@@ -366,15 +370,17 @@ export async function handleDiscuss(req, env, url, ctx) {
       if (place.parent && place.parent !== root) stmts.push(d.prepare('UPDATE posts SET replies = replies + 1 WHERE id = ?').bind(place.parent));
     }
     await d.batch(stmts);
-    if (status === 'held') ctx?.waitUntil(alertOps(env, d, `New member post waiting for review: ${text.slice(0, 200)}`));
+    if (status === 'held') ctx?.waitUntil(alertOps(env, d, `Post waiting for review: ${text.slice(0, 200)}`));
     // email the person being answered, when they asked for reply alerts
     if (parent && status === 'ok' && parent.member_id !== me.id) {
-      const a = await d.prepare('SELECT email FROM reply_alerts WHERE member_id = ?').bind(parent.member_id).first();
-      if (a?.email) {
+      const a = await alertState(d, parent.member_id);
+      // An address saved before the yes was asked for (2026-12-27) gets that question once, not the reply.
+      if (a.waiting && !a.asked) ctx?.waitUntil(askYes(d, url.origin, parent.member_id, a.email, sendYes(env, d, a.email)));
+      if (a.on && await roomForReply(d, a.email)) {
         const where = t.startsWith('p:') ? `${url.origin}/${t.slice(2)}#c-${id}` : `${url.origin}/boards/thread?id=${root}#c-${id}`;
-        const first = !await d.prepare('SELECT 1 FROM mail_queue WHERE to_email = ? LIMIT 1').bind(a.email).first();   // their first email from us asks for a short reply, no later one does
-        const msg = `${me.name} replied to your post on MCU Easter Eggs:\n\n"${text.slice(0, 600)}"\n\nRead and answer: ${where}\n\nTurn these emails off on your account page: ${url.origin}/account#alerts${first ? `\n\n${FAVOR}` : ''}`;
-        ctx?.waitUntil(sendMail(env, d, a.email, `${me.name} replied to you on MCU Easter Eggs`, msg, replyLetter({ name: me.name, text: text.slice(0, 600), where, off: `${url.origin}/account#alerts`, first })));
+        const first = !await d.prepare("SELECT 1 FROM mail_queue WHERE to_email = ? AND subject LIKE '% replied to you on %' LIMIT 1").bind(a.email).first();   // their first reply email asks for a short reply, no later one does
+        const msg = `${me.name} replied to your post on MCU Easter Eggs:\n\n"${text.slice(0, 600)}"\n\nRead and answer: ${where}\n\nStop these emails: ${stopLink(url.origin, a.token)}${first ? `\n\n${FAVOR}` : ''}`;
+        ctx?.waitUntil(sendMail(env, d, a.email, `${me.name} replied to you on MCU Easter Eggs`, msg, replyLetter({ name: me.name, text: text.slice(0, 600), where, off: stopLink(url.origin, a.token), first })));
       }
     }
     const row = await d.prepare(`SELECT p.*, ${READ_N} AS read_n FROM posts p WHERE p.id = ?`).bind(id).first();
@@ -449,17 +455,19 @@ export async function handleDiscuss(req, env, url, ctx) {
 
   if (path === '/api/discuss/alerts') {
     if (req.method === 'GET') {
-      const a = await d.prepare('SELECT email FROM reply_alerts WHERE member_id = ?').bind(me.id).first();
-      return json({ on: !!a, email: a?.email || '' });
+      const a = await alertState(d, me.id);
+      return json({ on: a.on, waiting: a.waiting, email: a.email });
     }
     if (body.on !== true) {
-      await d.prepare('DELETE FROM reply_alerts WHERE member_id = ?').bind(me.id).run();
+      await alertsOff(d, me.id);
       return json({ on: false, email: '' });
     }
     const email = typeof body.email === 'string' ? body.email.trim().slice(0, 200) : '';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return oops('That email address does not look right.');
-    await d.prepare('INSERT INTO reply_alerts (member_id, email) VALUES (?, ?) ON CONFLICT (member_id) DO UPDATE SET email = excluded.email').bind(me.id, email).run();
-    return json({ on: true, email });
+    const had = await alertState(d, me.id);
+    if (had.on && had.email.toLowerCase() === email.toLowerCase()) return json({ on: true, email: had.email });
+    const why = await askYes(d, url.origin, me.id, email, sendYes(env, d, email));
+    return why ? oops(why, 429) : json({ on: false, waiting: true, email });
   }
 
   if (path === '/api/discuss/mod') {
@@ -485,6 +493,9 @@ export async function handleDiscuss(req, env, url, ctx) {
       target = body.member ? String(body.member) : (await d.prepare('SELECT member_id FROM posts WHERE id = ?').bind(id).first())?.member_id;
       if (!target) return oops('no such member');
     }
+    // A reply that waited was left out of the counts until now.
+    const waited = body.action === 'show' ? await d.prepare("SELECT root, parent FROM posts WHERE id = ? AND status = 'held' AND depth > 0").bind(id).first() : null;
+    if (waited) await d.batch([...new Set([waited.root, waited.parent])].filter(Boolean).map(x => d.prepare(`UPDATE posts SET replies = replies + 1${x === waited.root ? ", last_at = datetime('now')" : ''} WHERE id = ?`).bind(x)));
     await d.batch(act.map(s => d.prepare(s).bind(target)));
     return json({ ok: true });
   }
