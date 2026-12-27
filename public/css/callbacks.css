@@ -500,3 +500,52 @@
     color: #ddd;
   }
 }
+
+/* Shorter list (2026-12-27): a card shows its title and films, the two scenes open with a tap. */
+html body #callbacks-results { grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); gap: 1.25rem; align-items: start; }
+html body .callback-card { padding: 1rem 1.1rem .4rem; }
+html body .callback-card .callback-header { flex-flow: row nowrap; align-items: flex-start; margin: 0; padding: 0; border: 0; }
+html body .callback-card h3 { font-size: 1.3rem; line-height: 1.25; }
+html body .callback-films { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem .75rem; margin: .5rem 0 .4rem; font-size: 1.0625rem; line-height: 1.4; }
+html body .callback-films .callback-type { padding: 0; background: none; font-size: inherit; font-weight: 400; color: var(--dym-muted) !important; }
+html body :is(.callback-more, .callbacks-filters) > summary { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; cursor: pointer; list-style: none; font: 700 1.0625rem/1.2 var(--dym-head); text-transform: uppercase; letter-spacing: .04em; color: var(--dym-text); }
+html body :is(.callback-more, .callbacks-filters) > summary::-webkit-details-marker { display: none; }
+html body :is(.callback-more, .callbacks-filters) > summary::after { content: '+'; font-size: 1.6rem; line-height: 1; }
+html body :is(.callback-more, .callbacks-filters)[open] > summary::after { content: '\2212'; }
+html body :is(.callback-more, .callbacks-filters) > summary:hover { color: var(--dym-link) !important; }
+html body :is(.callback-more, .callbacks-filters) > summary:focus-visible { outline: 3px solid var(--dym-link); outline-offset: 2px; }
+html body .callback-more > summary { border-top: 1px solid var(--dym-line); }
+html body .callback-card .callback-timeline { flex-direction: column; align-items: stretch; gap: .5rem; margin: .5rem 0 1rem; padding: 0; }
+html body .callback-card .timeline-arrow { align-self: center; transform: rotate(90deg); }
+@media (min-width: 1200px) {
+  html body .callback-card .callback-timeline { flex-direction: row; align-items: flex-start; }
+  html body .callback-card .timeline-arrow { transform: none; }
+}
+html body .callback-card .callback-explanation { margin-bottom: 1rem; }
+html body .callback-card .callback-meta > div { flex-flow: row wrap; align-items: center; }
+html body .callback-card .read-more { display: flex; align-items: center; min-height: 3rem; margin: 0; }
+
+/* The way to the first callback: counts in one row, search first, filters closed until asked for. */
+html body .callbacks-search-bar { display: grid; gap: .75rem; padding: 1rem 1.1rem .5rem; }
+html body .search-input-group input { min-height: 3rem; box-sizing: border-box; }
+html body .callbacks-page .page-header p { text-wrap: balance; }
+html body .callbacks-filters .filter-group { margin-bottom: .75rem; }
+html body .clear-filters-btn { min-height: 3rem; justify-self: start; margin-bottom: .5rem; }
+html body .clear-filters-btn[hidden] { display: none; }
+@media (max-width: 640px) {
+  html body .callbacks-page { padding: 16px; }
+  html body .callbacks-page .page-header { padding-bottom: 1rem; margin-bottom: 1rem; }
+  html body .callbacks-page .stats-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: 0; }
+  html body .callbacks-page .stat-label { letter-spacing: 0; text-transform: none; line-height: 1.2; }
+  html body .callbacks-search-bar { margin-bottom: 1rem; }
+  html body .callbacks-search-bar .search-input-group { flex-wrap: wrap; padding: 0; border: 0; box-shadow: none; }
+  html body .search-input-group::before { display: none; }
+  html body .search-input-group .filter-label { flex: 1 0 100%; margin: 0 0 .35rem; }
+  html body .search-input-group input { border: 2px solid var(--dym-text); border-radius: 6px; }
+  html body .callbacks-filters .filter-group { display: block; }
+  html body .callbacks-filters .filter-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: .35rem; }
+  html body .callbacks-filters .filter-btn { white-space: normal; padding: .4rem; }
+  html body .callbacks-filters .filter-group:last-child .filter-buttons { grid-template-columns: 1fr; }
+  html body .clear-filters-btn { width: 100%; }
+  html body #callbacks-results { margin-top: 1rem; }
+}

@@ -22,10 +22,17 @@ const CallbacksUI = {
 
   searchQuery: '',
 
+  // Phones show this many until "Show all" is tapped, a filter is on or a search is typed.
+  FIRST: 10,
+  showAll: false,
+
   /**
    * Initialize callbacks UI
    */
   init() {
+    // A wide screen has room for the filters; a phone gets them with a tap.
+    const filters = document.querySelector('.callbacks-filters');
+    if (filters && window.innerWidth > 640) filters.open = true;
     this.setupEventListeners();
     this.loadAndRender();
   },
@@ -115,31 +122,11 @@ const CallbacksUI = {
    * Update filter UI to show active filters
    */
   updateFilterUI() {
-    // Update type filter buttons
-    document.querySelectorAll('[data-filter-type]').forEach(btn => {
-      if (btn.dataset.filterType === this.filters.type) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
-    });
-
-    // Update movie filter buttons
-    document.querySelectorAll('[data-filter-movie]').forEach(btn => {
-      if (btn.dataset.filterMovie === this.filters.moviePair) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
-    });
-
-    // Update character filter buttons
-    document.querySelectorAll('[data-filter-character]').forEach(btn => {
-      if (btn.dataset.filterCharacter === this.filters.character) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
+    const on = { filterType: this.filters.type, filterMovie: this.filters.moviePair, filterCharacter: this.filters.character };
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      const active = Object.keys(on).some(k => btn.dataset[k] && btn.dataset[k] === on[k]);
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active);
     });
   },
 
@@ -148,6 +135,9 @@ const CallbacksUI = {
    */
   applyFilters() {
     let results = window.marvelData.hub.getCallbacks();
+    const narrowed = Boolean(this.searchQuery.trim() || this.filters.type || this.filters.moviePair || this.filters.character);
+    const clear = document.getElementById('clear-filters');
+    if (clear) clear.hidden = !narrowed;
 
     // Apply search
     let fix = '';
@@ -190,15 +180,17 @@ const CallbacksUI = {
       );
     }
 
-    this.renderResults(results);
+    this.renderResults(results, !narrowed && !this.showAll);
   },
 
   /**
    * Render callback results
    */
-  renderResults(callbacks) {
+  renderResults(callbacks, fold = false) {
     const container = document.getElementById('callbacks-results');
     if (!container) return;
+    document.querySelector('.callbacks-more')?.remove();
+    container.classList.remove('is-folded');
 
     if (callbacks.length === 0) {
       container.innerHTML = '<div class="no-results">No callbacks found matching your search.</div>';
@@ -207,6 +199,21 @@ const CallbacksUI = {
 
     const html = callbacks.map(cb => this.createCallbackCard(cb)).join('');
     container.innerHTML = html;
+    if (!fold || callbacks.length <= this.FIRST + 2) return;
+
+    // Phones only (.is-folded and .fold-more in theme.css); a wide screen shows them all.
+    [...container.children].forEach((card, i) => card.classList.toggle('fold-rest', i >= this.FIRST));
+    container.classList.add('is-folded');
+    const more = document.createElement('p');
+    more.className = 'fold-more callbacks-more';
+    more.innerHTML = `<button type="button">Show all ${callbacks.length} callbacks</button>`;
+    more.firstChild.addEventListener('click', () => {
+      this.showAll = true;
+      container.classList.remove('is-folded');
+      more.remove();
+      container.children[this.FIRST].querySelector('a').focus({ preventScroll: true });
+    });
+    container.after(more);
   },
 
   /**
@@ -217,13 +224,19 @@ const CallbacksUI = {
     const foreshadowMovie = this.movies[callback.foreshadow.movieId] || unknown;
     const fulfillmentMovie = this.movies[callback.fulfillment.movieId] || unknown;
 
+    const films = callback.foreshadow.movieId === callback.fulfillment.movieId
+      ? `Both scenes in ${foreshadowMovie.title}`
+      : `${foreshadowMovie.title} → ${fulfillmentMovie.title}`;
+
     return `
       <article class="callback-card" id="callback-${callback.id}">
         <div class="callback-header">
           <h3><a href="/callbacks/callback-${callback.id}.html">${this.escapeHtml(callback.title)}</a></h3>
-          <span class="callback-type">${this.escapeHtml(callback.type)}</span>
         </div>
+        <p class="callback-films">${this.escapeHtml(films)}<span class="callback-type">${this.escapeHtml(callback.type.replace(/-/g, ' '))}</span></p>
 
+        <details class="callback-more">
+        <summary>See both scenes</summary>
         <div class="callback-timeline">
           <div class="timeline-item foreshadow">
             <div class="timeline-dot"></div>
@@ -260,6 +273,7 @@ const CallbacksUI = {
         </div>
 
         <a href="/callbacks/callback-${callback.id}.html" class="read-more">Read Full Callback →</a>
+        </details>
       </article>
     `;
   },
