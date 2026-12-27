@@ -32,7 +32,8 @@
 // check, rate limits, a link limit, a duplicate-post check, the blocked-word list and a review hold for new members' links.
 
 import { readCookie, hashToken, SESSION } from './auth.js';
-import { replyLetter } from './reply-email.js';
+import { replyLetter, REPLY_TO } from './reply-email.js';
+import { FAVOR } from './letter.js';
 
 export const MAX_DEPTH = 5;
 export const VOTES = ['buy', 'unsure', 'no'];   // "Do you buy it?" on theory pages: Buy it, Not sure, No way
@@ -194,17 +195,17 @@ function requestFor(kind, env, to, subject, body, html) {
   if (kind === 'cloudflare') return [`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`, {
     method: 'POST',
     headers: { authorization: `Bearer ${env.CF_EMAIL_TOKEN}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from: m ? { address: m[2], name: m[1] } : from, to: [to], subject, text: body, ...(html ? { html } : {}) }),
+    body: JSON.stringify({ from: m ? { address: m[2], name: m[1] } : from, to: [to], subject, text: body, reply_to: REPLY_TO, ...(html ? { html } : {}) }),
   }];
   if (kind === 'brevo') return ['https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
-    body: JSON.stringify({ sender: m ? { name: m[1], email: m[2] } : { email: from }, to: [{ email: to }], subject, textContent: body, ...(html ? { htmlContent: html } : {}) }),
+    body: JSON.stringify({ sender: m ? { name: m[1], email: m[2] } : { email: from }, to: [{ email: to }], subject, textContent: body, replyTo: { email: REPLY_TO }, ...(html ? { htmlContent: html } : {}) }),
   }];
   if (kind === 'resend') return ['https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from, to: [to], subject, text: body, ...(html ? { html } : {}) }),
+    body: JSON.stringify({ from, to: [to], subject, text: body, reply_to: REPLY_TO, ...(html ? { html } : {}) }),
   }];
   return null;
 }
@@ -371,8 +372,9 @@ export async function handleDiscuss(req, env, url, ctx) {
       const a = await d.prepare('SELECT email FROM reply_alerts WHERE member_id = ?').bind(parent.member_id).first();
       if (a?.email) {
         const where = t.startsWith('p:') ? `${url.origin}/${t.slice(2)}#c-${id}` : `${url.origin}/boards/thread?id=${root}#c-${id}`;
-        const msg = `${me.name} replied to your post on MCU Easter Eggs:\n\n"${text.slice(0, 600)}"\n\nRead and answer: ${where}\n\nTurn these emails off on your account page: ${url.origin}/account#alerts`;
-        ctx?.waitUntil(sendMail(env, d, a.email, `${me.name} replied to you on MCU Easter Eggs`, msg, replyLetter({ name: me.name, text: text.slice(0, 600), where, off: `${url.origin}/account#alerts` })));
+        const first = !await d.prepare('SELECT 1 FROM mail_queue WHERE to_email = ? LIMIT 1').bind(a.email).first();   // their first email from us asks for a short reply, no later one does
+        const msg = `${me.name} replied to your post on MCU Easter Eggs:\n\n"${text.slice(0, 600)}"\n\nRead and answer: ${where}\n\nTurn these emails off on your account page: ${url.origin}/account#alerts${first ? `\n\n${FAVOR}` : ''}`;
+        ctx?.waitUntil(sendMail(env, d, a.email, `${me.name} replied to you on MCU Easter Eggs`, msg, replyLetter({ name: me.name, text: text.slice(0, 600), where, off: `${url.origin}/account#alerts`, first })));
       }
     }
     const row = await d.prepare(`SELECT p.*, ${READ_N} AS read_n FROM posts p WHERE p.id = ?`).bind(id).first();

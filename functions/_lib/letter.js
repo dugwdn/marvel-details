@@ -2,18 +2,21 @@
 // Shared file from dugwdn/wdn-website tools/site-standard/email/ (README there). Never edit a site's copy.
 //
 // letter(brand, mail) -> HTML. Two looks:
-//   a customer letter (the site's logo picture on top), and "The note" (mail.note = true) for alerts to the owner: the
-//   name is typed, because mail apps block pictures, and the answer comes first in one sentence.
+//   a customer letter, and "The note" (mail.note = true) for alerts to the owner: the answer comes first in one sentence.
+//   Both type the site's name on top and hold no picture, because AOL and other mail apps block pictures (Doug 2026-12-27).
 // Tables and inline styles only, because mail apps drop almost everything else. Always send the plain words beside it.
 //
 // Every word passed in is plain text and is escaped here, so a name or a message can never add HTML. Where bold or a link
 // is wanted, pass a list of pieces: ['Hi ', { b: name }, ', or ', { t: 'call', href: 'tel:+13307349750' }].
 //
-// brand: { name, site, logo?: { src, width }, band, bandText, line, button, buttonText, radius, border?, soft, link, pale?,
+// brand: { name, site, band, bandText, line, button, buttonText, radius, border?, soft, link, pale?,
 //          page, headFont?, headWeight?, font }
-// mail:  { title, lines, groups, quoteFirst, quote, quoteTitle, code, steps, stepsTitle, after, buttons, small, sign, foot, footLink, preview, note }
+// mail:  { title, lines, groups, quoteFirst, quote, quoteTitle, code, steps, stepsTitle, after, buttons, small, favor, sign, foot, footLink, preview, note }
 //   groups: [{ title, facts: [[label, value]], text, button: { label, href } }]    buttons: [{ label, href }]
+//   favor: true asks for a short reply. Only in the first email a person ever gets, and only where a reply reaches a mailbox someone reads.
 
+/** The favor line, word for word. The plain text copy carries the same words. */
+export const FAVOR = "Quick favor: would you reply to this email with \"got it\"? It helps us out by showing your email app that we're not spam.";
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plain = (x) => (Array.isArray(x) ? x : [x]).map((p) => (typeof p === 'object' && p ? p.b ?? p.t : p ?? '')).join('');
 /** Only web, phone, text and mail addresses may be a link. */
@@ -63,12 +66,11 @@ export function letter(brand, mail) {
   const code = mail.code ? `<div style="margin:6px 0 22px;padding:20px 8px;text-align:center;background:${brand.soft};border-radius:14px;${F};font-size:40px;line-height:1.2;font-weight:700;letter-spacing:7px;color:${ink}">${esc(mail.code)}</div>` : '';
   const steps = mail.steps?.length ? panel(heading(mail.stepsTitle || 'What happens next') + table(mail.steps.map((s, i) => `<tr><td width="26" valign="top" style="padding:0 0 14px;${F};font-size:18px;line-height:1.45;font-weight:700;color:${brand.link}">${i + 1}</td><td style="padding:0 0 14px;${F};font-size:18px;line-height:1.45;color:#1d2226">${rich(s)}</td></tr>`).join(''))) : '';
   const list = (x) => (Array.isArray(x) && Array.isArray(x[0]) ? x : x === undefined || x === null || x === '' ? [] : [x]); // one line, or a list of lines that are each a list of pieces
-  const top = brand.logo && !note
-    ? `<img src="${safe(brand.logo.src)}" width="${brand.logo.width}" alt="${esc(brand.name)}" style="display:block;border:0;width:${brand.logo.width}px;max-width:100%;height:auto;${F};font-size:22px;font-weight:700;color:${brand.bandText || '#ffffff'}">`
-    : `<span style="${F};font-size:21px;line-height:1.3;font-weight:800;color:${brand.bandText || '#ffffff'}">${esc(brand.name)}</span>`;
   const foot = mail.foot === undefined ? [[{ b: brand.name }, `\n${brand.site}`]] : list(mail.foot);
   const link = mail.footLink && safe(mail.footLink.href) ? `<br><a href="${safe(mail.footLink.href)}" style="color:${brand.link};text-decoration:none;font-weight:700">${esc(mail.footLink.label)}</a>` : '';
   const headFont = !note && brand.headFont ? `font-family:${brand.headFont},Arial,sans-serif` : F;
+  const top = `<span style="${headFont};font-size:${note ? 21 : 25}px;line-height:1.3;font-weight:${note ? 800 : brand.headWeight || 700};color:${brand.bandText || '#ffffff'}">${esc(brand.name)}</span>`;
+  const favor = mail.favor ? para([{ b: FAVOR.slice(0, 12) }, FAVOR.slice(12)], 'font-size:18px;').replace(/that we're not&nbsp;spam|that we're not spam/, "that&nbsp;we're&nbsp;not&nbsp;spam") : '';   // four words on the last line, never two
 
   return wrap(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(mail.title)}</title>`
     + `<style>body{margin:0;padding:0}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}@media(min-width:601px){.l-in{padding-left:44px!important;padding-right:44px!important}.l-h{font-size:32px!important}}</style></head>`
@@ -82,7 +84,7 @@ export function letter(brand, mail) {
         + code + (mail.quoteFirst ? quote + groups : groups + quote) + steps
         + list(mail.after).map((l) => para(l, 'font-size:18px;')).join('')
         + (mail.buttons?.length ? buttons(mail.buttons.filter((b) => safe(b.href))) : '')
-        + list(mail.small).map((l) => para(l, `font-size:17px;color:${quiet};`)).join('') + list(mail.sign).map((l) => para(l, 'font-size:18px;')).join('')
+        + list(mail.small).map((l) => para(l, `font-size:17px;color:${quiet};`)).join('') + favor + list(mail.sign).map((l) => para(l, 'font-size:18px;')).join('')
         + `</td></tr><tr><td class="l-in" bgcolor="#f5f6f6" style="padding:18px 22px 22px;background:#f5f6f6;border-top:1px solid #e1e4e6;text-align:left;${F};font-size:17px;line-height:1.5;color:${quiet}">${foot.map(rich).join('<br>')}${link}</td></tr>`,
       'max-width:600px;margin:0 auto;background:#ffffff')
       + '</td></tr>')

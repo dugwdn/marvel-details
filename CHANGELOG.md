@@ -3,6 +3,10 @@
 Newest first. Dates are when the change went live, or "not live" for
 merged-but-unpublished work.
 
+## Not live (emails: typed name and replies, 2026-12-27)
+
+- Reply emails type the site's name on top instead of a logo picture, because some mail apps block pictures. Answers to them now reach a real mailbox, and a person's first email asks for a short reply as a quick favor.
+
 ## Not live (account benefits as a list, 2026-12-27)
 
 - The box that asks people to make a free account now lists what they get, one line each, in place of one sentence. Same look, same timing.

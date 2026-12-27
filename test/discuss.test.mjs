@@ -164,6 +164,15 @@ test('rank badge counts the writer\'s found details; posting from another site i
   assert.equal((await handleDiscuss(req, e, new URL(req.url), {})).status, 403);
 });
 
+test('only the first reply email to a person asks for a short reply', async () => {
+  const { call, DB } = await setup();
+  const a = await call('/api/discuss', { as: 'ann', body: { t: 'p:characters/thor', body: 'my post' } });
+  await call('/api/discuss/alerts', { as: 'ann', body: { on: true, email: 'ann@example.com' } });
+  for (const body of ['first answer', 'second answer']) { await call('/api/discuss', { as: 'bo', body: { parent: a.post.id, body } }); await new Promise(r => setTimeout(r, 20)); }
+  const sent = DB.raw.prepare('SELECT body FROM mail_queue ORDER BY id').all().map(r => /Quick favor/.test(r.body));
+  assert.deepEqual(sent, [true, false]);
+});
+
 test('Delete my account removes posts, hides, blocks, reports and the reply-email address', async () => {
   const { call, DB, e, people } = await setup();
   const a = await call('/api/discuss', { as: 'ann', body: { t: 'p:characters/thor', body: 'mine with a reply' } });
@@ -205,10 +214,11 @@ test('reply email request: Brevo first, Resend second, none queues', () => {
   const [url, init] = mailRequest(env, 'a@b.co', 'Hi', 'Body');
   assert.equal(url, 'https://api.brevo.com/v3/smtp/email');
   assert.equal(init.headers['api-key'], 'k');
-  assert.deepEqual(JSON.parse(init.body), { sender: { name: 'MCU Easter Eggs', email: 'replies@mcueastereggs.com' }, to: [{ email: 'a@b.co' }], subject: 'Hi', textContent: 'Body' });
+  assert.deepEqual(JSON.parse(init.body), { sender: { name: 'MCU Easter Eggs', email: 'replies@mcueastereggs.com' }, to: [{ email: 'a@b.co' }], subject: 'Hi', textContent: 'Body', replyTo: { email: 'hello@webdesignnerd.com' } });
   assert.deepEqual(JSON.parse(mailRequest({ ...env, MAIL_FROM: 'x@y.co' }, 'a@b.co', 's', 'b')[1].body).sender, { email: 'x@y.co' });
   const [rurl, rinit] = mailRequest({ RESEND_API_KEY: 'r' }, 'a@b.co', 'Hi', 'Body');
   assert.equal(rurl, 'https://api.resend.com/emails');
+  assert.equal(JSON.parse(rinit.body).reply_to, 'hello@webdesignnerd.com');
   assert.equal(JSON.parse(rinit.body).from, 'MCU Easter Eggs <replies@mcueastereggs.com>');
 });
 
@@ -224,6 +234,6 @@ test('Cloudflare email goes first, Brevo then Resend are backups; MAIL_VIA picks
   const [url, init] = reqs[0];
   assert.equal(url, 'https://api.cloudflare.com/client/v4/accounts/acc/email/sending/send');
   assert.equal(init.headers.authorization, 'Bearer tok');
-  assert.deepEqual(JSON.parse(init.body), { from: { address: 'replies@example.com', name: 'Site' }, to: ['a@b.co'], subject: 'Hi', text: 'Body' });
+  assert.deepEqual(JSON.parse(init.body), { from: { address: 'replies@example.com', name: 'Site' }, to: ['a@b.co'], subject: 'Hi', text: 'Body', reply_to: 'hello@webdesignnerd.com' });
   assert.equal(reqs[1][0], 'https://api.brevo.com/v3/smtp/email');
 });
