@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { closest } from '../public/js/closest.js';
-import { rank, respell } from '../public/js/search.js';
+import { joined, rank, respell } from '../public/js/search.js';
 
 const texts = ["Wolverine", "Black Widow", "Spider-Man", "T'Challa / Black Panther", 'A longer text about the vibranium shield'];
 
@@ -22,4 +22,12 @@ test('site search: the respelled search finds the page', () => {
   const items = [{ t: 'Wolverine', u: '/w', k: 'Character', hay: 'wolverine', extra: 'logan' }, { t: 'Loki', u: '/l', k: 'Character', hay: 'loki', extra: 'laufeyson' }];
   assert.equal(rank(items, 'wolverene').length, 0);
   assert.equal(rank(items, respell(items, 'wolverene'))[0].u, '/w');
+});
+
+test('site search: "Spider-Man" is found typed as one word, and "dr" means doctor', () => {
+  const item = (t) => ({ t, u: `/${t}`, k: 'Character', hay: joined(t.toLowerCase()), extra: '' });
+  const items = ['Spider-Man', 'Ant-Man', 'X-Men', 'Doctor Strange', 'Loki'].map(item);
+  for (const [q, t] of [['spiderman', 'Spider-Man'], ['spider man', 'Spider-Man'], ['antman', 'Ant-Man'], ['xmen', 'X-Men'], ['dr strange', 'Doctor Strange'], ['Dr. Strange', 'Doctor Strange']]) {
+    assert.deepEqual(rank(items, q).map((i) => i.t), [t], q);
+  }
 });
