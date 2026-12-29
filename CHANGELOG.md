@@ -3,6 +3,11 @@
 Newest first. Dates are when the change went live, or "not live" for
 merged-but-unpublished work.
 
+## Not live (join question with text boxes, pages that repair themselves, 2026-12-29)
+
+- After joining, the one question has two text boxes: "In your own words" and "How did you find us?". For a new member's first 7 days the site keeps how long each page was in use (never in Europe, with Global Privacy Control, or for a profile that says 13 to 17).
+- A page that is older than the site after an update loads itself again once. Failures are counted without names. The privacy page says both.
+
 ## Not live (shorter callbacks page, 2026-12-27)
 
 - The callbacks page shows each callback as a short card: its title, the two films and Save. "See both scenes" opens the rest. Phones show the first 10 with a "Show all" button, so the page went from about 53 phone screens to under 4.

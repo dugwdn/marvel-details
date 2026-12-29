@@ -52,6 +52,8 @@ const SEARCH = '<script type="module" src="/js/search.js"></script>';
 // Typing boxes stay in view above the on-screen keyboard (Doug's standing rule, 2026-10-06; see CLAUDE.md).
 // Shared motion (dugwdn/wdn-website tools/site-standard/motion): press, growing question boxes, picture wipes below the first screen.
 // The one question after joining, and how a visitor found the site (dugwdn/wdn-website tools/join-note).
+// Loads first: reloads a page that is older than the site (dugwdn/wdn-website tools/site-standard/self-heal).
+const HEAL = '<script src="/js/self-heal.js"></script>';
 const JOIN = '<script src="/js/join-note.js" defer data-bg="var(--dym-surface)" data-fg="var(--dym-text)" data-line="var(--dym-line)" data-accent="var(--dym-red-dark)" data-on="#fff"></script>';
 const MOTION = '<script src="/js/motion.js" defer data-wipe="main figure img"></script>';
 // Recently viewed (Doug 2026-12-26; shared file, dugwdn/wdn-website tools/site-standard/recent): content pages are kept on the
@@ -295,6 +297,7 @@ export function addMenu(html, rel) {
   if (!html.includes('/js/menu.js')) html = html.replace('</body>', `    ${MENU_JS}\n</body>`);
   if (!html.includes('/js/signin-popup.js')) html = html.replace('</body>', `    ${SIGNIN_POPUP}\n</body>`);
   html = viewportFor(html);
+  if (!html.includes('/js/self-heal.js')) html = html.replace(/([ \t]*)<meta name="viewport"[^>]*>/, (all, pad) => `${all}\n${pad}${HEAL}`);
   // Remove the project links from a previous run (every copy) first.
   html = html.replace(/\n[ \t]*<div class="site-footer-links">[\s\S]*?<\/div>/g, '');
   // Pages with a footer get a Privacy link in it (once), plus About when the
