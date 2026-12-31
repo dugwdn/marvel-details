@@ -3,6 +3,10 @@
 Newest first. Dates are when the change went live, or "not live" for
 merged-but-unpublished work.
 
+## Not live (scripts always match after an update, 2026-12-31)
+
+- For up to 4 hours after an update, a returning visitor's browser could run a new script with an old saved helper script. The helpers now carry a version in their address too, so new always loads with new.
+
 ## Not live (who runs the site, 2026-12-31)
 
 - The About page says who runs the site and gives an email address for corrections. It also counted four house writers while listing five; now it says five.

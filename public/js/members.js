@@ -4,8 +4,8 @@
 // Everything is kept in this browser (localStorage) and works with no
 // account. Signing in with Google (optional) syncs it through /api/sync.
 // Loaded on every page by tools/menu.mjs as <script type="module">.
-import * as core from './members-core.js';
-import { quizRank } from './quiz-core.js';
+import * as core from './members-core.js?v=26bddf40';
+import { quizRank } from './quiz-core.js?v=c5fb1c47';
 
 const KEY = 'dym-members-v1';
 const SIGNED = 'dym-signed-in'; // "1" while this browser has a session
@@ -395,7 +395,7 @@ function decorate() {
   if (path === '/me/') renderMe();
   if (path === '/account') {
     // The sign-in page redraws its panel after signing in or out; follow it.
-    const check = () => import('./account.js').then((m) => m.account()).then((a) => noteAccount(a.user)).catch(() => {});
+    const check = () => import('./account.js?v=293798f3').then((m) => m.account()).then((a) => noteAccount(a.user)).catch(() => {});
     const panel = document.getElementById('account');
     if (panel) new MutationObserver(check).observe(panel, { childList: true });
     check();
@@ -551,7 +551,7 @@ async function initAccount() {
   const status = document.getElementById('dym-sync-status');
   if (!box) return;
   let mod = null;
-  try { mod = await import('./account.js'); } catch { /* not deployed */ }
+  try { mod = await import('./account.js?v=293798f3'); } catch { /* not deployed */ }
   if (!mod) {
     box.innerHTML = '<p class="dym-soon">Sign-in is coming soon; your list is saved on this device.</p>';
     return;

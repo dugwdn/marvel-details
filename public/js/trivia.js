@@ -1,8 +1,8 @@
 // "Ask about any scene" on /trivia/ (ADR-018). Loads /data/trivia.json once and
 // answers in the browser: no server, no account, nothing sent anywhere.
 // Matching rules live in trivia-core.js (tested by test/trivia.test.mjs).
-import { ask, terms } from './trivia-core.js';
-import { closest } from './closest.js';
+import { ask, terms } from './trivia-core.js?v=da10d3f5';
+import { closest } from './closest.js?v=608ef740';
 
 const form = document.querySelector('[data-trivia-ask]');
 const input = document.getElementById('tv-q');

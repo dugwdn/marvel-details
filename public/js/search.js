@@ -2,7 +2,7 @@
 // the site's own data files; nothing is sent anywhere. The index loads the first
 // time someone opens the box. Keyboard: type, Up/Down to move, Enter to go,
 // Esc to close, "/" to jump to the box from anywhere.
-import { closest } from './closest.js';
+import { closest } from './closest.js?v=608ef740';
 
 const dom = typeof document !== 'undefined';
 const box = dom && document.querySelector('.site-search');
