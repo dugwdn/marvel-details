@@ -238,7 +238,37 @@ export function versionAssets(html, root = ROOT) {
     (all, start, file) => {
       const v = assetVersion(file, root);
       return v ? `${start}${file}?v=${v}"` : `${start}${file}"`;
+    })
+    // A script written inside the page (the sign-in page) imports by the same address, or the browser runs two copies.
+    .replace(/(\bfrom\s*|\bimport\s*\(?\s*)(['"])(\/js\/[\w./-]+\.js)(?:\?v=[0-9a-f]*)?\2/g, (all, start, quote, file) => {
+      const v = assetVersion(file, root);
+      return v ? `${start}${quote}${file}?v=${v}${quote}` : all;
     });
+}
+
+// The scripts our scripts import carry it too. Without it a browser could run a new members.js with the
+// members-core.js it saved up to 4 hours earlier, and the page stopped working (2026-12-31).
+// A file is stamped only after the files it imports, because their stamps are part of its own contents.
+// Every import of one file ends up as one address, so the browser never runs two copies of it.
+const IMPORT = /(\bfrom\s*|\bimport\s*\(?\s*)(['"])((?:\.\/|\/js\/)[\w./-]+\.js)(?:\?v=[0-9a-f]*)?\2/g;
+export function stampImports(root = ROOT) {
+  const dir = path.join(root, 'js'), done = new Set(), changed = [];
+  const stamp = (name, from = []) => {
+    if (from.includes(name)) throw new Error(`Scripts import each other in a circle: ${[...from, name].join(' > ')}`);
+    if (done.has(name)) return;
+    const full = path.join(dir, name), before = fs.readFileSync(full, 'utf8');
+    const after = before.replace(IMPORT, (all, start, quote, url) => {
+      const target = url.replace(/^(\.\/|\/js\/)/, '');
+      if (!fs.existsSync(path.join(dir, target))) throw new Error(`${name} imports ${url}, which does not exist`);
+      stamp(target, [...from, name]);
+      return `${start}${quote}${url}?v=${assetVersion(`/js/${target}`, root)}${quote}`;
+    });
+    if (after !== before) { fs.writeFileSync(full, after); changed.push(name); }
+    hashes.delete(path.join(root, `/js/${name}`));
+    done.add(name);
+  };
+  for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.js')).sort()) stamp(name);
+  return changed;
 }
 
 // Ad placeholders: pages that load js/ads.js get the top box (below the
@@ -319,6 +349,7 @@ export function addMenu(html, rel) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === SELF) {
+  stampImports(); // before the pages: it changes the scripts' own versions
   let changed = 0;
   for (const file of htmlFiles(ROOT)) {
     const rel = path.relative(ROOT, file).split(path.sep).join('/');

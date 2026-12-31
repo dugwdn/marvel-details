@@ -8,7 +8,7 @@
 // (functions/_lib/auth.js), which makes the account or signs in. Shows once a
 // visit; closing it rests it for 3 days. The rules are in signin-popup-core.js.
 // Loaded on every page by tools/menu.mjs.
-import { WAIT_MS, atPageEnd, excludedPage, buttons, addTime, restUntil, shouldShow } from './signin-popup-core.js';
+import { WAIT_MS, atPageEnd, excludedPage, buttons, addTime, restUntil, shouldShow } from './signin-popup-core.js?v=e547674c';
 
 const ELAPSED = 'dym-pop-ms'; // sessionStorage: visible time this visit
 const SHOWN = 'dym-pop-shown'; // sessionStorage: shown this visit
@@ -71,7 +71,7 @@ async function check() {
   let mod;
   let a;
   try {
-    mod = await import('./account.js');
+    mod = await import('./account.js?v=293798f3');
     a = await mod.account();
   } catch { asking = false; return stop(); }
   asking = false;

@@ -11,11 +11,11 @@
 //
 // Self-moderation: every post has big Hide and Block buttons. Members' hides are saved on the server and count toward
 // folding a post for everyone (it moves into the "Hidden" section at the end); guests' hides and blocks stay on this device.
-import { rankFor, foundStats } from './members-core.js';
+import { rankFor, foundStats } from './members-core.js?v=26bddf40';
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const track = (name, p = {}) => { try { window.gtag?.('event', name, p); } catch {} };
-const acct = () => import('/js/account.js');
+const acct = () => import('/js/account.js?v=293798f3');
 const MAXIND = () => (matchMedia('(min-width: 700px)').matches ? 5 : 3);
 
 async function api(url, body) {

@@ -2,7 +2,7 @@
 // see why after each one, then get points and a quiz rank at the end.
 // Scoring and shuffling live in quiz-core.js (tested); totals are kept by
 // members.js (this device, synced to the account when signed in).
-import { buildRound, pointsFor, scoreRound, quizRank } from './quiz-core.js';
+import { buildRound, pointsFor, scoreRound, quizRank } from './quiz-core.js?v=c5fb1c47';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
