@@ -3,6 +3,10 @@
 Newest first. Dates are when the change went live, or "not live" for
 merged-but-unpublished work.
 
+## Not live (who runs the site, 2026-12-31)
+
+- The About page says who runs the site and gives an email address for corrections. It also counted four house writers while listing five; now it says five.
+
 ## Not live (join question with text boxes, pages that repair themselves, 2026-12-29)
 
 - After joining, the one question has two text boxes: "In your own words" and "How did you find us?". For a new member's first 7 days the site keeps how long each page was in use (never in Europe, with Global Privacy Control, or for a profile that says 13 to 17).
